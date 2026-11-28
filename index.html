@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" viewport-fit=cover content="width=device-width, initial-scale=1">
 <title>Brawlteams</title>
 <meta name="description" content="A website for assigning Brawl Stars Esportlers to different teams, organizations and regions.">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
@@ -58,6 +58,8 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 /* everything not selected = greyed out */
 .tab-btn.off{filter:grayscale(1) brightness(.65)}
 .tab-btn.off:hover{filter:grayscale(.3) brightness(1.25)}
+#main-tabs .tab-btn:hover{filter:none}
+#main-tabs .tab-btn.off:hover{filter:grayscale(1) brightness(.65)}
 
 .tab-btn.sub{font-size:var(--sub-font);padding:var(--sub-pad)}
 .tab-btn.sub.all-leagues{font-size:18px}
@@ -84,13 +86,13 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 
 .tab-btn.logo.active{box-shadow:none; filter:drop-shadow(0 0 10px var(--c2)) drop-shadow(0 0 3px var(--c2))}
 .tab-btn.logo.off{filter:grayscale(1) brightness(.65)}
-.tab-btn.logo.off:hover{filter:grayscale(.3) brightness(1.25)}
+.tab-btn.logo.off:hover{filter:grayscale(1) brightness(.65)}
 .logo-ph{display:flex;align-items:center;justify-content:center;min-width:50px;height:50px;padding:0 6px;box-sizing:border-box;border:2px dashed rgba(0,0,0,.45);border-radius:6px;font-size:15px;-webkit-text-stroke:0;text-shadow:none;color:#000}
 
 /* toolbar */
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-bottom:26px;width:100%;max-width:1000px}
 .search-input{font-family:inherit;font-size:16px;padding:12px;border-radius:8px;border:3px solid #000;background:#120e2e;color:#fff;outline:none;flex:1;min-width:220px}
-.sort-select{font-family:inherit;font-size:15px;padding:10px 12px;border-radius:8px;border:3px solid #000;background:#120e2e;color:#fff;min-width:145px}
+.sort-select{font-family:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:3px solid #000;background:#120e2e;color:#fff;min-width:145px}
 .green-btn, .red-btn, .blue-btn {
   color: #fff;
   border: 2px solid #000;
@@ -123,7 +125,7 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .export-card-header .region-strip{width:60px;height:4px;flex:0 0 4px}
 .export-org-logo{width:52px;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px dashed #777;border-radius:6px;background:#2b2254;color:#aaa;font-size:10px}
 .export-org-logo img{width:100%;height:100%;object-fit:contain}
-.export-team-name{margin:0;color:#fff;font-size:19px;line-height:24px;text-transform:uppercase}
+.export-team-name{margin:0;color:#fff;font-size:19px;line-height:24px;text-transform:uppercase;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .export-org-meta{display:flex;align-items:center;justify-content:center;gap:4px;min-height:22px}
 .export-org-meta .ach-list{margin-left:0}
 .export-section{display:flex;flex-direction:column;gap:7px;padding:10px 12px}
@@ -134,7 +136,7 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .export-person .region-strip{width:4px;height:18px;flex:0 0 4px;border:0;box-shadow:none;border-radius:2px}
 .export-person .person-info{gap:8px;min-width:0}
 .export-person .person-identity{gap:6px;min-width:0}
-.export-person .nm{flex:0 1 auto;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
+.export-person .nm{flex:0 0 auto;white-space:nowrap;overflow:visible;line-height:1.25}
 .export-person .flag{flex:0 0 auto}
 .export-person .ach-list{margin-left:0}
 .export-empty{padding:8px;color:#aaa;font-size:13px;text-align:left}
@@ -146,9 +148,8 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .export-preview{min-width:0;max-height:72vh;overflow:auto;padding:10px;background:#120e2e;border:2px solid #000;border-radius:6px}
 .export-preview img{display:block;width:100%;height:auto}
 .export-share-panel{display:flex;flex-direction:column;gap:12px;align-self:start}
-.export-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.export-actions .toolbar-action{width:100%;min-height:42px;font-size:14px;padding:6px 8px}
-.export-actions [data-act="copy-export"]{grid-column:1/-1;width:calc((100% - 9px) / 2);justify-self:center}
+.export-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.export-actions .toolbar-action{flex:0 0 calc(50% - 4.5px);width:auto;min-width:0;min-height:42px;font-size:14px;padding:6px 8px}
 .export-share-link{display:flex;align-items:center;justify-content:center;min-height:40px;box-sizing:border-box;background:#302858;text-decoration:none}
 .export-share-link span{display:inline-block;transform:skewX(4deg)}
 .export-share-link[data-service="x"]{background:linear-gradient(180deg,#b5e5ff 0%,#4cb4f5 92%,#1d86c7 92%,#146399 100%)}
@@ -179,11 +180,13 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .team-name{color:#fff;font-size:19px;line-height:24px;text-transform:uppercase;letter-spacing:1px;margin:0;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .team-header .ach{margin-top:2px}
 .header-action{width:28px;height:28px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .12s ease;background:rgba(255,255,255,.08);color:#fff;border:1px solid #555;border-radius:5px;cursor:pointer}
-.team-header > .del{grid-column:1;grid-row:1;justify-self:start}
+.team-header-actions{display:contents}
 .team-header > .remove-org{grid-column:3;grid-row:1;justify-self:end}
 .team-header:hover .header-action,.team-header:focus-within .header-action{opacity:1}
+.team-header .transfer-info-button{position:absolute;top:8px;left:8px;opacity:1;background:rgba(255,255,255,.08);color:#fff;border:1px solid #555;padding:0}
+.team-header .transfer-info-button:hover,.team-header .transfer-info-button.selected{background:#ffcc00;border-color:#ffcc00;color:#111;filter:none}
 .header-action:hover{background:#b71c1c;color:#fff;filter:brightness(1.25)}
-.team-header .del{background:rgba(255,255,255,.08);border:1px solid #555;color:#fff;padding:0}
+.team-header .del{position:absolute;top:50%;left:8px;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid #555;color:#fff;padding:0}
 .team-header .del:hover{background:#b71c1c;border-color:#b71c1c;color:#fff;filter:brightness(1.25)}
 .team-header .add-org{font-size:13px;padding:4px 10px;margin-top:2px}
 .card-tabs{display:flex;background:#1a1438;border-bottom:2px solid rgba(0,0,0,.5)}
@@ -193,8 +196,9 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .row{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.25);padding:8px 10px;border-radius:8px;font-size:16px;border-bottom:2px solid rgba(0,0,0,.2);position:relative}
 .person-info{display:flex;align-items:center;flex:1;min-width:0}
 .person-identity{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
-.nm{text-align:left;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flag{flex:0 0 auto;font-size:18px;line-height:1}
-.add-slot{box-sizing:border-box;min-height:44px;background:rgba(255,255,255,.06);color:#bbb;border:2px dashed rgba(255,255,255,.25);border-radius:8px;font-size:16px;padding:8px;text-align:left}
+.nm{text-align:left;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flag{flex:0 0 auto;font-size:18px;line-height:1}
+img.flag{display:inline-block;height:13px;width:auto;flex:0 0 auto;vertical-align:middle;background:none;border:1px solid #555;border-radius:2px;box-sizing:content-box}.add-slot{box-sizing:border-box;min-height:44px;background:rgba(255,255,255,.06);color:#bbb;border:2px dashed rgba(255,255,255,.25);border-radius:8px;font-size:16px;padding:8px;text-align:left}
 .add-slot:hover{border-color:#ffcc00;color:#ffcc00;filter:brightness(1.25)}
 .add-org{margin:2px auto 0;font-size:13px;padding:4px 10px}
 .del{font-size:16px}
@@ -202,10 +206,10 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .empty{color:#aaa;grid-column:1/-1}
 button:hover{filter:brightness(1.25)}
 .team-card .row .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0;background:rgba(0,0,0,.4);color:#fff;border:2px solid #000;border-radius:4px;font-size:12px;padding:2px 6px;opacity:0;pointer-events:none;transition:opacity .12s ease}
-.team-card .row:hover .x,.team-card .row:focus-within .x{opacity:1;pointer-events:auto}
+.team-card .row:hover .x,.team-card .row:focus-within .x,.team-card .row.achievement-open .x{opacity:1;pointer-events:auto}
 .team-card .row .x:hover{background:#b71c1c;filter:brightness(1.25)}
 .team-card .row .ach-list{margin-right:0;transition:margin-right .15s ease}
-.team-card .row:hover .ach-list,.team-card .row:focus-within .ach-list{margin-right:30px}
+.team-card .row:hover .ach-list,.team-card .row:focus-within .ach-list,.team-card .row.achievement-open .ach-list{margin-right:30px}
 body.fitting .team-card .row .ach-list{margin-right:30px;transition:none}
 body.no-fx .team-card .row .ach-list{transition:none!important}
 
@@ -221,26 +225,33 @@ body.no-fx .team-card .row .ach-list{transition:none!important}
 /* achievements */
 .ach-list{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;margin-left:auto;white-space:nowrap}
 .ach{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:20px;height:20px;flex:0 0 20px;padding:0;overflow:hidden;background:rgba(0,0,0,.35);border:1.5px solid #000;border-radius:5px;line-height:1;cursor:pointer}
-button.ach:hover{border-color:#ffcc00;filter:brightness(1.25)}
 .ach img{display:block;width:100%;height:100%;object-fit:contain}
 .ach-placeholder{font-size:6px;color:#fff;letter-spacing:0}
-.achievement-popup{display:none;position:fixed;z-index:1200;width:max-content;max-width:min(280px,calc(100vw - 24px));box-sizing:border-box;padding:10px 12px;background:#fff;color:#1b1730;border:2px solid #111;border-radius:6px;box-shadow:0 3px 0 #000;text-align:center;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
-.achievement-popup.active{display:block}
-.achievement-popup::before,.achievement-popup::after{content:"";position:absolute;left:var(--arrow-x,50%);width:0;height:0;transform:translateX(-50%)}
-.achievement-popup::before{bottom:-10px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid #111}
-.achievement-popup::after{bottom:-7px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid #fff}
-.achievement-popup.below::before{top:-10px;bottom:auto;border-top:0;border-bottom:10px solid #111}
-.achievement-popup.below::after{top:-7px;bottom:auto;border-top:0;border-bottom:8px solid #fff}
+.achievement-popup,.transfer-popup{display:none;position:fixed;z-index:1200;width:max-content;box-sizing:border-box;padding:10px 12px;background:#fff;color:#1b1730;border:2px solid #111;border-radius:6px;box-shadow:0 3px 0 #000;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.achievement-popup{max-width:min(280px,calc(100vw - 24px));text-align:center}
+.transfer-popup{max-width:min(340px,calc(100vw - 24px));text-align:left;font-family:'Lilita One',sans-serif;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0}
+.achievement-popup.active,.transfer-popup.active{display:block}
+.transfer-popup-section+.transfer-popup-section{margin-top:10px}
+.transfer-popup h3{margin:0 0 4px;color:#e6b800;font-family:'Lilita One',sans-serif;font-size:15px;font-weight:700;line-height:1.2;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0;text-transform:uppercase}
+.transfer-popup ul{margin:0;padding-left:20px}
+.transfer-popup li+li{margin-top:3px}
+.transfer-popup .transfer-empty{margin:0;color:#686477;font-size:13px;line-height:1.35;text-shadow:none;-webkit-text-stroke:0}
+.achievement-popup::before,.achievement-popup::after,.transfer-popup::before,.transfer-popup::after{content:"";position:absolute;left:var(--arrow-x,50%);width:0;height:0;transform:translateX(-50%)}
+.achievement-popup::before,.transfer-popup::before{bottom:-10px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid #111}
+.achievement-popup::after,.transfer-popup::after{bottom:-7px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid #fff}
+.achievement-popup.below::before,.transfer-popup.below::before{top:-10px;bottom:auto;border-top:0;border-bottom:10px solid #111}
+.achievement-popup.below::after,.transfer-popup.below::after{top:-7px;bottom:auto;border-top:0;border-bottom:8px solid #fff}
 
 /* modal */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center;z-index:1000}
 .modal-overlay.active{display:flex}
-.modal-content{background:#2b2254;border:4px solid #000;border-radius:16px;box-shadow:0 10px 0 #000;width:90%;max-width:450px;padding:25px;display:flex;flex-direction:column;gap:15px;max-height:85vh}
+.modal-content{max-height:88dvh;overflow-y:auto}
 .modal-content .sort-select{width:100%;box-sizing:border-box}
 .modal-title{color:#ffcc00;font-size:22px;text-transform:uppercase;margin:0}
 body.modal-open{overflow:hidden}
 .modal-overlay,.export-overlay,.results,.export-dialog,.export-preview{overscroll-behavior:contain}
-.results{max-height:260px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;scrollbar-gutter:stable}
+.results{max-height:min(260px,34dvh)}
+button,.res,.side-link,.picker-select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .res{box-sizing:border-box;flex:0 0 auto;width:100%;min-width:0;background:rgba(0,0,0,.3);padding:10px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:16px;border:2px solid transparent}
 .res:hover{background:rgba(255,204,0,.2);border-color:#ffcc00}
 .res small{margin-left:auto;color:#aaa;font-size:12px}
@@ -335,8 +346,12 @@ button.ach.has-img:hover{border-color:#ffcc00}
 /* touch-friendly dropdowns replace the region / league buttons */
 .tab-container,.subtab-container{justify-content:center}
 .picker-wrap{width:100%;max-width:1300px;margin:0 auto}
-.picker-select{font-family:'Lilita One',sans-serif;font-size:18px;padding:12px 14px;border-radius:10px;border:3.5px solid #000;background:linear-gradient(180deg,var(--c1) 0%,var(--c2) 92%,var(--c3) 92%,var(--c4) 100%);color:#fff;outline:none;cursor:pointer;max-width:100%;box-shadow:0 2px 0 #000}
-.picker-select option{color:#120e2e}
+.picker-select{font-family:'Lilita One',sans-serif;font-size:17px;text-transform:uppercase;padding:10px 38px 10px 16px;min-width:230px;text-align:center;text-align-last:center;border-radius:10px;border:3.5px solid #000;color:#fff;outline:none;cursor:pointer;max-width:100%;
+  -webkit-appearance:none;appearance:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 13px center / 14px 9px,
+  linear-gradient(180deg,var(--c1) 0%,var(--c2) 92%,var(--c3) 92%,var(--c4) 100%);
+  text-shadow:0 .07em 0 #000;-webkit-text-stroke:.04em #000;box-shadow:0 2px 0 #000,inset 0 4px 0 rgba(255,255,255,.7)}
+  .picker-select option{color:#120e2e}
 @media (hover:none),(pointer:coarse){
   .tab-container,.subtab-container{display:flex;flex-direction:column;align-items:center;gap:10px}
   .picker-wrap{order:-1;margin-bottom:8px}
@@ -354,9 +369,296 @@ button.ach.has-img:hover{border-color:#ffcc00}
   .header-action{opacity:1;pointer-events:auto}
   .team-card .row .x{opacity:1;pointer-events:auto}
   .team-card .row .ach-list{margin-right:30px}
+  button.ach.selected,button.ach.selected:hover{border-color:#ffcc00;box-shadow:0 0 8px 2px #ffcc00;filter:brightness(1.25)}
 }
 
+@font-face{font-family:'Lilita One';src:url('lilita-one-v17-latin-regular.woff2') format('woff2');font-display:swap}
 .export-sheet .export-card{width:340px;flex:0 0 340px}
+
+@media (hover:none),(pointer:coarse){
+  .hamburger,.nav-btn{width:34px;height:34px;top:8px;border-width:2.5px;border-radius:8px;box-shadow:0 2px 0 #000}
+  .hamburger{left:8px;gap:4px}
+  .hamburger span{width:17px;height:2px}
+  .hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .hamburger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav-btn svg{width:16px;height:16px}
+  .nav-back{left:50px}
+  .nav-fwd{left:92px}
+  body.sidebar-open .nav-back{left:calc(min(300px,80vw) + 12px)}
+  body.sidebar-open .nav-fwd{left:calc(min(300px,80vw) + 54px)}
+}
+@media (max-width:600px){
+  body.sidebar-open .nav-btn{display:none}   /* the sidebar fills the whole phone screen */
+  body{padding:64px 10px 24px}               /* room for the small buttons above the title */
+}
+/* all screens: popups cover the buttons instead of floating above them */
+body.modal-open .hamburger,body.modal-open .nav-btn{z-index:900}
+.sidebar{box-sizing:border-box}
+@media (max-width:600px){ .sidebar{width:100%;max-width:100%;border-right:0} }
+@media (hover:none),(pointer:coarse){
+  button:hover,.green-btn:hover,.red-btn:hover,.blue-btn:hover,.cancel-btn:hover,.add-slot:hover{filter:none}
+  .res:hover{background:rgba(0,0,0,.3);border-color:transparent}
+  .add-slot:hover{border-color:rgba(255,255,255,.25);color:#bbb}
+  .header-action:hover,.team-header .del:hover{background:rgba(255,255,255,.08);border-color:#555;color:#fff;filter:none}
+  .team-card .row .x:hover{background:rgba(0,0,0,.4);filter:none}
+  button.ach:hover{border-color:#000;filter:none}
+  button.ach.has-img:hover{border-color:transparent}
+  .sidebar .side-link:hover{filter:none;background:rgba(0,0,0,.25)}
+}
+.pickers{display:flex;flex-direction:column;align-items:center;width:100%}
+.picker-col{display:flex;flex-direction:column;align-items:center;width:100%}
+.intro{font-size:20px;max-width:700px;margin:25px auto 30px;text-align:center;line-height:1.3;color:#fff;letter-spacing:-.3px}
+
+/* touch devices: compact pickers (the old desktop spacing reserved room for the logo row) */
+@media (hover:none),(pointer:coarse){
+  .tab-container,.subtab-container{padding:2px 10px 4px;margin:0;min-height:0;overflow:visible}
+  .label{margin:0 0 2px}
+}
+
+/* tablets: region left, league right, same font sizes as now */
+@media (min-width:601px) and (hover:none),(min-width:601px) and (pointer:coarse){
+  .pickers{flex-direction:row;justify-content:center;align-items:flex-start;gap:32px;max-width:900px}
+  .picker-col{width:auto;min-width:0}
+}
+
+/* phones */
+@media (max-width:600px){
+  .intro{font-size:14px;margin:12px auto 12px}
+  .label{font-size:16px;margin:0}
+  .picker-col + .picker-col{margin-top:6px}
+  .picker-select{width:min(100%,300px);font-size:16px;padding-top:8px;padding-bottom:8px}
+  .teams-grid{gap:10px}
+  .teams-grid .team-card{zoom:.62}   /* smaller roster cards: 2 per row on most phones */
+}
+@media (hover:none),(pointer:coarse){
+  .pickers{margin-bottom:22px}
+}
+@media (max-width:600px){
+  .pickers{margin-bottom:16px}
+}
+@media (hover:none),(pointer:coarse){
+  .picker-select{width:100%;max-width:300px;min-width:0;font-size:16px;padding-left:14px;text-overflow:ellipsis}
+}
+@media (min-width:601px) and (hover:none),(min-width:601px) and (pointer:coarse){
+  .picker-col{flex:0 1 300px;width:auto;min-width:0}
+}
+@media (hover:none),(pointer:coarse){
+    .hamburger{left:max(8px,env(safe-area-inset-left))}
+    .nav-back{left:max(50px,calc(env(safe-area-inset-left) + 42px))}
+    .nav-fwd{left:max(92px,calc(env(safe-area-inset-left) + 84px))}
+    body{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  }
+.picker-select.open{
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 8l6-6 6 6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>"),
+    linear-gradient(180deg,var(--c1) 0%,var(--c2) 92%,var(--c3) 92%,var(--c4) 100%);
+}
+/* ===== POPUPS: search / reset-confirm ===== */
+.modal-overlay{padding:16px;box-sizing:border-box}
+
+.modal-content{
+  display:flex;flex-direction:column;gap:12px;
+  box-sizing:border-box;
+  width:min(520px,100%);
+  max-height:88dvh;
+  overflow:hidden;                 /* only the results list scrolls, not the whole popup */
+  padding:20px;
+  background:#211a42;
+  border:4px solid #000;
+  border-radius:12px;
+  box-shadow:0 8px 0 #000;
+}
+.modal-content .search-input{flex:0 0 auto;width:100%;min-width:0;box-sizing:border-box}
+.modal-content .sort-select{flex:0 0 auto}
+.modal-content .results{
+  flex:1 1 auto;min-height:0;      /* lets the list shrink and scroll */
+  max-height:min(380px,50dvh);
+  overflow-y:auto;
+  scrollbar-width:none;
+  display:flex;flex-direction:column;gap:6px;
+}
+.modal-content .results::-webkit-scrollbar{display:none}
+.modal-content > .toolbar-action{flex:0 0 auto;align-self:center}  /* CLOSE stays pinned at the bottom */
+
+/* reset / "no rosters" / "export failed" popup: narrow, so the text wraps nicely */
+.confirm-overlay .modal-content{width:min(400px,100%);gap:16px;align-items:stretch}
+.confirm-overlay .modal-title{text-align:center}
+
+/* export popup: a bit narrower so the right-hand text isn't stretched into few long lines */
+.export-dialog{width:min(780px,100%)}
+.export-share-panel p{max-width:34ch}
+/* iPad: never more than 4 roster cards per row (4 x 260px + 3 x 22px gaps) */
+@media (min-width:601px) and (hover:none),(min-width:601px) and (pointer:coarse){
+  .teams-grid{max-width:1106px}
+}
+
+/* stop iOS from inflating text, which makes the name measuring wrong */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.loading-overlay{display:none;position:fixed;inset:0;z-index:1500;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(0,0,0,.78)}
+.loading-overlay.active{display:flex}
+.loading-overlay p{margin:0;font-size:24px;color:#ffcc00;text-transform:uppercase}
+.spinner{width:64px;height:64px;box-sizing:border-box;border:8px solid #2b2254;border-top-color:#ffcc00;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* export sheet: the black header bar is always the same height, with or without an org */
+.export-card-header{
+  box-sizing:border-box;
+  min-height:152px;              /* = logo + strip + name + icon row + padding of a card with an org */
+  justify-content:center;        /* "F/A team" sits in the middle of the bar */
+}
+
+/* export popup: all three buttons get exactly the same size */
+.export-dialog{grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr)}
+.export-actions .toolbar-action{
+  flex:0 0 calc(50% - 4.5px);
+  width:calc(50% - 4.5px);
+  height:44px;
+  min-height:44px;
+  padding:0 6px;
+  display:flex;align-items:center;justify-content:center;
+  white-space:nowrap;
+  font-size:14px;
+}
+.export-actions .toolbar-action span{white-space:nowrap}
+@media (max-width:600px){
+  .export-dialog{grid-template-columns:minmax(0,1fr)}
+}
+.export-card-header .region-strip{
+  box-shadow:none;
+  border:0;
+  border-radius:2px;
+  height:4px;
+}
+.dd{position:relative;width:100%;max-width:300px}
+.dd .picker-select{width:100%;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.dd-list{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;max-height:50vh;overflow-y:auto;overscroll-behavior:contain;background:#1a1438;border:3px solid #000;border-radius:10px;box-shadow:0 4px 0 #000}
+.dd.open .dd-list{display:block}
+.dd-opt{display:block;width:100%;padding:12px 14px;background:none;border:0;border-bottom:1px solid #000;color:#fff;font-size:16px;text-transform:uppercase;text-align:center;-webkit-text-stroke:.04em #000;text-shadow:0 .07em 0 #000}
+.dd-opt:last-child{border-bottom:0}
+.dd-opt.sel{background:linear-gradient(180deg,var(--c1) 0%,var(--c2) 92%,var(--c3) 92%,var(--c4) 100%)}
+.dd-opt:active{filter:brightness(1.3)}
+button.ach:hover,button.ach.selected,button.ach.has-img:hover,button.ach.has-img.selected{border-color:#ffff00;box-shadow:none;filter:none}
+.page-switcher{display:flex;justify-content:center;gap:8px;margin:18px auto 8px}
+.page-tab{min-width:150px;padding:9px 18px;border:3px solid #000;border-radius:8px;background:#1a1438;color:#aaa;font-size:17px;text-transform:uppercase;box-shadow:0 3px 0 #000}
+.page-tab.active{background:#ffcc00;color:#120e2e;box-shadow:0 3px 0 #000,inset 0 3px 0 rgba(255,255,255,.55)}
+#roster-page{width:100%;display:flex;flex-direction:column;align-items:center}
+#bracket-page{display:none;width:100%;max-width:1388px;flex-direction:column;align-items:center}
+body.brackets-active #roster-page{display:none}
+body.brackets-active #bracket-page{display:flex}
+body:not(.brackets-active) .about-footer-brackets{display:none}
+body.brackets-active .about-footer:not(.about-footer-brackets){display:none}
+.bracket-toolbar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:1000px;margin:0 auto 14px}
+.bracket-toolbar .search-input{min-width:180px}
+.bracket-actions{display:flex;gap:8px;flex:0 0 auto}
+.bracket-logo{display:block;width:min(360px,75vw);height:auto;max-height:150px;object-fit:contain;margin:0 auto 8px}
+.bracket-description{max-width:820px;margin:0 auto 22px;font-size:17px;line-height:1.45;color:#fff}
+.bracket-content{width:100%;min-width:0}
+.bracket-section{width:100%;margin:0 0 26px;text-align:left}
+.bracket-section>h2{margin:0 0 12px;color:#ffcc00;font-size:22px;text-transform:uppercase}
+.bracket-interaction-hint{margin:0 auto 14px;max-width:760px;color:#ffcc00;font-size:13px;line-height:1.4}
+.wf-search-empty{padding:10px;color:#ffcc00;text-align:center}
+.wf-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.wf-center{display:flex;justify-content:center}
+.wf-panel{box-sizing:border-box;width:fit-content;max-width:100%;padding:14px;background:#211a42;border:3px solid #000;border-radius:8px;box-shadow:0 5px 0 #000}
+.wf-panel h3{margin:0 0 10px;color:#ffcc00;font-size:18px;text-transform:uppercase}
+.wf-scroll{overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.wf-tree{position:relative;margin:0 auto;text-align:left}
+.wf-lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.wf-head{position:absolute;box-sizing:border-box;height:30px;display:flex;align-items:center;justify-content:center;padding:0 4px;background:#1a1438;border-bottom:2px solid #ffcc00;color:#fff;font-size:11px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.wf-match{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;background:#0d0a22;border:2px solid #000;border-radius:6px;overflow:hidden}
+.wf-team{box-sizing:border-box;width:100%;height:32px;flex:0 0 32px;display:flex;align-items:center;gap:7px;padding:0 0 0 7px;background:#1a1438;color:#fff;border:0;border-left:4px solid transparent;border-bottom:1px solid #000;border-radius:0;font-size:13px;text-align:left;cursor:default}
+.wf-match .wf-team:last-child{border-bottom:0}
+button.wf-team[data-act]{cursor:pointer}
+button.wf-team[data-act]:hover{background:#2b2254}
+.wf-team img,.wf-ico{width:22px;height:22px;flex:0 0 22px;object-fit:contain}
+.wf-team-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-team-score{flex:0 0 28px;align-self:stretch;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#ffcc00;font-size:14px}
+.wf-team.wf-empty{color:#7e79a8;font-style:italic;font-size:11px;padding-left:11px}
+.wf-team.winner{border-left-color:#35b951;background:#183c2b}
+.wf-team.dropped{border-left-color:#ffcc00}
+.wf-team.eliminated{border-left-color:#e03b3b;background:#2a1020;opacity:.65}
+.wf-team.eliminated .wf-team-name{text-decoration:line-through;text-decoration-color:#ff6b6b}
+.wf-team.search-match{background:#38330d;box-shadow:inset 0 0 0 2px #ffff00}
+.wf-team.search-dim{opacity:.35}
+.wf-champion{margin:16px auto 0;max-width:560px;padding:15px;background:#183c2b;border:3px solid #35b951;border-radius:8px;color:#fff;text-align:center;font-size:20px;text-transform:uppercase}
+.wf-champion img{width:44px;height:44px;object-fit:contain;vertical-align:middle;margin-right:10px}
+.wf-export-sheet .wf-scroll{overflow:visible}
+.bracket-score-fields{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:end;gap:8px}
+.bracket-score-fields label{min-width:0;display:flex;flex-direction:column;gap:6px;color:#fff;font-size:13px;text-align:center}
+.bracket-score-fields label span{min-height:34px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.bracket-score-fields input{width:100%;min-width:0;box-sizing:border-box;text-align:center;font-size:20px}
+.bracket-score-separator{padding-bottom:10px;color:#ffcc00;font-size:22px;text-align:center}
+.bracket-score-error{min-height:18px;margin:0;color:#ff8b8b;font-size:13px;text-align:center}
+.bracket-roster-preview{display:none;position:fixed;z-index:1250;width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;pointer-events:none}
+.bracket-roster-preview.active{display:block}
+.bracket-roster-card{width:100%;min-width:0;box-sizing:border-box}
+.wf-export-sheet{box-sizing:border-box;padding:32px;background:#120e2e;color:#fff;font-family:'Lilita One',sans-serif;text-align:center}
+.wf-export-sheet>img{display:block;width:360px;max-height:150px;object-fit:contain;margin:0 auto 12px}
+.wf-export-sheet .bracket-description{margin-bottom:20px}
+.wf-export-sheet .wf-gsl-scroll{overflow:visible}
+.wf-export-sheet .wf-gsl-grid{min-width:0;grid-template-rows:repeat(5,minmax(0,auto))}
+.wf-export-sheet .wf-playoff-scroll{overflow:visible}
+.wf-export-sheet .wf-team{cursor:default}
+@media (max-width:600px){
+  .page-switcher{margin:12px auto 4px}
+  .page-tab{min-width:0;padding:8px 14px;font-size:15px}
+  .bracket-toolbar{flex-wrap:wrap;margin-bottom:12px}
+  .bracket-toolbar .search-input{flex:1 1 100%;width:100%;min-width:0}
+  .bracket-logo{max-height:120px}
+  .bracket-description{font-size:14px;margin-bottom:16px}
+  .wf-groups{grid-template-columns:minmax(0,1fr);gap:12px}
+  .wf-group{padding:12px}
+  .wf-match-list{grid-template-columns:minmax(0,1fr)}
+  .bracket-section>h2{font-size:18px}
+  .bracket-roster-preview{max-height:60vh}
+}
+.wf-champ{overflow:hidden}
+.wf-champ-glow{position:relative;isolation:isolate;width:132px;height:132px;display:flex;align-items:center;justify-content:center}
+.wf-champ-glow::before{content:"";position:absolute;inset:-30px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(255,204,0,.6) 0%,rgba(255,204,0,.25) 45%,rgba(255,204,0,0) 70%)}
+.wf-champ-glow img{position:relative;width:100px;height:100px;object-fit:contain}
+
+/* mobile / touch */
+#bracket-page{min-width:0;max-width:100%}
+.wf-scroll{-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+@media (max-width:600px){
+  .wf-panel{padding:10px;width:100%}
+  .wf-panel h3{font-size:16px}
+  .wf-groups{gap:14px}
+  .bracket-interaction-hint{font-size:12px}
+  .bracket-toolbar .bracket-actions{width:100%;justify-content:center}
+}
+@media (hover:none),(pointer:coarse){
+  .bracket-roster-preview{display:none!important}   /* tapping a team opens the score popup instead */
+}
+/* "Group Stage" / "Playoffs" headings: centered, directly above the panels */
+.bracket-section{text-align:center}
+.bracket-section>h2{text-align:center;margin:0 0 10px}
+.bracket-corestats{margin:0;font-size:13px;line-height:1.4;color:#d2cfe2;text-align:center;text-shadow:none}
+.bracket-corestats a{color:#42c2ff;text-decoration:none}
+.bracket-corestats a:hover{color:#72d5ff;text-decoration:underline}
+.toolbar-action:disabled,
+.toolbar-action:disabled:hover{filter:grayscale(1) brightness(.55);cursor:not-allowed;transform:skewX(-4deg);box-shadow:0 2px 0 #000}
+#bracket-score-form{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wf-team:focus{outline:none}
+.wf-team:focus-visible{outline:2px solid #ffcc00;outline-offset:-2px}
+.bk-stepper{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.bk-team-name{min-height:34px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;text-align:center;overflow-wrap:anywhere}
+.bk-stepper-row{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.bk-step{flex:0 0 44px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;font-size:20px;line-height:1;color:#fff;background:#2b2254;border:3px solid #000;border-radius:8px;box-shadow:0 3px 0 #000;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.bk-step:hover{background:#3a2f70;filter:none}
+.bk-step:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.bk-step:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:0 3px 0 #000;background:#2b2254}
+.bk-value{flex:1 1 0;min-width:0;max-width:64px;height:48px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#ffcc00;background:#120e2e;border:3px solid #000;border-radius:8px;box-sizing:border-box}
+.bk-team-name{flex-direction:column;gap:6px}.bk-team-logo{width:36px;height:36px;object-fit:contain;flex:0 0 36px;display:block}
+.bk-team-text{min-width:0;overflow-wrap:anywhere}
+#bracket-score-form{gap:6px}
+#bracket-score-form .bk-stepper-row{margin-bottom:0}
+#bracket-score-form .bracket-score-error{margin:0}
+.bracket-corestats{margin-top:-4px}
+.wf-export-sheet .wf-groups{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;align-items:flex-start;gap:24px!important;grid-template-columns:none!important}
+.wf-export-sheet .wf-panel{width:fit-content!important;max-width:none!important}
+.flag-export{display:inline-block;min-width:20px;padding:0 3px;font-size:10px;line-height:15px;text-align:center;background:#2b2254;border:1px solid #777;border-radius:2px;color:#ccc}
 </style>
 </head>
 <body>
@@ -383,13 +685,17 @@ button.ach.has-img:hover{border-color:#ffcc00}
         <b>Liquipedia</b>
         <small>Brawl Esports encyclopedia</small>
       </div>
-      <div class="side-link" data-act="nav" data-url="https://www.leafstats.net" role="link" tabindex="0">
-        <b>Leafstats</b>
-        <small>Brawl Stars competitive data and analytics</small>
+      <div class="side-link" data-act="nav" data-url="https://corestats.pro" role="link" tabindex="0">
+        <b>Corestats</b>
+        <small>Brawl Stars competitive tools</small>
       </div>
       <div class="side-link" data-act="nav" data-url="https://www.bsen.news" role="link" tabindex="0">
         <b>BSEN</b>
         <small>Latest Brawl Esports news</small>
+      </div>
+      <div class="side-link" data-act="nav" data-url="https://slesdrafts.com/m" role="link" tabindex="0">
+        <b>Slesdrafts</b>
+        <small>Brawl Stars draft engine</small>
       </div>
     </div>
     <div class="sidebar-footer">Brawlteams &mdash; Brawl Stars Esports roster builder.</div>
@@ -399,27 +705,102 @@ button.ach.has-img:hover{border-color:#ffcc00}
     <hr/>
 </header>
 
-<p style="font-size: 20px; max-width: 700px; margin: 25px auto 30px auto; text-align: center; line-height: 1.3; color: #ffffff; letter-spacing: -0.3px;">
+<nav class="page-switcher" role="tablist" aria-label="Brawlteams pages">
+  <button class="page-tab active" id="roster-tab" type="button" role="tab" aria-selected="true" aria-controls="roster-page" data-act="page-tab" data-page="roster">Rostermania</button>
+  <button class="page-tab" id="bracket-tab" type="button" role="tab" aria-selected="false" aria-controls="bracket-page" data-act="page-tab" data-page="brackets">Brackets</button>
+</nav>
+
+<main id="roster-page" role="tabpanel" aria-labelledby="roster-tab">
+<p class="intro">
  View current rosters, change them and create custom ones. Pick a region and league, add players, staff and organizations from any region, run your own Rostermania and share it with people online. 
- <br> 
- <br>
- DISCLAIMER: Current rosters that are eliminated from the Brawl Stars Championship 2026 will already be adjusted according to Rostermania-rumors!
 </p>
 
-<p class="label">SELECT REGION:</p>
-<div id="main-tabs" class="tab-container"></div>
-
-<p id="league-label" class="label" hidden>SELECT LEAGUE:</p>
-<div id="sub-tabs" class="subtab-container"></div>
+<div class="pickers">
+  <div class="picker-col">
+    <p class="label">SELECT REGION:</p>
+    <div id="main-tabs" class="tab-container"></div>
+  </div>
+  <div class="picker-col">
+    <p id="league-label" class="label" hidden>SELECT LEAGUE:</p>
+    <div id="sub-tabs" class="subtab-container"></div>
+  </div>
+</div>
 
 <div class="toolbar">
-  <input id="q" class="search-input" placeholder="Search orgs, teams, players, staff..." autocomplete="off">
+  <input id="q" class="search-input" placeholder="Search orgs, teams, players or staff..." autocomplete="off">
   <button class="green-btn toolbar-action" data-act="newteam"><span>+ NEW ROSTER</span></button>
   <button class="blue-btn toolbar-action" data-act="export"><span>EXPORT</span></button>
   <button class="red-btn toolbar-action" data-act="reset"><span>RESET</span></button>
 </div>
 
 <div id="grid" class="teams-grid"></div>
+</main>
+
+<main id="bracket-page" role="tabpanel" aria-labelledby="bracket-tab" hidden>
+  <p class="intro">Pick match scores for upcoming Brawl Esports tornaments, follow each team through groups and playoffs, and crown your own Champion.</p>
+  <img class="bracket-logo" src="img/tournaments/wf2026.png" alt="World Finals 2026">
+  <p class="bracket-interaction-hint">Click either team to enter a score. Regular matches are Bo5, while the Bo7 Grand Final starts 1-0 for the Upper Bracket finalist.</p>
+  <div class="bracket-toolbar">
+    <input id="bracket-search" class="search-input" type="search" placeholder="Search participating orgs, teams, players or staff..." autocomplete="off" aria-label="Search World Finals teams and players">
+    <div class="bracket-actions">
+      <button class="blue-btn toolbar-action" type="button" data-act="bracket-export"><span>EXPORT</span></button>
+      <button class="red-btn toolbar-action" type="button" data-act="bracket-reset"><span>RESET</span></button>
+    </div>
+  </div>
+  <div id="bracket-content" class="bracket-content"></div>
+  
+  <section class="about-footer about-footer-brackets">
+    <h2>About</h2>
+
+    <div class="disclaimer-text">
+      Created and updated by<br>
+      <a href="https://x.com/LM_BS10" target="_blank">LM</a>
+    </div>
+
+    <div class="disclaimer-text">
+      Comparisons from<br>
+      <a href="https://corestats.pro" target="_blank" rel="noopener">Corestats</a>
+    </div>
+
+    <footer class="disclaimer-text">
+      <hr>
+      <p>Brawl Stars is a trademark of Supercell Oy. This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information, please visit <a href="https://supercell.com/en/fan-content-policy" target="_blank">Supercell's Fan Content Policy</a>.</p>
+    </footer>
+  </section>
+</main>
+
+<div id="bracket-score-modal" class="modal-overlay confirm-overlay" aria-hidden="true">
+  <form id="bracket-score-form" class="modal-content" role="dialog" aria-modal="true" aria-labelledby="bracket-score-title" aria-describedby="bracket-score-note">
+    <h3 id="bracket-score-title" class="modal-title"></h3>
+    <p id="bracket-score-note" class="confirm-text"></p>
+    <div class="bracket-score-fields">
+      <div class="bk-stepper">
+        <span class="bk-team-name" id="bracket-score-name-a"></span>
+        <div class="bk-stepper-row">
+          <button type="button" class="bk-step" data-step="a:-1" aria-label="Decrease score for team A">&#9664;</button>
+          <output id="bracket-score-a" class="bk-value" aria-live="polite">0</output>
+          <button type="button" class="bk-step" data-step="a:1" aria-label="Increase score for team A">&#9654;</button>
+        </div>
+      </div>
+      <span class="bracket-score-separator">:</span>
+      <div class="bk-stepper">
+        <span class="bk-team-name" id="bracket-score-name-b"></span>
+        <div class="bk-stepper-row">
+          <button type="button" class="bk-step" data-step="b:-1" aria-label="Decrease score for team B">&#9664;</button>
+          <output id="bracket-score-b" class="bk-value" aria-live="polite">0</output>
+          <button type="button" class="bk-step" data-step="b:1" aria-label="Increase score for team B">&#9654;</button>
+        </div>
+      </div>
+    </div>
+    <p id="bracket-score-error" class="bracket-score-error" aria-live="polite"></p>
+    <p class="bracket-corestats">Unsure about the result? <a id="bracket-corestats" href="#" target="_blank" rel="noopener">COMPARE the 2 teams on Corestats!</a></p>
+    <div class="confirm-actions">
+      <button class="cancel-btn toolbar-action" type="button" data-act="close-bracket-score"><span>CANCEL</span></button>
+      <button class="green-btn toolbar-action" type="submit"><span>SAVE SCORE</span></button>
+    </div>
+  </form>
+</div>
+<div id="bracket-roster-preview" class="bracket-roster-preview" aria-hidden="true"></div>
 
 <div id="modal" class="modal-overlay" data-act="close-bg">
   <div class="modal-content">
@@ -446,7 +827,12 @@ button.ach.has-img:hover{border-color:#ffcc00}
     </div>
   </div>
 </div>
+<div id="export-loading" class="loading-overlay" role="status" aria-live="polite" aria-hidden="true">
+  <div class="spinner"></div>
+  <p>Exporting...</p>
+</div>
 <div id="achievement-popup" class="achievement-popup" role="tooltip" aria-hidden="true"></div>
+<div id="transfer-popup" class="transfer-popup" role="tooltip" aria-hidden="true"></div>
 <div id="export-modal" class="export-overlay" data-act="close-export-bg" aria-hidden="true">
   <section class="export-dialog" role="dialog" aria-modal="true" aria-labelledby="export-title">
     <button class="export-close" type="button" data-act="close-export" aria-label="Close export menu"><span class="export-close-icon" aria-hidden="true">×</span></button>
@@ -454,19 +840,13 @@ button.ach.has-img:hover{border-color:#ffcc00}
     <div class="export-share-panel">
       <div>
         <h2 id="export-title">Share rosters</h2>
-        <p>Your Rosters are set. Now you can share them, download them or copy them.</p>
+        <p id="export-description">Your Rosters are set. Now you can share them, download them or copy them.</p>
       </div>
       <div class="export-actions">
         <button class="blue-btn toolbar-action" data-act="share-export"><span>SHARE / SAVE</span></button>
         <button class="blue-btn toolbar-action" data-act="download-export"><span>DOWNLOAD PNG</span></button>
         <button class="blue-btn toolbar-action" data-act="copy-export"><span>COPY IMAGE</span></button>
       </div>
-      <div class="export-share-links">
-        <a class="blue-btn toolbar-action export-share-link" data-act="social-export" data-service="x" href="https://twitter.com/intent/tweet?text=Check%20out%20my%20Brawlteams%20rosters" target="_blank" rel="noopener"><span>Twitter</span></a>
-        <a class="blue-btn toolbar-action export-share-link" data-act="social-export" data-service="reddit" href="https://www.reddit.com/submit?title=My%20Brawlteams%20rosters" target="_blank" rel="noopener"><span>Reddit</span></a>
-        <a class="blue-btn toolbar-action export-share-link" data-act="social-export" data-service="discord" href="https://discord.com/channels/@me" target="_blank" rel="noopener"><span>Discord</span></a>
-      </div>
-      <p class="export-note">On iPhone or iPad, choose “Save Image” in the share sheet. Social sites may ask you to attach the PNG after opening.</p>
       <p id="export-status" class="export-status" aria-live="polite"></p>
     </div>
   </section>
@@ -631,7 +1011,7 @@ const DB = {
     creo: {n:'Creo', sub:'Challengers Korea', cc:'KR', ach:[]}, 
     moding: {n:'Moding', sub:'Challengers Korea', cc:'KR', ach:[]}, 
     nicebear: {n:'Nicebear', sub:'Challengers Korea', cc:'KR', ach:[]}, 
-    geki: {n:'Geki', sub:'Challengers APAC', cc:'TW', ach:[]}, 
+    geki: {n:'Geki', sub:'Championship East Asia', cc:'TW', ach:[]}, 
     meow_2: {n:'Meow', sub:'Challengers APAC', cc:'TW', ach:[]}, 
     bonox: {n:'BONOX', sub:'Challengers Korea', cc:'KR', ach:[]}, 
     siro: {n:'Siro', sub:'Challengers Korea', cc:'KR', ach:[]}, 
@@ -640,6 +1020,20 @@ const DB = {
     fengou: {n:'Fengou', sub:'Championship China', cc:'HK', ach:[]},
     cryingman: {n:'CryingMan', sub:'Challengers NA East', cc:'KR', ach:[]},
     marlexzz: {n:'MaRLeXZZ', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    sunrise: {n:'SunRise', sub:'Championship East Asia', cc:'HK', ach:[]},
+    nelu215: {n:'Nelu215', sub:'Championship East Asia', cc:'TW', ach:[]}, 
+    sun: {n:'Sun', sub:'Championship East Asia', cc:'JP', ach:[]},
+    sourin: {n:'Sourin', sub:'Championship East Asia', cc:'JP', ach:[]}, 
+    yukimll: {n:'YuKiMll', sub:'Championship East Asia', cc:'JP', ach:[]},
+    ponkey: {n:'Ponkey', sub:'Championship East Asia', cc:'JP', ach:[]}, 
+    ater: {n:'Ater', sub:'Championship East Asia', cc:'JP', ach:[]},
+    midoronashi: {n:'Midoronashi', sub:'Championship East Asia', cc:'JP', ach:[]}, 
+    もちのすけ: {n:'もちのすけ', sub:'Championship East Asia', cc:'JP', ach:[]},
+    モコモコ羊ちゃん: {n:'モコモコ羊ちゃん', sub:'Championship East Asia', cc:'JP', ach:[]},
+    ドブ枠じゅげむ: {n:'ドブ枠じゅげむ', sub:'Championship East Asia', cc:'JP', ach:[]}, 
+    tenma: {n:'Tenma', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    legend_x: {n:'Legend X', sub:'Challengers APAC', cc:'AU', ach:[]}, 
+    skarjos: {n:'SkarjOS', sub:'Challengers APAC', cc:'AU', ach:[]}, 
 
     angelboy: {n:'Angelboy', sub:'Championship EMEA', cc:'UA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Angelboy earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Angelboy earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]}, 
     guesti: {n:'Guesti', sub:'Championship EMEA', cc:'UA', ach:[]},
@@ -656,14 +1050,14 @@ const DB = {
     ikaoss: {n:'IKaoss', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/mf2020.png', event:'March Monthly Finals 2020', t:'IKaoss won the March Monthly Finals 2020 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'IKaoss earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'IKaoss earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'IKaoss earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}]}, 
     marco: {n:'Marco', sub:'Championship EMEA', cc:'IT', ach:[{logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Marco earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}]}, 
     subeme: {n:'Subeme', sub:'Championship EMEA', cc:'IT', ach:[{logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Subeme earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}]}, 
-    nowy297: {n:'Nowy297', sub:'Championship EMEA', cc:'PL', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'Nowy297 won the World Finals 2023 in Jönköping🇸🇪'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Nowy297 earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}]},
-    gero: {n:'GeRo', sub:'Championship EMEA', cc:'PL', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'GeRo won the World Finals 2023 in Jönköping🇸🇪'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'GeRo earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}]}, 
-    enraged: {n:'Enraged', sub:'Championship EMEA', cc:'GB', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Enraged earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Enraged earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}]}, 
+    nowy297: {n:'Nowy297', sub:'Championship EMEA', cc:'PL', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'Nowy297 won the World Finals 2023 in Jönköping🇸🇪'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Nowy297 earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}, {logo:'img/tournaments/wf2026.png', event:'World Finals 2026', t:'Nowy297 won the World Finals 2026 in Tokyo🇯🇵'}]},
+    gero: {n:'GeRo', sub:'Championship EMEA', cc:'PL', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'GeRo won the World Finals 2023 in Jönköping🇸🇪'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'GeRo earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}, {logo:'img/tournaments/wf2026.png', event:'World Finals 2026', t:'GeRo won the World Finals 2026 in Tokyo🇯🇵'}]}, 
+    enraged: {n:'Enraged', sub:'Championship EMEA', cc:'GB', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Enraged earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Enraged earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}, {logo:'img/tournaments/wf2026.png', event:'World Finals 2026', t:'Enraged won the World Finals 2026 in Tokyo🇯🇵'}]}, 
     lenain: {n:'LeNain', sub:'Championship EMEA', cc:'CH', ach:[]},
     dompe: {n:'Dompe', sub:'Championship EMEA', cc:'ES', ach:[]},
     nes: {n:'Nes', sub:'Championship EMEA', cc:'FR', ach:[]},
     salty: {n:'Salty', sub:'Championship EMEA', cc:'CZ', ach:[]},
-    mehli: {n:'Mehli', sub:'Championship EMEA', cc:'DE', ach:[]},
+    melih: {n:'Melih', sub:'Championship EMEA', cc:'DE', ach:[]},
     dede: {n:'Dede', sub:'Championship EMEA', cc:'GR', ach:[]},
     tomzy: {n:'Tomzy', sub:'Championship EMEA', cc:'GB', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Tomzy earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]}, 
     yuffy: {n:'Yuffy', sub:'Championship EMEA', cc:'TR', ach:[]},
@@ -678,7 +1072,7 @@ const DB = {
     gugu: {n:'GuGu', sub:'Challengers France', cc:'FR', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'GuGu earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}]},
     tizzou: {n:'Tizzou', sub:'Challengers France', cc:'FR', ach:[]},
     brosta: {n:'Brosta', sub:'Challengers France', cc:'FR', ach:[]},
-    shawn: {n:'Shawn', sub:'Challengers France', cc:'FR', ach:[]},
+    shawnn: {n:'Shawnn', sub:'Challengers France', cc:'FR', ach:[]},
     decaii: {n:'Decaii', sub:'Championship EMEA', cc:'RS', ach:[]},
     remica: {n:'Remica', sub:'Championship EMEA', cc:'RS', ach:[]},
     coverz: {n:'Coverz', sub:'Championship EMEA', cc:'DE', ach:[]},
@@ -698,7 +1092,6 @@ const DB = {
     mine: {n:'Mine', sub:'Challengers EMEA', cc:'PL', ach:[]},
     skyriikzz: {n:'SkYRiiKZz', sub:'Challengers DACH', cc:'AT', ach:[]},
     a: {n:'A', sub:'Challengers EMEA', cc:'GB', ach:[]},
-    kapi: {n:'Kapi', sub:'Challengers DACH', cc:'DE', ach:[]},
     suffo: {n:'Suffo', sub:'Challengers EMEA', cc:'GB', ach:[]},
     sanfire: {n:'SanFire', sub:'Challengers DACH', cc:'DE', ach:[]},
     yannic: {n:'Yannic', sub:'Challengers DACH', cc:'CH', ach:[]},
@@ -781,6 +1174,15 @@ const DB = {
     trav: {n:'Trav', sub:'Challengers EMEA', cc:'GB', ach:[]},
     rr1446: {n:'RR1446', sub:'Challengers EMEA', cc:'JO', ach:[]},
     oicwap: {n:'Oicwap', sub:'Challengers EMEA', cc:'PL', ach:[]},
+    slesta: {n:'Slesta', sub:'Challengers DACH', cc:'DE', ach:[]},
+    oneshot: {n:'Oneshot', sub:'Challengers DACH', cc:'DE', ach:[]},
+    destiny: {n:'Destiny', sub:'Challengers DACH', cc:'KR', ach:[]},
+    kapi: {n:'Kapi', sub:'Challengers DACH', cc:'PL', ach:[]},
+    jungle: {n:'Jungle', sub:'Challengers EMEA', cc:'RO', ach:[]},
+    cracky: {n:'Cracky', sub:'Challengers DACH', cc:'CH', ach:[]},
+    jason_3: {n:'Jason', sub:'Challengers DACH', cc:'DE', ach:[]},
+    stoprob: {n:'StopRob', sub:'Challengers EMEA', cc:'RU', ach:[]},
+    bbgs: {n:'BBgs', sub:'Challengers EMEA', cc:'RU', ach:[]},
 
     prozy: {n:'Prozy', sub:'Championship South America', cc:'PE', ach:[]},
     portox: {n:'Portox', sub:'Championship South America', cc:'AR', ach:[]},
@@ -857,6 +1259,19 @@ const DB = {
     guigool: {n:'GuiGooL', sub:'Challengers Brazil', cc:'BR', ach:[]},
     kaduh: {n:'Kaduh', sub:'Challengers Brazil', cc:'BR', ach:[]},
     lukitas: {n:'Lukitas', sub:'Challengers SA West', cc:'AR', ach:[]},
+    sterixx: {n:'Sterixx', sub:'Championship South America', cc:'BR', ach:[]},
+    br_rqcrow: {n:'BR RQCrow', sub:'Championship South America', cc:'BR', ach:[]},
+    phz: {n:'Phz', sub:'Championship South America', cc:'BR', ach:[]},
+    daidote: {n:'Daidote', sub:'Championship South America', cc:'PE', ach:[]},
+    benjaxx: {n:'Benjaxx', sub:'Championship South America', cc:'CL', ach:[]},
+    badlioncheat: {n:'Badlioncheat', sub:'Championship South America', cc:'PE', ach:[]},
+    fortistars: {n:'FortiStars', sub:'Championship South America', cc:'BR', ach:[]},
+    jonatas: {n:'Jonatas', sub:'Championship South America', cc:'BR', ach:[]},
+    mito: {n:'Mito', sub:'Championship South America', cc:'BR', ach:[]},
+    mega_prime: {n:'Mega Prime', sub:'Championship South America', cc:'BR', ach:[]},
+    luking: {n:'Luking', sub:'Championship South America', cc:'BR', ach:[]},
+    dex: {n:'Dex', sub:'Championship South America', cc:'BR', ach:[]},
+    killer: {n:'Killer', sub:'Challengers SA West', cc:'GT', ach:[]},
 
     rbm: {n:'RBM', sub:'Championship North America', cc:'MX', ach:[]},
     lxffy: {n:'Lxffy', sub:'Championship North America', cc:'PR', ach:[]},
@@ -896,7 +1311,7 @@ const DB = {
     math: {n:'Math', sub:'Challengers NA East', cc:'CA', ach:[]},
     sam: {n:'Sam', sub:'Challengers NA East', cc:'US', ach:[]},
     alyanys: {n:'Alyanys', sub:'Challengers NA West', cc:'MX', ach:[]},
-    charlz: {n:'Charlz', sub:'Challengers NA West', cc:'PR', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Charlz earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}]},
+    charlz: {n:'Charlz', sub:'Challengers NA West', cc:'US', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Charlz earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}]},
     toxicgenie: {n:'ToxicGenie', sub:'Challengers NA East', cc:'CA', ach:[]},
     jigsaw: {n:'JIGSAW', sub:'Challengers NA East', cc:'CA', ach:[]},
     square: {n:'Square', sub:'Challengers NA East', cc:'CA', ach:[]},
@@ -926,7 +1341,18 @@ const DB = {
     diegofr: {n:'Diegofr', sub:'Challengers NA West', cc:'MX', ach:[]},
     nando: {n:'Nando', sub:'Challengers NA West', cc:'MX', ach:[]},
     juice_box: {n:'Juice Box', sub:'Challengers NA East', cc:'CA', ach:[]},
-        
+    kayjayoh: {n:'Kayjayoh', sub:'Championship North America', cc:'US', ach:[]},
+    darkwolf: {n:'DarkWolf', sub:'Championship North America', cc:'PA', ach:[]},
+    polone: {n:'Polone', sub:'Championship North America', cc:'CR', ach:[]},
+    akeno: {n:'Akeno', sub:'Championship North America', cc:'PA', ach:[]},
+    pika: {n:'Pika', sub:'Championship North America', cc:'US', ach:[]},
+    pierre: {n:'Pierre', sub:'Championship North America', cc:'CA', ach:[]},
+    toxicasher: {n:'ToxicAsher', sub:'Challengers NA East', cc:'US', ach:[]},
+    zoulan: {n:'Zoulan', sub:'Championship North America', cc:'PR', ach:[]},
+    lukiebear: {n:'Lukiebear', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Lukiebear earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as a manager'}]},
+    og: {n:'OG', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'OG earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}]},
+    cori: {n:'Cori', sub:'Challengers NA East', cc:'CA', ach:[]},
+
     diuqiang: {n:'DiuQiang', sub:'Championship China', cc:'CN', ach:[]},
     dynamike: {n:'DynaMike', sub:'Championship China', cc:'CN', ach:[]},
     xpr: {n:'XPR', sub:'Championship China', cc:'CN', ach:[]},
@@ -984,12 +1410,15 @@ const DB = {
     hurthong: {n:'HurtHong', sub:'Championship China', cc:'CN', ach:[]},
     builder: {n:'Builder', sub:'Championship China', cc:'CN', ach:[]},
     _1764: {n:'1764', sub:'Championship China', cc:'CN', ach:[]},
+    pigboy: {n:'Pigboy', sub:'Championship China', cc:'CN', ach:[]}, 
+    lenglinboy: {n:'Lenglinboy', sub:'Championship China', cc:'CN', ach:[]}, 
+    桃子: {n:'桃子', sub:'Championship China', cc:'CN', ach:[]}, 
   },
 
   staff: {
-    mameshi: {n:'Mameshi', role:'HC', sub:'Championship East Asia', cc:'JP', ach:[{logo:'img/tournaments/wf2021.png', event:'World Finals 2021', t:'Mameshi won the World Finals 2021 in Bucharest🇷🇴 as a head coach'}]},
+    mameshi: {n:'Mameshi', role:'HC', sub:'Championship East Asia', cc:'JP', ach:[{logo:'img/tournaments/wf2021.png', event:'World Finals 2021', t:'Mameshi won the World Finals 2021 in Bucharest🇷🇴'}]},
     taro: {n:'TARO', role:'M', sub:'Championship East Asia', cc:'JP', ach:[]},
-    relyh: {n:'Relyh', role:'HC', sub:'Championship East Asia', cc:'JP', ach:[{logo:'img/tournaments/wf2020.png', event:'World Finals 2020', t:'Relyh won the World Finals 2020, which were held Online🌏 as a head coach'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Relyh earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as a head coach'}, {logo:'img/tournaments/wf2025.png', event:'World Finals 2025', t:'Relyh won the World Finals 2025 in Stockholm🇸🇪 as a head coach'}]},
+    relyh: {n:'Relyh', role:'HC', sub:'Championship East Asia', cc:'JP', ach:[{logo:'img/tournaments/wf2020.png', event:'World Finals 2020', t:'Relyh won the World Finals 2020, which were held Online🌏'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Relyh earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as a head coach'}, {logo:'img/tournaments/wf2025.png', event:'World Finals 2025', t:'Relyh won the World Finals 2025 in Stockholm🇸🇪 as a head coach'}]},
     xena: {n:'Xena', role:'A', sub:'Championship East Asia', cc:'JP', ach:[]},
     royale: {n:'Royale', role:'HC', sub:'Challengers APAC', cc:'SG', ach:[]},
     wigglyspoo: {n:'Wigglyspoo', role:'HC', sub:'Challengers APAC', cc:'SG', ach:[]},
@@ -1018,11 +1447,11 @@ const DB = {
     dorian: {n:'Dorian', role:'HC', sub:'Championship EMEA', cc:'IT', ach:[]},
     lollo: {n:'Lollo', role:'M', sub:'Championship North America', cc:'IT', ach:[]},
     inso: {n:'Inso', role:'HC', sub:'Championship EMEA', cc:'IT', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'Inso won the World Finals 2023 in Jönköping🇸🇪 as a head coach'}]},
-    abdzz: {n:'Abdzz', role:'A', sub:'Championship China', cc:'MA', ach:[]},
+    abdzz: {n:'Abdzz', role:'A', sub:'Championship China', cc:'ES', ach:[]},
     drizz: {n:'Drizz', role:'A', sub:'Championship North America', cc:'MA', ach:[]},
     lexus: {n:'Lexus', role:'M', sub:'Championship North America', cc:'MA', ach:[]},
     domori: {n:'Domori', role:'A', sub:'Challengers EMEA', cc:'PL', ach:[]},
-    kapi: {n:'Kapi', role:'HC', sub:'Championship North America', cc:'DE', ach:[]},
+    kapi: {n:'Kapi', role:'HC', sub:'Championship North America', cc:'PL', ach:[]},
     kvalafar: {n:'KValafar', role:'M', sub:'Championship EMEA', cc:'PT', ach:[]},
     kiko: {n:'Kiko', role:'M', sub:'Challengers APAC', cc:'PT', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Kiko earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as a manager'}]},
     matos: {n:'Matos', role:'M', sub:'Challengers South Europe', cc:'PT', ach:[]},
@@ -1030,7 +1459,7 @@ const DB = {
     alez: {n:'Alez', role:'M', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/mm2023.png', event:'Mobile Masters 2023', t:'Alez won the Mobile Masters 2023 in Chiba🇯🇵 as a manager'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Alez earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a manager'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Alez earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as a manager'}]},
     daantz: {n:'DaaNTz', role:'HC', sub:'Championship EMEA', cc:'ES', ach:[]},
     ignacius: {n:'Ignacius', role:'HC', sub:'Challengers South Europe', cc:'ES', ach:[{logo:'img/tournaments/mf2020.png', event:'March Monthly Finals 2020', t:'Ignacius won the March Monthly Finals 2020 in Katowice🇵🇱 as a head coach'}]},
-    kiwii: {n:'Kiwii', role:'A', sub:'Challengers South Europe', cc:'ES', ach:[{logo:'img/tournaments/mf2020.png', event:'March Monthly Finals 2020', t:'Kiwii won the March Monthly Finals 2020 in Katowice🇵🇱 as an analyst'}]},
+    kiwii: {n:'Kiwii', role:'A', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/mf2020.png', event:'March Monthly Finals 2020', t:'Kiwii won the March Monthly Finals 2020 in Katowice🇵🇱 as an analyst'}]},
     liechem: {n:'Liechem', role:'HC', sub:'Challengers South Europe', cc:'ES', ach:[]},
     oscardc: {n:'OscarDC', role:'A', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/mm2023.png', event:'Mobile Masters 2023', t:'OscarDC won the Mobile Masters 2023 in Chiba🇯🇵 as an analyst'}]},
     pedro_guijarro: {n:'Pedro Guijarro', role:'HC', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Pedro Guijarro earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as a head coach'}]},
@@ -1041,7 +1470,7 @@ const DB = {
     vid: {n:'Vid', role:'A', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/wf2024.png', event:'World Finals 2024', t:'Vid won the World Finals 2024 in Helsinki🇫🇮 as an analyst'}, {logo:'img/tournaments/bc2025.png', event:'Brawl Cup 2025', t:'Vid won the Brawl Cup 2025 in Dallas🇺🇸 as an analyst'}, {logo:'img/tournaments/bc2026.png', event:'Brawl Cup 2026', t:'Vid won the Brawl Cup 2026 in Berlin🇩🇪 as an analyst'}]},
     xcasta: {n:'XCasta', role:'HC', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'XCasta earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as an analyst'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'XCasta earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as an analyst'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'XCasta earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳 as a head coach'}]},
     mighty: {n:'Mighty', role:'M', sub:'Championship EMEA', cc:'TR', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Mighty earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a manager'}, {logo:'img/tournaments/cf2026.png', event:'Challengers Finals 2026', t:'Mighty won the Challengers Finals 2026 in Istanbul🇹🇷 as a manager'}]},
-    chloun: {n:'Chloun', role:'HC', sub:'Championship EMEA', cc:'UA', ach:[{logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Chloun earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳 as a head coach'}]},
+    chloun: {n:'Chloun', role:'M', sub:'Championship EMEA', cc:'UA', ach:[{logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Chloun earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳 as a head coach'}, {logo:'img/tournaments/wf2026.png', event:'World Finals 2026', t:'Chloun won the World Finals 2026 in Tokyo🇯🇵 as a manager'}]},
     canaan: {n:'Canaan', role:'HC', sub:'Championship EMEA', cc:'GB', ach:[{logo:'img/tournaments/wf2024.png', event:'World Finals 2024', t:'Canaan won the World Finals 2024 in Helsinki🇫🇮 as a head coach'}, {logo:'img/tournaments/bc2025.png', event:'Brawl Cup 2025', t:'Canaan won the Brawl Cup 2025 in Dallas🇺🇸 as a head coach'}, {logo:'img/tournaments/bc2026.png', event:'Brawl Cup 2026', t:'Canaan won the Brawl Cup 2026 in Berlin🇩🇪 as a head coach'}]},
     bayu: {n:'Bayu', role:'HC', sub:'Challengers EMEA', cc:'NL', ach:[]},
     selavi: {n:'Selavi', role:'HC', sub:'Challengers EMEA', cc:'RU', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Selavi earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as a head coach'}]},
@@ -1053,6 +1482,11 @@ const DB = {
     wsmoon: {n:'WSMoon', role:'M', sub:'Championship EMEA', cc:'FR', ach:[]},
     fedeilrobo: {n:'Fedeilrobo', role:'HC', sub:'Challengers South Europe', cc:'IT', ach:[]},
     cloce: {n:'Cloce', role:'M', sub:'Challengers EMEA', cc:'IE', ach:[]},
+    luspikk: {n:'LusPikK', role:'A', sub:'Challengers South Europe', cc:'ES', ach:[]},
+    heisenberg: {n:'Heisenberg', role:'HC', sub:'Challengers South Europe', cc:'ES', ach:[]},
+    cosmicdoughnut: {n:'CosmicDoughnut', role:'HC', sub:'Challengers EMEA', cc:'AM', ach:[]},
+    frexi: {n:'Frexi', role:'A', sub:'Challengers South Europe', cc:'ES', ach:[]},
+    anubis: {n:'Anubis', role:'A', sub:'Challengers EMEA', cc:'RO', ach:[]},
 
     sebas: {n:'Sebas', role:'HC', sub:'Championship East Asia', cc:'CO', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as an analyst'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a head coach'}]},
     joaking: {n:'Joaking', role:'HC', sub:'Challengers SA West', cc:'AR', ach:[]},
@@ -1060,10 +1494,10 @@ const DB = {
     mariano: {n:'Mariano', role:'HC', sub:'Challengers SA West', cc:'AR', ach:[]},
     trekking: {n:'Trekking', role:'A', sub:'Championship South America', cc:'AR', ach:[]},
     _8viruss: {n:'8Viruss', role:'A', sub:'Challengers Brazil', cc:'BR', ach:[]},
-    acee: {n:'Acee', role:'HC', sub:'Championship East Asia', cc:'BR', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Acee earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as a head coach'}]},
+    acee: {n:'Acee', role:'A', sub:'Championship EMEA', cc:'BR', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Acee earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as a head coach'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Acee earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳 as an analyst'}, {logo:'img/tournaments/wf2026.png', event:'World Finals 2026', t:'Acee won the World Finals 2026 in Tokyo🇯🇵 as an analyst'}]},
     kaiki: {n:'Kaiki', role:'A', sub:'Challengers Brazil', cc:'BR', ach:[]},
     nic: {n:'Nic', role:'A', sub:'Challengers Brazil', cc:'BR', ach:[]},
-    quinaia: {n:'Quinaia', role:'HC', sub:'Challengers Brazil', cc:'BR', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Quinaia earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as an analyst'}]},
+    quinaia: {n:'Quinaia', role:'A', sub:'Championship North America', cc:'BR', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Quinaia earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as an analyst'}]},
     ricky: {n:'Ricky', role:'A', sub:'Championship EMEA', cc:'BR', ach:[]},
     murilek: {n:'Murilek', role:'A', sub:'Challengers Brazil', cc:'BR', ach:[]},
     alchemicalx: {n:'AlchemicalX', role:'HC', sub:'Championship South America', cc:'CL', ach:[]},
@@ -1073,7 +1507,7 @@ const DB = {
     martins: {n:'Martins', role:'M', sub:'Challengers Brazil', cc:'BR', ach:[]},
     hipes: {n:'Hipes', role:'HC', sub:'Challengers Brazil', cc:'BR', ach:[]},
 
-    killer: {n:'Killer', role:'HC', sub:'Championship North America', cc:'GT', ach:[]},
+    killer: {n:'Killer', role:'HC', sub:'Championship South America', cc:'GT', ach:[]},
     og: {n:'OG', role:'HC', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'OG earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}]},
     cori: {n:'Cori', role:'HC', sub:'Challengers NA East', cc:'CA', ach:[]},
     lukiebear: {n:'Lukiebear', role:'HC', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Lukiebear earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as a manager'}]},
@@ -1085,7 +1519,7 @@ const DB = {
     sward: {n:'Sward', role:'HC', sub:'Challengers NA East', cc:'US', ach:[]},
     torchy: {n:'Torchy', role:'HC', sub:'Challengers NA East', cc:'US', ach:[]},
     acro: {n:'Acro', role:'M', sub:'Championship North America', cc:'US', ach:[]},
-    zoulan: {n:'Zoulan', role:'HC', sub:'Championship North America', cc:'PR', ach:[]},
+    zoulan: {n:'Zoulan', role:'HC', sub:'Championship EMEA', cc:'PR', ach:[]},
 
     koalano: {n:'Koalano', role:'AC', sub:'Championship China', cc:'CN', ach:[]},
     kroos: {n:'Kroos', role:'A', sub:'Championship China', cc:'CN', ach:[]},
@@ -1109,6 +1543,10 @@ const DB = {
     fz: {n:'Frenzy Esports', sub:'Championship East Asia', homeRegion:'Asia Pacific', cc:'JP', logo:'img/teams/fz.png', ach:[]},
     rc: {n:'REJECT', sub:'Championship East Asia', homeRegion:'Asia Pacific', cc:'JP', logo:'img/teams/rc.png', ach:[]},
     axis: {n:'AXIS e-Sports', sub:'Championship East Asia', homeRegion:'Asia Pacific', cc:'JP', logo:'img/teams/axis.png', ach:[]},
+    nes: {n:'F/A Not Easy', sub:'Championship East Asia', homeRegion:'Asia Pacific', cc:'TW', logo:'img/teams/misc.png', ach:[]},
+    flc: {n:'F/A Team Falcons', sub:'Championship East Asia', homeRegion:'Asia Pacific', cc:'JP', logo:'img/teams/misc.png', ach:[]},
+    モーティス: {n:'F/A モーティス絶対使わないです', sub:'Championship East Asia', homeRegion:'Asia Pacific', cc:'JP', logo:'img/teams/misc.png', ach:[]},
+    モングラー: {n:'F/A モングラール建築', sub:'Championship East Asia', homeRegion:'Asia Pacific', cc:'JP', logo:'img/teams/misc.png', ach:[]},
     wwl: {n:'WWL Esports', sub:'Challengers Korea', homeRegion:'Asia Pacific', cc:'US', logo:'img/teams/wwl.png', ach:[]},
     ovc: {n:'Overcome', sub:'Challengers APAC', homeRegion:'Asia Pacific', cc:'HK', logo:'img/teams/ovc.png', ach:[]},
     rntx: {n:'Revenant XSpark', sub:'Challengers APAC', homeRegion:'Asia Pacific', cc:'IN', logo:'img/teams/rntx.png', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Revenant XSpark earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Revenant XSpark earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]},
@@ -1126,10 +1564,10 @@ const DB = {
 
     fut: {n:'FUT Esports', sub:'Championship EMEA', homeRegion:'EMEA', cc:'TR', logo:'img/teams/fut.png', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'FUT Esports earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}]},
     hmb: {n:'HMBLE', sub:'Championship EMEA', homeRegion:'EMEA', cc:'IT', logo:'img/teams/hmb.png', ach:[{logo:'img/tournaments/wf2024.png', event:'World Finals 2024', t:'HMBLE won the World Finals 2024 in Helsinki🇫🇮'}, {logo:'img/tournaments/bc2025.png', event:'Brawl Cup 2025', t:'HMBLE won the Brawl Cup 2025 in Dallas🇺🇸'}, {logo:'img/tournaments/bc2026.png', event:'Brawl Cup 2026', t:'HMBLE won the Brawl Cup 2026 in Berlin🇩🇪'}]},
-    ttm: {n:'Totem Esports', sub:'Championship EMEA', homeRegion:'EMEA', cc:'IT', logo:'img/teams/ttm.png', ach:[{logo:'img/tournaments/mm2023.png', event:'Mobile Masters 2023', t:'Totem Esports won the Mobile Masters 2023 in Chiba🇯🇵'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Totem Esports earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Totem Esports earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]},
+    ttm: {n:'Reply Totem', sub:'Championship EMEA', homeRegion:'EMEA', cc:'IT', logo:'img/teams/ttm.png', ach:[{logo:'img/tournaments/mm2023.png', event:'Mobile Masters 2023', t:'Reply Totem won the Mobile Masters 2023 in Chiba🇯🇵'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Reply Totem earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Reply Totem earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]},
     novo: {n:'NOVO Esports', sub:'Championship EMEA', homeRegion:'EMEA', cc:'IT', logo:'img/teams/novo.png', ach:[]},
     th: {n:'Team Heretics', sub:'Championship EMEA', homeRegion:'EMEA', cc:'ES', logo:'img/teams/th.png', ach:[{logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Team Heretics earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}]},
-    navi: {n:'Natus Vincere', sub:'Championship EMEA', homeRegion:'EMEA', cc:'UA', logo:'img/teams/navi.png', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Natus Vincere earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Natus Vincere earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}]},
+    navi: {n:'Natus Vincere', sub:'Championship EMEA', homeRegion:'EMEA', cc:'UA', logo:'img/teams/navi.png', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Natus Vincere earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Natus Vincere earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳'}, {logo:'img/tournaments/wf2026.png', event:'World Finals 2026', t:'Natus Vincere won the World Finals 2026 in Tokyo🇯🇵'}]},
     cgn: {n:'CGN Esports', sub:'Championship EMEA', homeRegion:'EMEA', cc:'DE', logo:'img/teams/cgn.png', ach:[]},
     big: {n:'BIG', sub:'Championship EMEA', homeRegion:'EMEA', cc:'DE', logo:'img/teams/big.png', ach:[]},
     kbp: {n:'F/A Kebap', sub:'Championship EMEA', homeRegion:'EMEA', cc:'TR', logo:'img/teams/kbp.png', ach:[]},
@@ -1160,7 +1598,12 @@ const DB = {
     trb_eu: {n:'Tribe Gaming EU', sub:'Challengers EMEA', homeRegion:'EMEA', cc:'US', logo:'img/teams/trb_eu.png', ach:[]},
     bk: {n:'BK ROG Esports', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/bk.png', ach:[]},
     cm: {n:'CODEMAGIC', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/cm.png', ach:[]},
-    
+    tgrb: {n:'F/A Togrubi', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/tgrb.png', ach:[]},
+    m8: {n:'Gentle Mates', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/m8.png', ach:[]},
+    vit: {n:'Team Vitality', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/vit.png', ach:[]},
+    kc: {n:'Karmine Corp', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/kc.png', ach:[]},
+    hvk: {n:'HavoK by Vitality', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/hvk.png', ach:[]},
+
     bh: {n:'Bounty Hunters', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/bh.png', ach:[]},
     red: {n:'RED Canids', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/red.png', ach:[]},
     loud: {n:'LOUD', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/loud.png', ach:[]},
@@ -1170,7 +1613,7 @@ const DB = {
     ocx: {n:'OCX Division', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/ocx.png', ach:[]},
     ns: {n:'F/A Ninguem Segura', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/ns.png', ach:[]},
     qqq: {n:'F/A QuieroQueQue', sub:'Championship South America', homeRegion:'SA', cc:'CL', logo:'img/teams/qqq.png', ach:[]},
-    _67: {n:'F/A Six Seven', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/_67.png', ach:[]},
+    _67: {n:'F/A Six Seven', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/ss.png', ach:[]},
     loud_a: {n:'LOUD Academy', sub:'Challengers Brazil', homeRegion:'SA', cc:'BR', logo:'img/teams/loud_a.png', ach:[]},
     dcz: {n:'F/A Daycare Zero', sub:'Challengers SA West', homeRegion:'SA', cc:'PE', logo:'img/teams/dcz.png', ach:[]},
     lvl: {n:'Level Esports', sub:'Challengers SA West', homeRegion:'SA', cc:'AR', logo:'img/teams/lvl.png', ach:[]},
@@ -1185,6 +1628,13 @@ const DB = {
     ae_l: {n:'Aphelion Esports', sub:'Challengers Brazil', homeRegion:'SA', cc:'US', logo:'img/teams/ae_l.png', ach:[]},
     ssg_br: {n:'Spacestation Gaming Brazil', sub:'Challengers Brazil', homeRegion:'SA', cc:'US', logo:'img/teams/ssg_br.png', ach:[]},
     etn: {n:'Eternal Esports', sub:'Championship South America', homeRegion:'SA', cc:'US', logo:'img/teams/etn.png', ach:[]},
+    dro: {n:'F/A Dropeados 2026', sub:'Championship South America', homeRegion:'SA', cc:'PE', logo:'img/teams/dro.png', ach:[]},
+    goats: {n:'F/A Goats', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/misc.png', ach:[]},
+    sbd: {n:'F/A Skibidi Sigmas', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/misc.png', ach:[]},
+    mcqt: {n:'F/A Macaquitos', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/mcqt.png', ach:[]},
+    krü: {n:'KRÜ Esports', sub:'Championship South America', homeRegion:'SA', cc:'AR', logo:'img/teams/krü.png', ach:[]},
+    fur: {n:'FURIA Esports', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/fur.png', ach:[]},
+    lev: {n:'Leviatan', sub:'Championship South America', homeRegion:'SA', cc:'AR', logo:'img/teams/lev.png', ach:[]},
    
     trb: {n:'Tribe Gaming', sub:'Championship North America', homeRegion:'NA', cc:'US', logo:'img/teams/trb.png', ach:[]},
     te: {n:'Team Elektros', sub:'Championship North America', homeRegion:'NA', cc:'GB', logo:'img/teams/te.png', ach:[]},
@@ -1195,8 +1645,8 @@ const DB = {
     utp: {n:'F/A Utopia', sub:'Championship North America', homeRegion:'NA', cc:'US', logo:'img/teams/utp.png', ach:[]},
     amn: {n:'Amnesia Esports', sub:'Championship North America', homeRegion:'NA', cc:'IT', logo:'img/teams/amn.png', ach:[]},
     da: {n:'F/A David´s Aura', sub:'Championship North America', homeRegion:'NA', cc:'VE', logo:'img/teams/da.png', ach:[]},
-    mtry: {n:'F/A Monterrey', sub:'Championship North America', homeRegion:'NA', cc:'MX', logo:'img/teams/mtry.png', ach:[]},
-    lgcy_a: {n:'Legacy Academy', sub:'Challengers NA East', homeRegion:'NA', cc:'US', logo:'img/teams/lgcy_a.png', ach:[]},
+    mtry: {n:'F/A Monterrey', sub:'Championship North America', homeRegion:'NA', cc:'MX', logo:'img/teams/misc.png', ach:[]},
+    lgcy_a: {n:'Legacy Academy', sub:'Championship North America', homeRegion:'NA', cc:'US', logo:'img/teams/lgcy_a.png', ach:[]},
     mx: {n:'MX Team', sub:'Challengers NA West', homeRegion:'NA', cc:'BR', logo:'img/teams/mx.png', ach:[]},
     mx_a: {n:'MX Team Academy', sub:'Challengers NA West', homeRegion:'NA', cc:'BR', logo:'img/teams/mx_a.png', ach:[]},
     pcf: {n:'PCIFIC Forza Esports', sub:'Challengers NA West', homeRegion:'NA', cc:'TR', logo:'img/teams/pcf.png', ach:[]},
@@ -1207,6 +1657,10 @@ const DB = {
     vtr: {n:'Vatra Gaming', sub:'Challengers NA West', homeRegion:'NA', cc:'MX', logo:'img/teams/vtr.png', ach:[]},
     omen: {n:'Omen Elite', sub:'Challengers NA East', homeRegion:'NA', cc:'US', logo:'img/teams/omen.png', ach:[]},
     obey: {n:'Obey Alliance', sub:'Challengers NA West', homeRegion:'NA', cc:'US', logo:'img/teams/obey.png', ach:[]},
+    nova_2: {n:'Nova Esports', sub:'Championship North America', homeRegion:'NA', cc:'MX', logo:'img/teams/nova_2.png', ach:[]},
+    lime: {n:'F/A Lime', sub:'Championship North America', homeRegion:'NA', cc:'CA', logo:'img/teams/misc.png', ach:[]},
+    name: {n:'F/A Nameless', sub:'Championship North America', homeRegion:'NA', cc:'US', logo:'img/teams/name.png', ach:[]},
+    wc: {n:'Wildcard', sub:'Championship North America', homeRegion:'NA', cc:'US', logo:'img/teams/wc.png', ach:[]},
 
     toc: {n:'F/A Trick of China', sub:'Championship China', homeRegion:'CNML', cc:'CN', logo:'img/teams/toc.png', ach:[]},
     axr: {n:'F/A Ace Xero', sub:'Championship China', homeRegion:'CNML', cc:'CN', logo:'img/teams/axr.png', ach:[]},
@@ -1223,63 +1677,72 @@ const DB = {
   }
 };
 
-/* Official baseline rosters (what everyone starts with) */
+/* Official baseline rosters (what everyone starts with (o41, o47, o48, o70 empty)) */
 const OFFICIAL = [
   {id:'o1', org:'zeta', sub:'Championship East Asia',  players:['sitetampo', 'sizuku', 'batman'], staff:['mameshi', 'leightox', 'taro']},
   {id:'o2', org:'cr', sub:'Championship East Asia',  players:['tensai', 'moya', 'milkreo'], staff:['relyh']},
-  {id:'o3', org:'skc_ea', sub:'Championship East Asia',  players:['kuru','ghost_t','naipishu'], staff:['sebas']},
+  {id:'o3', org:'skc_ea', sub:'Championship East Asia',  players:['kuru','ghost_t'], staff:[]},
   {id:'o4', org:'', sub:'Championship East Asia',  players:['ryohei', 'yutapin', 'totoron'], staff:[]},
   {id:'o5', org:'fl', sub:'Championship East Asia',  players:['achapi', 'ken_g', 'i_see'], staff:['lukluk23']},
-  {id:'o6', org:'igm', sub:'Championship East Asia',  players:['shigemyon', 'drake', 'nyades'], staff:[]},
+  {id:'o6', org:'', sub:'Championship East Asia',  players:['shigemyon', 'drake', 'nyades'], staff:[]},
   {id:'o7', org:'ins', sub:'Championship East Asia',  players:['jene_azure', 'wahochi', 'koga'], staff:['xena']},
-  {id:'o8', org:'', sub:'Championship East Asia',  players:['toridesu','ferkel'], staff:[]},
-  {id:'o9', org:'rc', sub:'Championship East Asia',  players:['melty', 'shu', 'levi'], staff:['acee']},
-  {id:'o10', org:'axis', sub:'Championship East Asia',  players:['terry', 'menmi', 'yume'], staff:['nem']},
+  {id:'o8', org:'fz', sub:'Championship East Asia',  players:['toridesu','ferkel'], staff:[]},
+  {id:'o9', org:'rc', sub:'Championship East Asia',  players:['melty', 'shu', 'levi'], staff:[]},
+  {id:'o10', org:'axis', sub:'Championship East Asia',  players:['menmi', 'yume'], staff:['nem']},
+  {id:'o60', org:'nes', sub:'Championship East Asia',  players:['geki', 'sunrise', 'nelu215'], staff:[]},
+  {id:'o61', org:'flc', sub:'Championship East Asia',  players:['sun','sourin', 'yukimll'], staff:[]},
+  {id:'o62', org:'モーティス', sub:'Championship East Asia',  players:['ponkey', 'ater', 'midoronashi'], staff:[]},
+  {id:'o63', org:'モングラー', sub:'Championship East Asia',  players:['もちのすけ', 'モコモコ羊ちゃん', 'ドブ枠じゅげむ'], staff:[]},
   {id:'o11', org:'wwl', sub:'Challengers Korea',  players:['behappy', 'gon', 'jake'], staff:['ilpae07']},
-  {id:'o13', org:'rntx', sub:'Challengers APAC',  players:['sergeant', 'walkthrough'], staff:['stardragon']},
+  {id:'o13', org:'rntx', sub:'Challengers APAC',  players:['sergeant', 'x9jay', 'walkthrough'], staff:['stardragon']},
   {id:'o14', org:'slg', sub:'Challengers India',  players:['trashant', 'raw', 'ash_king'], staff:['spark']},
 
   {id:'o15', org:'fut', sub:'Championship EMEA',  players:['angelboy', 'guesti', 'nob'], staff:['ricky', 'mighty']},
   {id:'o16', org:'hmb', sub:'Championship EMEA',  players:['symantec', 'lukii', 'boss'], staff:['canaan', 'vid']},
   {id:'o17', org:'ttm', sub:'Championship EMEA',  players:['maru', 'maury', 'joker'], staff:['daantz', 'alez']},
-  {id:'o18', org:'novo', sub:'Championship EMEA',  players:['meow', 'filippo', 'jus'], staff:['dorian', 'bashira']},
-  {id:'o19', org:'th', sub:'Championship EMEA',  players:['ikaoss', 'marco', 'subeme'], staff:['xcasta', 'peri']},
-  {id:'o20', org:'navi', sub:'Championship EMEA',  players:['nowy297', 'gero', 'enraged'], staff:['chloun']},
+  {id:'o18', org:'novo', sub:'Championship EMEA',  players:['meow', 'filippo', 'jus'], staff:['dorian', 'kiwii']},
+  {id:'o19', org:'th', sub:'Championship EMEA',  players:['ikaoss', 'marco', 'subeme'], staff:['xcasta']},
+  {id:'o20', org:'navi', sub:'Championship EMEA',  players:['nowy297', 'gero', 'enraged'], staff:['acee', 'chloun']},
   {id:'o21', org:'cgn', sub:'Championship EMEA',  players:['lenain', 'dompe', 'nes'], staff:['lollo']},
-  {id:'o22', org:'big', sub:'Championship EMEA',  players:['salty', 'mehli', 'dede'], staff:['inso', 'plantyse', 'auge']},
-   {id:'o23', org:'kbp', sub:'Championship EMEA',  players:['tomzy', 'yuffy', 'ray092'], staff:[]},
+  {id:'o22', org:'big', sub:'Championship EMEA',  players:['salty', 'melih', 'dede'], staff:['inso', 'plantyse', 'auge']},
+  {id:'o23', org:'kbp', sub:'Championship EMEA',  players:['tomzy', 'yuffy'], staff:[]},
   {id:'o24', org:'', sub:'Championship EMEA',  players:['ciro', 'gordon', 'tex'], staff:[]},
   {id:'o25', org:'rev', sub:'Championship EMEA',  players:['fayelo', 'natrix', 'ethan'], staff:['wsmoon']},
   {id:'o26', org:'fut_f', sub:'Championship EMEA',  players:['demaster', 'zeyrox', 'ferissa'], staff:['mighty']},
   {id:'o27', org:'sk', sub:'Championship EMEA',  players:['yoshi', 'ope', 'yoko'], staff:['pedro_guijarro', 'oscardc', 'kvalafar']},
-  {id:'o28', org:'tlf', sub:'Challengers South Europe',  players:['mine', 'amos', 'rup'], staff:['zoulan', 'domori']},
-  {id:'o29', org:'sxs', sub:'Challengers South Europe',  players:['biso', 'lucas', 'saint'], staff:['fedeilrobo', 'bashira']},
-  {id:'o30', org:'big_c', sub:'Challengers DACH',  players:['arthur', 'unlucky', 'decaii'], staff:['inso', 'plantyse', 'auge']},
+  {id:'o28', org:'', sub:'Challengers South Europe',  players:['rup'], staff:['zoulan', 'domori', 'vxnkuu']},
+  {id:'o64', org:'tgrb', sub:'Challengers France',  players:['gugu', 'tizzou', 'shawnn'], staff:[]},
+  {id:'o29', org:'', sub:'Challengers South Europe',  players:['saint'], staff:['fedeilrobo']},
+  {id:'o30', org:'', sub:'Challengers DACH',  players:['arthur', 'unlucky'], staff:['inso', 'plantyse', 'auge']},
 
-  {id:'o31', org:'bh', sub:'Championship South America',  players:['prozy', 'portox', 'wesley'], staff:['paolo']},
-  {id:'o32', org:'red', sub:'Championship South America',  players:['mohtep', 'jubileu', 'cauebr'], staff:['alchemicalx', 'peri']},
+  {id:'o31', org:'bh', sub:'Championship South America',  players:['prozy', 'portox', 'wesley'], staff:['killer', 'paolo']},
+  {id:'o32', org:'red', sub:'Championship South America',  players:['mohtep', 'jubileu', 'cauebr'], staff:['alchemicalx']},
   {id:'o33', org:'loud', sub:'Championship South America',  players:['firecrow', 'edinho'], staff:['role', 'trekking']},
-  {id:'o34', org:'', sub:'Championship South America',  players:['brabao', 'golden', 'satisfyer'], staff:['acee']},
-  {id:'o35', org:'skc', sub:'Championship South America',  players:['juan_carlos', 'rhz', 'kristian'], staff:[]},
-  {id:'o36', org:'', sub:'Championship South America',  players:['fire_murilo', 'icecrow', 'lipizin'], staff:['kaiki']},
+  {id:'o34', org:'', sub:'Championship South America',  players:['brabao', 'golden'], staff:[]},
+  {id:'o35', org:'', sub:'Championship South America',  players:['rhz', 'kristian'], staff:[]},
+  {id:'o36', org:'al', sub:'Championship South America',  players:['fire_murilo', 'icecrow', 'lipizin'], staff:['kaiki']},
   {id:'o37', org:'', sub:'Championship South America',  players:['pekka', 'derrp', 'doritos'], staff:['rol', 'murilek']},
-  {id:'o38', org:'ns', sub:'Championship South America',  players:['tufa', 'rei_do_fut', 'sennin'], staff:['quinaia', 'diego']},
-  {id:'o39', org:'qqq', sub:'Championship South America',  players:['b4st', 'deykon', 'todd'], staff:[]},
+  {id:'o38', org:'ns', sub:'Championship South America',  players:['tufa', 'rei_do_fut'], staff:['quinaia', 'diego']},
+  {id:'o39', org:'qqq', sub:'Championship South America',  players:['todd', 'b4st', 'deykon'], staff:[]},
   {id:'o40', org:'_67', sub:'Championship South America',  players:['bicho', 'gods', 'nubis'], staff:[]},
-  {id:'o41', org:'dcz', sub:'Challengers SA West',  players:['bradbari', 'kai'], staff:[]},
+  {id:'o65', org:'dro', sub:'Championship South America',  players:['benjaxx', 'daidote', 'badlioncheat'], staff:[]},
+  {id:'o66', org:'goats', sub:'Championship South America',  players:['fortistars', 'jonatas', 'mito'], staff:[]},
+  {id:'o67', org:'sbd', sub:'Championship South America',  players:['mega_prime', 'luking', 'dex'], staff:[]},
+  {id:'o68', org:'mcqt', sub:'Championship South America',  players:['br_rqcrow', 'phz'], staff:[]},
 
   {id:'o42', org:'trb', sub:'Championship North America',  players:['rbm', 'lxffy', 'diegogamer'], staff:['roledu', 'sugus']},
-  {id:'o43', org:'te', sub:'Championship North America',  players:['snoiy', 'memen', 'doin'], staff:['kapi', 'lexus']},
-  {id:'o44', org:'kds', sub:'Championship North America',  players:['sans'], staff:['lukiebear', 'realcanadian', 'lollo']},
-  {id:'o45', org:'vtc', sub:'Championship North America',  players:['ezlivi', 'duckie', 'belal'], staff:['lotus', 'drizz']},
+  {id:'o43', org:'te', sub:'Championship North America',  players:['snoiy', 'memen', 'doin'], staff:['kapi', 'quinaia']},
+  {id:'o44', org:'', sub:'Championship North America',  players:['sans'], staff:['lukiebear', 'realcanadian', 'lollo']},
+  {id:'o45', org:'vtc', sub:'Championship North America',  players:['ezlivi', 'duckie', 'belal'], staff:['lotus']},
    {id:'o46', org:'hml', sub:'Championship North America',  players:['tyrant', 'rafiki', 'ducky'], staff:[]},
-  {id:'o47', org:'lgcy', sub:'Championship North America',  players:['zeus', 'xemp'], staff:['acro', 'peri']},
-  {id:'o48', org:'utp', sub:'Championship North America',  players:['nerf', 'junnie', 'winq'], staff:['lux']},
-  {id:'o49', org:'', sub:'Championship North America',  players:['chino', 'tacos', 'vegeta'], staff:['og']},
-  {id:'o50', org:'da', sub:'Championship North America',  players:['david_2', 'razuen', 'godnoob'], staff:[]},
-  {id:'o51', org:'mtry', sub:'Championship North America',  players:['samuelito', 'jared', 'grezze'], staff:[]},
+  {id:'o49', org:'', sub:'Championship North America',  players:['chino','vegeta'], staff:['og']},
+  {id:'o50', org:'da', sub:'Championship North America',  players:['razuen', 'godnoob'], staff:[]},
+  {id:'o51', org:'mtry', sub:'Championship North America',  players:['jared', 'grezze'], staff:[]},
+  {id:'o69', org:'name', sub:'Championship North America',  players:['zee', 'vsxolar', 'kayjayoh'], staff:[]},
+  {id:'o71', org:'lime', sub:'Championship North America',  players:['pierre', 'pika'], staff:[]},
+  {id:'o72', org:'', sub:'Championship North America',  players:['darkwolf', 'polone', 'akeno'], staff:[]},
 
-  {id:'o52', org:'toc', sub:'Championship China',  players:['diuqiang', 'dynamike', 'xpr'], staff:['pirin329', 'abdzz']},
+  {id:'o52', org:'toc', sub:'Championship China',  players:['diuqiang', 'dynamike', 'xpr'], staff:['pirin329']},
   {id:'o53', org:'axr', sub:'Championship China',  players:['galaxy', 'david', 'coldrink'], staff:['kroos']},
   {id:'o54', org:'tl', sub:'Championship China',  players:['engine', 'white'], staff:['stardragon']},
   {id:'o55', org:'io', sub:'Championship China',  players:['valentine', 'expression', '下山'], staff:['natsuki']},
@@ -1289,12 +1752,175 @@ const OFFICIAL = [
   {id:'o59', org:'ds', sub:'Championship China',  players:['_10kyears', 'decatree', 'nagi'], staff:['haibara_ai']},
 ];
 
+// Add transfer news here, keyed by the official roster ID above (for example: 'o1').
+const TRANSFER_INFO = {
+  o1: { transfers:[], rumors:['1/3 players leaves for another EA team'] },
+  o2: { transfers:[], rumors:['Milkreo leaves for another EA team'] },
+  o3: { transfers:['Naipishu leaves and becomes F/A', 'Sebas (HC) leaves and becomes F/A'], rumors:['Kuru leaves for a new EA team', 'Ryohei joins' ] },
+  o4: { transfers:['RVL releases the roster'], rumors:['Ryohei leaves for SKC EA', 'Yutapin leaves for another EA team'] },
+  o5: { transfers:[], rumors:['Achapi, Ken-G and I see split up '] },
+  o6: { transfers:['IGM releases the roster'], rumors:[] },
+  o8: { transfers:['Danshari leaves and becomes F/A'], rumors:[] },
+  o9: { transfers:[], rumors:['Melty, Shu and Levi split up'] },
+  o10: { transfers:['Terry leaves and becomes F/A'], rumors:[] },
+  o13: { transfers:[], rumors:['X9Jay leaves and retires', 'Sergeant leaves for an EA or EMEA team'] },
+  o14: { transfers:[], rumors:['Ash King leaves', 'Spark (HC) leaves for another team'] },
+  
+  o15: { transfers:[], rumors:['Ricky (A) leaves for another team'] },
+  o16: { transfers:[], rumors:['Symantec leaves', 'Joker joins'] },
+  o17: { transfers:[], rumors:['Joker leaves for HMB/NOVO', 'DaaNTz (HC) leaves for another EMEA team', 'Sergeant joins', 'IKaoss joins'] },
+  o18: { transfers:['Bashira (A) leaves and becomes F/A'], rumors:['Jus leaves for another team', 'Joker joins','Ope joins', 'The roster is aquired by SK'] },
+  o19: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['Subeme leaves and retires', 'IKaoss doesn´t have a contract, but will most likely renew', 'Marco most likely doesn´t have a contract and might renew or leave for another EMEA team', 'XCasta (HC) leaves for another team', 'Sergeant joins'] },
+  o20: { transfers:[], rumors:['Acee (A) leaves for another team'] },
+  o21: { transfers:['Treymi29 (A) leaves and becomes F/A'], rumors:['LeNain leaves for another EMEA team','Yoko joins', 'Lollo (M) leaves for another team'] },
+  o22: { transfers:[], rumors:['Melih leaves and retires', 'Salty leaves for another EMEA team', 'Inso (HC) leaves for another EMEA team', 'Plantyse (A) leaves for another EMEA team'] },
+  o23: { transfers:['Ray092 leaves and becomes F/A'], rumors:[] },
+  o24: { transfers:['FNRS releases the roster'], rumors:[] },
+  o25: { transfers:[], rumors:['Natrix leaves for a new EMEA team'] },
+  o27: { transfers:[], rumors:['Ope leaves for another team', 'Yoko leaves for another EMEA team', 'Sergeant joins', 'SK aquires 2/3 players from NOVO'] },
+  o28: { transfers:['TLF releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A'], rumors:[] },
+  o29: { transfers:['SXS releases the roster', 'Lucas leaves and becomes F/A','Biso leaves and becomes F/A', 'Bashira (A) leaves and becomes F/A'], rumors:[] },
+  o30: { transfers:['Decaii leaves and becomes F/A', 'BIG C releases the roster'], rumors:['Arthur, Unlucky, Inso (HC), Plantyse (A) and Auge (M) split up'] },
+
+  o31: { transfers:[], rumors:['Prozy leaves for another SA team', 'Killer (HC) leaves for a new SA team', 'Kai or Bielz joins'] },
+  o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['CaueBR leaves for another SA team', 'AlchemicalX (HC) leaves for another SA team', 'Mohtep leaves for a new SA team'] },
+  o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Lipizin joins'] },
+  o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins'] },
+  o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster'], rumors:['Kristian leaves for another SA team'] },
+  o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'IceCrow leaves for a new SA team'] },
+  o37: { transfers:['OCX releases the roster'], rumors:['Pekka leaves for a new SA team', 'Kristian joins', 'Rol (HC) leaves for another SA team', 'Murilek (A) leaves for another SA team'] },
+  o38: { transfers:['Sennin leaves and becomes F/A'], rumors:['Tufa leaves for another SA team', 'Todd joins'] },
+  o39: { transfers:[], rumors:['Todd leaves and becomes F/A'] },
+  o68: { transfers:['Sterixx leaves and becomes F/A'], rumors:[] },
+
+  o42: { transfers:[], rumors:['ROLEDU (HC) leaves for another team'] },
+  o43: { transfers:['Lexus (M) leaves and becomes F/A'], rumors:['Quinaia (A) leaves for another team', 'TE releases the roster'] },
+  o44: { transfers:['Bobby leaves and retires','KDS releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another team'] },
+  o45: { transfers:['Drizz (A) leaves and becomes F/A'], rumors:['Ezlivi leaves and retires', 'Vegeta joins', 'Lotus (HC) leaves for a new NA team'] },
+  o46: { transfers:[], rumors:['Tyrant leaves for another NA team'] },
+  o49: { transfers:['AMN releases the roster', 'Tacos leaves and becomes F/A'], rumors:['Vegeta leaves for VTC'] },
+  o50: { transfers:['David leaves and becomes F/A'], rumors:[] },
+  o51: { transfers:['Samuelito leaves and becomes F/A'], rumors:[] },
+  o71: { transfers:['Lukiebear leaves to coach KDS'], rumors:[] },
+  o72: { transfers:['LGCY A releases the roster'], rumors:[] },
+
+  o52: { transfers:['Abdzz (A) leaves and becomes F/A'], rumors:['XPR leaves for AXR', 'DiuQiang leaves for LHF', 'Galaxy and Coldrink join'] },
+  o53: { transfers:[], rumors:['Galaxy and Coldrink leave for TOC', 'XPR joins', 'Linglin joins'] },
+  o54: { transfers:['OU leaves and retires'], rumors:[] },
+  o57: { transfers:[], rumors:['Yunikuai leaves for a new CNML team', 'Story leaves for another CNML team', 'DiuQiang joins', '桃子 joins'] },
+  o58: { transfers:[], rumors:['1764 leaves for another CNML team', 'Lenglinboy joins'] },
+  o59: { transfers:[], rumors:['Nagi leaves for a new CNML team'] },
+  // 'o1': { transfers:['Confirmed transfer details'], rumors:['Reported rumor details'] }
+};
+
+const WF26_GROUPS = {
+  A:['hmb', 'th', 'red', 'ttm'],
+  B:['cr', 'navi', 'te', 'novo']
+};
+const WF26_TEAM_NAMES = { ttm:'Reply Totem' };
+const WF26_SEEDS = ['fut', 'bh', 'zeta', 'trb'];
+const WF26_GROUP_MATCHES = Object.entries(WF26_GROUPS).flatMap(([group, teams]) => {
+  const prefix = `g${group.toLowerCase()}-`;
+  return [
+    {id:prefix+'ubsf1',group,title:'Upper Bracket Semifinal 1'},
+    {id:prefix+'ubsf2',group,title:'Upper Bracket Semifinal 2'},
+    {id:prefix+'ubf',group,title:'Upper Bracket Final'},
+    {id:prefix+'lbr1',group,title:'Lower Bracket Round 1'},
+    {id:prefix+'lbr2',group,title:'Lower Bracket Round 2'}
+  ];
+});
+const WF26_GROUP_SOURCES = Object.fromEntries(Object.entries(WF26_GROUPS).flatMap(([group, teams]) => {
+  const prefix = `g${group.toLowerCase()}-`;
+  return [
+    [`${prefix}ubsf1`,{a:{kind:'team',id:teams[0]},b:{kind:'team',id:teams[1]}}],
+    [`${prefix}ubsf2`,{a:{kind:'team',id:teams[2]},b:{kind:'team',id:teams[3]}}],
+    [`${prefix}ubf`,{a:{kind:'winner',id:`${prefix}ubsf1`},b:{kind:'winner',id:`${prefix}ubsf2`}}],
+    [`${prefix}lbr1`,{a:{kind:'loser',id:`${prefix}ubsf1`},b:{kind:'loser',id:`${prefix}ubsf2`}}],
+    [`${prefix}lbr2`,{a:{kind:'loser',id:`${prefix}ubf`},b:{kind:'winner',id:`${prefix}lbr1`}}]
+  ];
+}));
+const WF26_GROUP_DOWNSTREAM = Object.fromEntries(Object.keys(WF26_GROUPS).flatMap(group => {
+  const prefix = `g${group.toLowerCase()}-`;
+  return [[prefix+'ubsf1',[prefix+'ubf',prefix+'lbr1']],[prefix+'ubsf2',[prefix+'ubf',prefix+'lbr1']],[prefix+'ubf',[prefix+'lbr2']],[prefix+'lbr1',[prefix+'lbr2']]];
+}));
+const WF26_PLAYOFF_SOURCES = {
+  ubqf1:{a:{kind:'seed',id:'fut'},b:{kind:'group',group:'B',place:2}},
+  ubqf2:{a:{kind:'seed',id:'bh'},b:{kind:'group',group:'A',place:1}},
+  ubqf3:{a:{kind:'seed',id:'zeta'},b:{kind:'group',group:'A',place:2}},
+  ubqf4:{a:{kind:'seed',id:'trb'},b:{kind:'group',group:'B',place:1}},
+  ubsf1:{a:{kind:'winner',id:'ubqf1'},b:{kind:'winner',id:'ubqf2'}},
+  ubsf2:{a:{kind:'winner',id:'ubqf3'},b:{kind:'winner',id:'ubqf4'}},
+  ubf:{a:{kind:'winner',id:'ubsf1'},b:{kind:'winner',id:'ubsf2'}},
+  lbr1a:{a:{kind:'loser',id:'ubqf1'},b:{kind:'loser',id:'ubqf2'}},
+  lbr1b:{a:{kind:'loser',id:'ubqf3'},b:{kind:'loser',id:'ubqf4'}},
+  lbr2a:{a:{kind:'loser',id:'ubsf1'},b:{kind:'winner',id:'lbr1b'}},
+  lbr2b:{a:{kind:'loser',id:'ubsf2'},b:{kind:'winner',id:'lbr1a'}},
+  lbr3:{a:{kind:'winner',id:'lbr2a'},b:{kind:'winner',id:'lbr2b'}},
+  lbr4:{a:{kind:'loser',id:'ubf'},b:{kind:'winner',id:'lbr3'}},
+  gf:{a:{kind:'winner',id:'ubf'},b:{kind:'winner',id:'lbr4'}}
+};
+const WF26_PLAYOFF_STAGES = [
+  {title:'Upper Bracket Quarterfinals',matches:['ubqf1','ubqf2','ubqf3','ubqf4']},
+  {title:'Upper Bracket Semifinals',matches:['ubsf1','ubsf2']},
+  {title:'Upper Bracket Final',matches:['ubf']},
+  {title:'Lower Bracket Round 1',matches:['lbr1a','lbr1b']},
+  {title:'Lower Bracket Round 2',matches:['lbr2a','lbr2b']},
+  {title:'Lower Bracket Round 3',matches:['lbr3']},
+  {title:'Lower Bracket Round 4',matches:['lbr4']},
+  {title:'Grand Final',matches:['gf']}
+];
+const WF26_DOWNSTREAM = {
+  ubqf1:['ubsf1','lbr1a'],ubqf2:['ubsf1','lbr1a'],ubqf3:['ubsf2','lbr1b'],ubqf4:['ubsf2','lbr1b'],
+  ubsf1:['ubf','lbr2a'],ubsf2:['ubf','lbr2b'],ubf:['lbr4'],
+  lbr1a:['lbr2a'],lbr1b:['lbr2b'],lbr2a:['lbr3'],lbr2b:['lbr3'],lbr3:['lbr4'],lbr4:['gf']
+};
+
+/* NATIONAL ORGS: one org per country with 3+ players, flag as logo, placed in the Championship of its region.
+   Only in the org/team search, never on the baseline. */
+(function(){
+  const champOf = s => CHAMPIONSHIP_BY_REGION[regionForSubregion(s)] || s;   // any subregion -> its region's Championship
+  const byCc = {};
+  Object.values(DB.players).forEach(p => {
+    if(!p.cc) return;
+    const c = (byCc[p.cc] = byCc[p.cc] || { count:0, champs:{} });
+    c.count++;
+    const ch = champOf(p.sub);
+    c.champs[ch] = (c.champs[ch] || 0) + 1;
+  });
+  const NAME_OVERRIDES = { TR:'Turkey', CN:'China' };   // names shown for national orgs
+  const names = new Intl.DisplayNames(['en'], { type:'region' });
+  Object.entries(byCc)
+    .filter(([, c]) => c.count >= 3)
+    .forEach(([cc, c]) => {
+      const sub = Object.entries(c.champs).sort((a, b) => b[1] - a[1])[0][0];   // most common Championship
+      DB.orgs['nat_' + cc.toLowerCase()] = {
+        n: NAME_OVERRIDES[cc] || names.of(cc), sub, homeRegion: regionForSubregion(sub), cc,
+        logo: `https://flagcdn.com/w160/${cc.toLowerCase()}.png`, ach: []
+      };
+    });
+})();
 /* =====================================================================
    3) APP LOGIC
    ===================================================================== */
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
 const esc = s => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
+function setActivePage(page){
+  const brackets = page === 'brackets';
+  document.body.classList.toggle('brackets-active', brackets);
+  $('roster-page').hidden = brackets;
+  $('bracket-page').hidden = !brackets;
+  $('roster-tab').classList.toggle('active', !brackets);
+  $('bracket-tab').classList.toggle('active', brackets);
+  $('roster-tab').setAttribute('aria-selected', String(!brackets));
+  $('bracket-tab').setAttribute('aria-selected', String(brackets));
+  if(!brackets){
+    render();          // builds the cards
+    fitOrgNames();     // measures and sizes them while the page is still unpainted
+    fitPlayerNames();
+  }
+  updateNavButtons();
+}
 const KEY = 'brawlteams_v2';
 const SAVE_VERSION = 2;
 const DBK = { player:'players', staff:'staff', org:'orgs' };
@@ -1319,9 +1945,39 @@ let main = 'All Regions', sub = 'All', query = '', modalSort = 'region';
 let ui = {};       // per-card tab: {teamId:'players'|'staff'}
 let m = null;      // open search modal: {tid, k}
 let activeAchievementButton = null;
+let activeTransferButton = null;
 let currentExportBlob = null;
 let currentExportUrl = '';
 let currentExportFilename = '';
+let currentExportKind = 'rosters';
+const BRACKET_STORAGE_KEY = 'brawlteams_world_finals_2026_v1';
+function loadBracketState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(BRACKET_STORAGE_KEY) || 'null');
+    const validScore = (result, grandFinal = false) => {
+      if(!result || !Number.isInteger(result.scoreA) || !Number.isInteger(result.scoreB)) return false;
+      const { scoreA, scoreB } = result;
+      return grandFinal
+        ? (scoreA === 4 && scoreB <= 3 && scoreB >= 0) || (scoreB === 4 && scoreA >= 1 && scoreA <= 3)
+        : (scoreA === 3 && scoreB >= 0 && scoreB <= 2) || (scoreB === 3 && scoreA >= 0 && scoreA <= 2);
+    };
+    const groupResults = Object.fromEntries(WF26_GROUP_MATCHES
+      .filter(match => validScore(saved?.groupResults?.[match.id]))
+      .map(match => [match.id, saved.groupResults[match.id]]));
+    const playoffResults = Object.fromEntries(Object.keys(WF26_PLAYOFF_SOURCES)
+      .filter(id => validScore(saved?.playoffResults?.[id], id === 'gf'))
+      .map(id => [id, saved.playoffResults[id]]));
+    const state = { groupResults, playoffResults };
+    localStorage.setItem(BRACKET_STORAGE_KEY, JSON.stringify(state));
+    return state;
+  }catch(error){ return { groupResults:{}, playoffResults:{} }; }
+}
+function saveBracketState(){
+  try{ localStorage.setItem(BRACKET_STORAGE_KEY, JSON.stringify(bracketState)); }catch(error){}
+}
+let bracketState = loadBracketState();
+let activeBracketMatch = null;
+let bracketQuery = '';
 
 function load(){
   try{
@@ -1337,12 +1993,135 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify({ v: SAVE_VERSIO
 const MAX_EXPORT_ROSTERS = 16;   // rosters per PNG; change here if you want more or fewer
 const BLANK_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 /* wait until every logo has loaded (or failed and been swapped for the LOGO placeholder) */
-function waitForImages(root, timeout = 8000){
+const withTimeout = (p, ms) => Promise.race([p, new Promise(res => setTimeout(res, ms))]);
+function waitForImages(root, timeout = 4000){
   const jobs = [...root.querySelectorAll('img')].map(img => img.complete ? 0 : new Promise(res => {
     img.addEventListener('load', res, { once:true });
     img.addEventListener('error', res, { once:true });
   }));
   return Promise.race([Promise.all(jobs), new Promise(res => setTimeout(res, timeout))]);
+}
+/* builds the @font-face CSS for the export (self-hosted file first, then Google Fonts) */
+let fontCssPromise = null;
+function getFontCss(){
+  if(fontCssPromise) return fontCssPromise;
+  const toDataUrl = async url => {
+    const r = await fetch(url);
+    if(!r.ok) throw new Error('font fetch failed');
+    const b = await r.blob();
+    return new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(f.result); f.onerror = rej; f.readAsDataURL(b); });
+  };
+  fontCssPromise = (async () => {
+    try{
+      const d = await toDataUrl('lilita-one-v17-latin-regular.woff2');
+      return `@font-face{font-family:'Lilita One';src:url(${d}) format('woff2');font-weight:400;font-style:normal}`;
+    }catch(e){}
+    try{
+      const link = document.querySelector('link[href*="fonts.googleapis.com"]');
+      let css = await (await fetch(link.href)).text();
+      const urls = [...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(x => x[1]))];
+      for(const u of urls) css = css.split(u).join(await toDataUrl(u));
+      return css;
+    }catch(e){ return ''; }
+  })().then(css => { if(!css) fontCssPromise = null; return css; });
+  return fontCssPromise;
+}
+/* shrink only the org names so they stay on one line */
+function fitExportNames(root){
+  root.querySelectorAll('.export-team-name').forEach(el => {
+    el.style.fontSize = '';
+    let fs = 19;
+    while(el.scrollWidth > el.clientWidth && fs > 9){ fs -= 1; el.style.fontSize = fs + 'px'; }
+  });
+}
+/* Safari / iOS often render the first export blank, so render once and discard it */
+const needsWarmup = /iP(ad|hone|od)/.test(navigator.userAgent)
+  || (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent))
+  || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  /* load every <img> in the export sheet as an inline data URL, so html-to-image never has to fetch anything */
+const imageCache = new Map();   // url -> data URL, so later exports are instant
+/* shrink a blob to max 160px so Safari decodes it instantly, returns a PNG data URL */
+async function shrinkToDataUrl(blob, maxDim = 160){
+  const url = URL.createObjectURL(blob);
+  try{
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale));
+    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    return c.toDataURL('image/png');
+  }finally{
+    URL.revokeObjectURL(url);
+  }
+}
+async function fetchDataUrl(url, tries = 2){
+  if(imageCache.has(url)) return imageCache.get(url);
+  for(let a = 0; a < tries; a++){
+    try{
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 8000);
+      let r;
+      try{ r = await fetch(url, { cache: a ? 'reload' : 'force-cache', signal: ctrl.signal }); }
+      finally{ clearTimeout(t); }
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      const blob = await r.blob();
+      const data = await shrinkToDataUrl(blob);
+      imageCache.set(url, data);
+      return data;
+    }catch(err){
+      if(a === tries - 1){ console.warn('Export: could not load image', url, err); return null; }
+      await new Promise(r => setTimeout(r, 250 * (a + 1)));
+    }
+  }
+}
+async function inlineExportImages(root){
+  const imgs = [...root.querySelectorAll('img')];
+  const urls = [...new Set(imgs.map(i => i.currentSrc || i.src).filter(s => s && !s.startsWith('data:')))];
+  const results = new Map();
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(6, urls.length) }, async () => {
+    while(next < urls.length){
+      const url = urls[next++];
+      results.set(url, await fetchDataUrl(url));
+    }
+  }));
+  await Promise.all(imgs.map(async img => {
+    const src = img.currentSrc || img.src;
+    img.loading = 'eager';
+    if(results.has(src)) img.src = results.get(src) || BLANK_PIXEL;
+    try{ await withTimeout(img.decode(), 3000); }catch(e){}
+  }));
+}
+/* Safari draws nested images late: render repeatedly until two passes in a row give the same file size */
+async function renderStable(node, options){
+  let best = null;
+  for(let i = 0; i < 3; i++){
+    const b = await withTimeout(window.htmlToImage.toBlob(node, options).catch(() => null), 20000);
+    if(b && (!best || b.size > best.size)) best = b;
+    await new Promise(r => setTimeout(r, 200));
+  }
+  return best;
+}
+function openExportPreview(blob, filename, kind){
+  if(currentExportUrl) URL.revokeObjectURL(currentExportUrl);
+  currentExportBlob = blob;
+  currentExportFilename = filename;
+  currentExportKind = kind;
+  currentExportUrl = URL.createObjectURL(blob);
+  $('export-preview-image').src = currentExportUrl;
+  $('export-title').textContent = kind === 'bracket' ? 'Share Tournament bracket' : 'Share rosters';
+  $('export-description').textContent = kind === 'bracket'
+    ? 'Your Tournament bracket is set. Now you can share, download or copy it.'
+    : 'Your Rosters are set. Now you can share them, download them or copy them.';
+  $('export-status').textContent = '';
+  $('export-modal').classList.add('active');
+  $('export-modal').setAttribute('aria-hidden', 'false');
+  syncScrollLock();
+  $('export-modal').querySelector('.export-close').focus();
 }
 async function exportVisibleRosters(){
   let teams = oldestFirst(state.teams.filter(visible));
@@ -1367,6 +2146,8 @@ if(!window.htmlToImage){ askConfirm({ title:'Export unavailable', text:'PNG expo
   const d = new Date(), p = v => String(v).padStart(2, '0');
   const date = `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
   button.disabled = true;
+  $('export-loading').classList.add('active');
+  $('export-loading').setAttribute('aria-hidden', 'false');
   stage.innerHTML = `<div class="export-sheet" id="export-sheet" style="width:${sheetWidth}px">
     <h1 class="export-title">Brawlteams Rosters</h1>
     <p class="export-subtitle">${esc(main)} / ${esc(sub === 'All' ? 'All Leagues' : sub)}${query ? ` / Search: ${esc(query)}` : ''}${n < total ? ` / ${n} of ${total} rosters` : ''} / ${date}</p>
@@ -1374,31 +2155,82 @@ if(!window.htmlToImage){ askConfirm({ title:'Export unavailable', text:'PNG expo
   </div>`;
 
   try{
-    await document.fonts.load('16px "Lilita One"');
-    if(document.fonts?.ready) await document.fonts.ready;
+    try{ await document.fonts.load('19px "Lilita One"'); }catch(e){ console.warn('Font load failed', e); }
+    try{ if(document.fonts?.ready) await document.fonts.ready; }catch(e){}
     await waitForImages(stage);
+    await inlineExportImages(stage);
+    fitExportNames(stage);
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const exportSheet = $('export-sheet');
-    const options = { pixelRatio:2, cacheBust:false, imagePlaceholder:BLANK_PIXEL, backgroundColor:'#120e2e' };
-    try{ options.fontEmbedCSS = await window.htmlToImage.getFontEmbedCSS(exportSheet); }catch(error){ console.warn('Could not embed the display font in the export:', error); }
-    const blob = await window.htmlToImage.toBlob(exportSheet, options);
+    const fontCss = await getFontCss();
+    /* keep the canvas under ~14 megapixels so phones don't fail on big exports */
+    const ratio = Math.max(1, Math.min(2, Math.sqrt(14e6 / (exportSheet.offsetWidth * exportSheet.offsetHeight))));
+    const options = { pixelRatio:ratio, cacheBust:false, imagePlaceholder:BLANK_PIXEL, backgroundColor:'#120e2e' };
+    if(fontCss) options.fontEmbedCSS = fontCss; else options.skipFonts = true;
+    const blob = await renderStable(exportSheet, options);
     if(!blob) throw new Error('PNG rendering returned an empty image.');
-    if(currentExportUrl) URL.revokeObjectURL(currentExportUrl);
-    currentExportBlob = blob;
-    currentExportFilename = `brawlteams-rosters-${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
-    currentExportUrl = URL.createObjectURL(blob);
-    $('export-preview-image').src = currentExportUrl;
-    $('export-status').textContent = '';
-    $('export-modal').classList.add('active');
-    $('export-modal').setAttribute('aria-hidden', 'false');
-    syncScrollLock();
-    $('export-modal').querySelector('.export-close').focus();
+    openExportPreview(blob, `brawlteams-rosters-${new Date().toISOString().replace(/[:.]/g, '-')}.png`, 'rosters');
   }catch(error){
     console.error('PNG roster export failed:', error);
     askConfirm({ title:'Export failed', text:'The PNG export failed. Please try again.' + (error && error.message ? '\n\n' + error.message : ''), cancel:null }); 
    }finally{
     stage.replaceChildren();
     button.disabled = false;
+    $('export-loading').classList.remove('active');
+    $('export-loading').setAttribute('aria-hidden', 'true');
+  }
+}
+function bracketComplete(){
+  return WF26_GROUP_MATCHES.every(match => bracketState.groupResults[match.id])
+      && Object.keys(WF26_PLAYOFF_SOURCES).every(id => bracketState.playoffResults[id]);
+}
+function updateExportButton(){
+  const button = document.querySelector('[data-act="bracket-export"]');
+  if(!button) return;
+  const ready = bracketComplete();
+  button.disabled = !ready;
+  button.title = ready ? 'Export your bracket' : 'Set every match to unlock export';
+}
+async function exportBracketImage(){
+  if(!bracketComplete()) return;
+  if(!window.htmlToImage){ askConfirm({ title:'Export unavailable', text:'PNG export could not load. Check your internet connection and try again.', cancel:null }); return; }
+  const stage = $('export-stage'), button = document.querySelector('[data-act="bracket-export"]');
+  stage.innerHTML = `<div class="wf-export-sheet" id="wf-export-sheet" style="width:1480px">
+    <img src="img/tournaments/wf2026.png" alt="World Finals 2026">
+    <h1 class="export-title">World Finals 2026 Bracket</h1>
+    <p class="export-subtitle">My group results, playoff bracket and World Champion</p>
+  </div>`;
+  const content = $('bracket-content').cloneNode(true);
+  content.querySelectorAll('button[data-act="bracket-score"]').forEach(team => {
+    team.disabled = true;
+    team.removeAttribute('data-act');
+    team.removeAttribute('data-match-id');
+  });
+  $('wf-export-sheet').appendChild(content);
+  button.disabled = true;
+  $('export-loading').classList.add('active');
+  $('export-loading').setAttribute('aria-hidden', 'false');
+  try{
+    try{ await document.fonts.load('19px "Lilita One"'); }catch(error){}
+    try{ if(document.fonts?.ready) await document.fonts.ready; }catch(error){}
+    await waitForImages(stage);
+    await inlineExportImages(stage);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const sheet = $('wf-export-sheet'), fontCss = await getFontCss();
+    const ratio = Math.max(1, Math.min(2, Math.sqrt(14e6 / (sheet.offsetWidth * sheet.offsetHeight))));
+    const options = { pixelRatio:ratio, cacheBust:false, imagePlaceholder:BLANK_PIXEL, backgroundColor:'#120e2e' };
+    if(fontCss) options.fontEmbedCSS = fontCss; else options.skipFonts = true;
+    const blob = await renderStable(sheet, options);
+    if(!blob) throw new Error('PNG rendering returned an empty image.');
+    openExportPreview(blob, `brawlteams-world-finals-2026-${new Date().toISOString().replace(/[:.]/g, '-')}.png`, 'bracket');
+  }catch(error){
+    console.error('PNG bracket export failed:', error);
+    askConfirm({ title:'Export failed', text:'The PNG bracket export failed. Please try again.' + (error && error.message ? '\n\n' + error.message : ''), cancel:null });
+  }finally{
+    stage.replaceChildren();
+    button.disabled = false;
+    $('export-loading').classList.remove('active');
+    $('export-loading').setAttribute('aria-hidden', 'true');
   }
 }
 function closeExportModal(){
@@ -1408,6 +2240,9 @@ function closeExportModal(){
   if(currentExportUrl) URL.revokeObjectURL(currentExportUrl);
   currentExportBlob = null;
   currentExportUrl = '';
+  currentExportKind = 'rosters';
+  $('export-title').textContent = 'Share rosters';
+  $('export-description').textContent = 'Your Rosters are set. Now you can share them, download them or copy them.';
   syncScrollLock();
 }
 function downloadExportImage(){
@@ -1419,10 +2254,12 @@ function downloadExportImage(){
 }
 async function shareExportImage(){
   if(!currentExportBlob) return;
+  const title = currentExportKind === 'bracket' ? 'World Finals 2026 bracket' : 'Brawlteams Rosters';
+  const text = currentExportKind === 'bracket' ? 'My World Finals 2026 bracket' : 'My Brawl Stars Esports Rosters';
   const file = new File([currentExportBlob], currentExportFilename, { type:'image/png' });
   if(navigator.share && navigator.canShare?.({ files:[file] })){
     try{
-      await navigator.share({ files:[file], title:'Brawlteams Rosters', text:'My Brawl Stars Esports Rosters' });
+      await navigator.share({ files:[file], title, text });
       $('export-status').textContent = 'Shared. On iPhone or iPad, choose Save Image to save it to Photos.';
     }catch(error){
       if(error.name !== 'AbortError') $('export-status').textContent = 'Sharing was unavailable. Download the PNG and attach it manually.';
@@ -1445,9 +2282,32 @@ async function copyExportImage(){
   }
 }
 
+/* One flag style everywhere (cards, achievements, search, export): a flagcdn image, no text fallback */
 function flag(cc){
   if(!cc || cc.length !== 2) return '';
-  return `<span class="flag" title="${esc(cc)}">${String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0)))}</span>`;
+  const code = cc.toLowerCase();
+  return `<img class="flag" src="https://flagcdn.com/w80/${code}.png" alt="">`;
+}
+/* the export uses the same flag image as the rest of the site */
+function flagForExport(cc){
+  return flag(cc);
+}
+/* Turns emoji flags inside plain text (e.g. achievement texts) into the same flag images */
+function flagTextToHtml(text){
+  const isRegionalIndicator = c => c >= 0x1F1E6 && c <= 0x1F1FF;
+  const chars = [...(text || '')];
+  let out = '';
+  for(let i = 0; i < chars.length; i++){
+    const a = chars[i].codePointAt(0);
+    const b = chars[i + 1] ? chars[i + 1].codePointAt(0) : undefined;
+    if(isRegionalIndicator(a) && b !== undefined && isRegionalIndicator(b)){
+      out += flag(String.fromCharCode(a - 0x1F1E6 + 65, b - 0x1F1E6 + 65));
+      i++;
+    }else{
+      out += esc(chars[i]);
+    }
+  }
+  return out;
 }
 function strip(s){ return `<span class="region-strip strip-${STRIPS[s] || 'none'}" title="${esc(s || '')}"></span>`; }
 function achievementLogo(a){ return a.logo ? `<img src="${esc(a.logo)}" alt="">` : '<span class="ach-placeholder">LOGO</span>'; }
@@ -1461,9 +2321,10 @@ function achs(kind, id, clickable){
       : `<span class="${cls}" title="${esc(a.t)}">${achievementLogo(a)}</span>`;
   }).join('')}</span>`;
 }
-function person(kind, id, clickable){
+function person(kind, id, clickable, forExport = false){
   const p = DB[DBK[kind]][id];
-  return `${strip(p.sub)}<span class="person-info"><span class="person-identity"><span class="nm">${esc(p.n)}${p.role ? ' (' + esc(p.role) + ')' : ''}</span>${flag(p.cc)}</span>${achs(kind, id, clickable)}</span>`;
+  const flagHtml = forExport ? flagForExport(p.cc) : flag(p.cc);
+  return `${strip(p.sub)}<span class="person-info"><span class="person-identity"><span class="nm">${esc(p.n)}${p.role ? ' (' + esc(p.role) + ')' : ''}</span>${flagHtml}</span>${achs(kind, id, clickable)}</span>`;
 }
 
 const REGION_CLASS = {'All Regions':'r-ALL','Asia Pacific':'r-APAC','EMEA':'r-EMEA','South America':'r-SA','North America':'r-NA','Chinese Mainland':'r-CNML'};
@@ -1492,6 +2353,11 @@ const LEAGUE_LOGOS = {
   'Challengers NA West':'img/leagues/challengersnawest.png',
   'Championship China':'img/leagues/championshipchina.png'
 };
+const leagueLogoPreloaders = Object.values(LEAGUE_LOGOS).map(src => {
+  const image = new Image();
+  image.src = src;
+  return image;
+});
 function leagueInner(s){
   return LEAGUE_LOGOS[s]
     ? `<img src="${esc(LEAGUE_LOGOS[s])}" alt="${esc(s)}">`
@@ -1501,28 +2367,41 @@ function leagueInner(s){
 /* ---------- tabs ---------- */
 function leaguePickerLabel(s){ return s === 'All' ? 'All Leagues' : s; }
 function isTouchDevice(){ return window.matchMedia('(hover:none),(pointer:coarse)').matches; }
+function ddHtml(kind, cls, items, current){
+  const label = kind === 'sub' ? leaguePickerLabel(current) : current;
+  return `<div class="dd ${cls}" data-dd="${kind}">
+    <button type="button" class="picker-select ${cls}" aria-haspopup="listbox" aria-expanded="false"><span>${esc(label)}</span></button>
+    <div class="dd-list" role="listbox">${items.map(v => `<button type="button" class="dd-opt${v === current ? ' sel' : ''}" role="option" data-val="${esc(v)}">${esc(kind === 'sub' ? leaguePickerLabel(v) : v)}</button>`).join('')}</div>
+  </div>`;
+}
 function renderTabs(){
   const touch = isTouchDevice();
   const regions = ['All Regions', ...Object.keys(REGIONS)];
   $('main-tabs').innerHTML = touch
-    ? `<select class="picker-select" data-act="picker-main" aria-label="Select region">
-        ${regions.map(r => `<option value="${esc(r)}" ${r === main ? 'selected' : ''}>${esc(r)}</option>`).join('')}
-       </select>`
+    ? ddHtml('main', REGION_CLASS[main], regions, main)
     : regions.map(r => {
         const state = r === main ? ' active' : (main === 'All Regions' ? '' : ' off');
         return `<button class="tab-btn ${REGION_CLASS[r]}${state}" data-act="main" data-id="${esc(r)}"><span>${esc(r)}</span></button>`;
       }).join('');
   const subs = ['All', ...(main === 'All Regions' ? [] : REGIONS[main])];
   $('league-label').hidden = !subs.length;
-  $('sub-tabs').innerHTML = touch
-    ? `<select class="picker-select" data-act="picker-sub" aria-label="Select league">
-        ${subs.map(s => `<option value="${esc(s)}" ${s === sub ? 'selected' : ''}>${esc(leaguePickerLabel(s))}</option>`).join('')}
-       </select>`
-    : subs.map(s => {
+  const subTabs = $('sub-tabs');
+  const subTabsKey = JSON.stringify([touch, main, subs]);
+  if(touch || subTabs.dataset.renderKey !== subTabsKey){
+    subTabs.innerHTML = touch
+      ? ddHtml('sub', subClass(sub), subs, sub)
+      : subs.map(s => {
         const isAll = s === 'All';
         const state = s === sub ? ' active' : (sub === 'All' ? '' : ' off');
         return `<button class="tab-btn sub ${isAll ? 'all-leagues ' : 'logo '}${subClass(s)}${state}" data-act="sub" data-id="${esc(s)}" title="${isAll ? 'All' : esc(s)}"><span>${isAll ? 'All' : leagueInner(s)}</span></button>`;
       }).join('');
+    subTabs.dataset.renderKey = subTabsKey;
+  }else{
+    subTabs.querySelectorAll('.tab-btn.sub').forEach(button => {
+      button.classList.toggle('active', button.dataset.id === sub);
+      button.classList.toggle('off', button.dataset.id !== sub && sub !== 'All');
+    });
+  }
 }
 
 /* ---------- cards ---------- */
@@ -1547,7 +2426,12 @@ function creationOrderKey(team, index){
   // user-created rosters first, newest first; then official baseline in order
   if(user) return [0, -createdAt, -Number(user[1]), index];
   if(Number.isFinite(createdAt) && createdAt > 0) return [0, -createdAt, 0, index];
-  if(official) return [1, Number(official[1]), index, 0];
+  if(official){
+    const region = regionForSubregion(team.sub) || team.homeRegion;
+    const regionIndex = Object.keys(REGIONS).indexOf(region);
+    const leagueRank = team.sub?.startsWith('Championship') ? 0 : 1;
+    return [1, regionIndex < 0 ? Object.keys(REGIONS).length : regionIndex, leagueRank, Number(official[1]), index];
+  }
   return [2, index, 0, 0];
 }
 function oldestFirst(teams){
@@ -1566,9 +2450,13 @@ function newestFirst(teams){
 }
 function card(t){
   const o = t.org && DB.orgs[t.org];
+  const transferInfo = rosterTransferInfo(t);
   const tab = ui[t.id] || 'players';
   const logo = o && o.logo ? `<img src="${esc(o.logo)}" alt="">` : '<span>LOGO</span>';
-  const head = `<button class="header-action del" data-act="delteam" data-t="${t.id}" title="Delete Roster" aria-label="Delete Roster"><span aria-hidden="true">🗑</span></button>
+  const head = `<div class="team-header-actions">
+      ${transferInfo ? `<button type="button" class="header-action transfer-info-button" data-act="transfer-info" data-t="${esc(t.id)}" aria-label="View transfers and rumors for ${esc(o?.n || 'this team')}" aria-describedby="transfer-popup" aria-expanded="false">i</button>` : ''}
+      <button class="header-action del" data-act="delteam" data-t="${t.id}" title="Delete Roster" aria-label="Delete Roster"><span aria-hidden="true">🗑</span></button>
+    </div>
     <div class="team-identity${o ? '' : ' new-team-identity'}">
       ${o
         ? `<div class="team-logo${o.logo ? ' has-img' : ''}" aria-hidden="true">${logo}</div>${strip(o.sub)}<h3 class="team-name">${esc(o.n)}</h3><span class="org-meta">${flag(o.cc)}${achs('org', t.org, true)}</span>`
@@ -1591,70 +2479,466 @@ function card(t){
     <div class="card-body">${body}</div>
   </div>`;
 }
-function exportCard(t){
+function exportCard(t, orgNameOverride){
   const org = t.org && DB.orgs[t.org];
+  const displayName = typeof orgNameOverride === 'string' ? orgNameOverride : org ? org.n : 'F/A team';
   const logo = org && org.logo ? `<img src="${esc(org.logo)}" alt="">` : '<span>LOGO</span>';
   const section = (title, kind, ids) => `<section class="export-section">
     <h3 class="export-section-title">${title}</h3>
     <div class="export-people">${ids.length
-      ? ids.map(id => `<div class="row export-person">${person(kind, id, false)}</div>`).join('')
+      ? ids.map(id => `<div class="row export-person">${person(kind, id, false, true)}</div>`).join('')
       : '<div class="export-empty">No members listed</div>'}</div>
   </section>`;
   return `<article class="export-card">
     <header class="export-card-header">
-      <div class="export-org-logo${org && org.logo ? ' has-img' : ''}">${logo}</div>
-      ${org ? strip(org.sub) : '<span class="region-strip" style="visibility:hidden"></span>'}
-<h2 class="export-team-name">${esc(org ? org.n : 'F/A team')}</h2>
-${org ? `<span class="export-org-meta">${flag(org.cc)}${achs('org', t.org, false)}</span>` : '<span class="export-org-meta"></span>'}
+      ${org ? `<div class="export-org-logo${org.logo ? ' has-img' : ''}">${logo}</div>${strip(org.sub)}` : ''}
+      <h2 class="export-team-name">${esc(displayName)}</h2>
+      ${org ? `<span class="export-org-meta">${flag(org.cc)}${achs('org', t.org, false)}</span>` : ''}
     </header>
     ${section('PLAYERS', 'player', t.players)}
     ${section('STAFF', 'staff', t.staff)}
   </article>`;
 }
+function bracketTeamName(orgId){ return WF26_TEAM_NAMES[orgId] || (DB.orgs[orgId] && DB.orgs[orgId].n) || orgId; }
+function bracketOfficialRoster(orgId){ return OFFICIAL.find(team => team.org === orgId); }
+function bracketSearchMatches(orgId){
+  if(!bracketQuery) return true;
+  const org = DB.orgs[orgId], roster = bracketOfficialRoster(orgId);
+  const names = [bracketTeamName(orgId), org && org.n, orgId];
+  if(roster){
+    names.push(...roster.players.map(id => DB.players[id]?.n));
+    names.push(...roster.staff.map(id => DB.staff[id]?.n));
+  }
+  return names.some(name => name && name.toLowerCase().includes(bracketQuery));
+}
+function groupMatches(group){ return WF26_GROUP_MATCHES.filter(match => match.group === group); }
+function groupIsComplete(group){ return groupMatches(group).every(match => bracketState.groupResults[match.id]); }
+function getGroupMatchTeams(matchId){
+  const source = WF26_GROUP_SOURCES[matchId];
+  if(!source) return [null, null];
+  return [source.a, source.b].map(slot => {
+    if(slot.kind === 'team') return slot.id;
+    const [previousA, previousB] = getGroupMatchTeams(slot.id);
+    const previous = bracketState.groupResults[slot.id];
+    if(!previous) return null;
+    const winner = previous.winner || (previous.scoreA > previous.scoreB ? previousA : previousB);
+    return slot.kind === 'winner' ? winner : winner === previousA ? previousB : previousA;
+  });
+}
+function groupWinner(matchId){
+  const result = bracketState.groupResults[matchId];
+  if(!result) return null;
+  const [a, b] = getGroupMatchTeams(matchId);
+  return result.winner || (result.scoreA > result.scoreB ? a : b);
+}
+function groupPlace(group, place){
+  const prefix = `g${group.toLowerCase()}-`;
+  return groupWinner(prefix + (place === 1 ? 'ubf' : 'lbr2'));
+}
+function getPlayoffTeams(matchId){
+  const source = WF26_PLAYOFF_SOURCES[matchId];
+  if(!source) return [null, null];
+  return [source.a, source.b].map(slot => {
+    if(slot.kind === 'seed') return slot.id;
+    if(slot.kind === 'group') return groupPlace(slot.group, slot.place);
+    const [previousA, previousB] = getPlayoffTeams(slot.id);
+    const previous = bracketState.playoffResults[slot.id];
+    const winner = previous && (previous.winner || (previous.scoreA > previous.scoreB ? previousA : previousB));
+    if(!winner) return null;
+    return slot.kind === 'winner' ? winner : (winner === previousA ? previousB : previousA);
+  });
+}
+/* ---------- Liquipedia-style bracket layout (fixed pixel grid, so the lines always match) ---------- */
+const WFL = { colW:184, gap:36, step:220, matchH:68, head:30, pitch:84 };
+function wfLine(x1, y1, x2, y2, done){
+  const xm = x1 + WFL.gap / 2;
+  const d = y1 === y2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}H${xm}V${y2}H${x2}`;
+  return `<path d="${d}" fill="none" stroke="${done ? '#35b951' : '#5a5590'}" stroke-width="2"/>`;
+}
+function wfStub(x, y){ return `<path d="M${x - 14} ${y}H${x}" fill="none" stroke="#5a5590" stroke-width="2"/>`; }
+function wfHead(text, column, y, w = WFL.colW){
+  return `<div class="wf-head" style="left:${column * WFL.step}px;top:${y}px;width:${w}px">${esc(text)}</div>`;
+}
+function wfTree(width, height, lines, items){
+  return `<div class="wf-scroll"><div class="wf-tree" style="width:${width}px;height:${height}px">
+    <svg class="wf-lines" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${lines.join('')}</svg>${items.join('')}
+  </div></div>`;
+}
+function wfRow(orgId, placeholder, matchId, score, status){
+  if(!orgId) return `<div class="wf-team wf-empty"><span class="wf-team-name">${esc(placeholder || '')}</span></div>`;
+  const org = DB.orgs[orgId], label = bracketTeamName(orgId);
+  const cls = ['wf-team', status, bracketQuery ? (bracketSearchMatches(orgId) ? 'search-match' : 'search-dim') : ''].filter(Boolean).join(' ');
+  return `<button type="button" class="${cls}" data-org="${esc(orgId)}"${matchId ? ` data-act="bracket-score" data-match-id="${esc(matchId)}"` : ''} aria-label="${esc(label)}${matchId ? ', enter match score' : ''}">
+    ${org && org.logo ? `<img src="${esc(org.logo)}" alt="">` : '<span class="wf-ico"></span>'}
+    <span class="wf-team-name">${esc(label)}</span><span class="wf-team-score">${score ?? ''}</span></button>`;
+}
+const WF_CODE = {
+  ubqf1:'UB QF1', ubqf2:'UB QF2', ubqf3:'UB QF3', ubqf4:'UB QF4',
+  ubsf1:'UB SF1', ubsf2:'UB SF2', ubf:'UB F',
+  lbr1a:'LB R1a', lbr1b:'LB R1b', lbr2a:'LB R2a', lbr2b:'LB R2b',
+  lbr3:'LB R3', lbr4:'LB R4', gf:'GF',
+  lbr1:'LB R1', lbr2:'LB R2'          // group-stage lower rounds
+};
+function wfSlotLabel(slot){
+  if(slot.kind === 'team' || slot.kind === 'seed') return bracketTeamName(slot.id);
+  if(slot.kind === 'group') return `Group ${slot.group} #${slot.place}`;
+  const code = WF_CODE[slot.id.replace(/^g[ab]-/, '')] || slot.id;   // strips the "ga-" / "gb-" prefix
+  return `${slot.kind === 'winner' ? 'Winner' : 'Loser'} ${code}`;
+}
+function wfMatch(id, kind, x, y){
+  const isGroup = kind === 'group';
+  const [a, b] = isGroup ? getGroupMatchTeams(id) : getPlayoffTeams(id);
+  const src = isGroup ? WF26_GROUP_SOURCES[id] : WF26_PLAYOFF_SOURCES[id];
+  const result = (isGroup ? bracketState.groupResults : bracketState.playoffResults)[id];
+  const winner = result ? (result.winner || (result.scoreA > result.scoreB ? a : b)) : null;
+  const eliminating = isGroup ? /-(lbr1|lbr2)$/.test(id) : /^(lbr|gf)/.test(id);
+  const status = org => !winner ? '' : org === winner ? 'winner' : eliminating ? 'eliminated' : 'dropped';
+  const label = wfSlotLabel;
+  const clickable = a && b ? id : '';
+  return `<div class="wf-match" style="left:${x}px;top:${y}px;width:${WFL.colW}px">
+    ${wfRow(a, label(src.a), clickable, result ? result.scoreA : null, status(a))}
+    ${wfRow(b, label(src.b), clickable, result ? result.scoreB : null, status(b))}
+  </div>`;
+}
+function wfSingle(orgId, placeholder, x, centerY){
+  return `<div class="wf-match" style="left:${x}px;top:${centerY - 18}px;width:${WFL.colW}px">${wfRow(orgId, placeholder, '', null, orgId ? 'winner' : '')}</div>`;
+}
+function renderGroup(group){
+  const p = `g${group.toLowerCase()}-`, { colW:W, step, matchH:M, head, pitch } = WFL;
+  const y0 = head + 8, ub1 = y0, ub2 = y0 + pitch, ubf = y0 + pitch / 2;
+  const hd2 = ub2 + M + 24, lbf = hd2 + head + 8, lbs = lbf + 16;
+  const width = 2 * step + W, height = lbs + M + 4;
+  const done = id => !!bracketState.groupResults[p + id];
+  const lines = [
+    wfLine(W, ub1 + 34, step, ubf + 18, done('ubsf1')),
+    wfLine(W, ub2 + 34, step, ubf + 50, done('ubsf2')),
+    wfLine(step + W, ubf + 34, 2 * step, ubf + 34, done('ubf')),
+    wfLine(W, lbs + 34, step, lbf + 50, done('lbr1')),
+    wfStub(step, lbf + 18),
+    wfLine(step + W, lbf + 34, 2 * step, lbf + 34, done('lbr2'))
+  ];
+  const items = [
+    wfHead('Upper Bracket Semifinals', 0, 0), wfHead('Upper Bracket Final', 1, 0), wfHead('Qualified', 2, 0),
+    wfHead('Lower Bracket Round 1', 0, hd2), wfHead('Lower Bracket Round 2', 1, hd2), wfHead('Qualified', 2, hd2),
+    wfMatch(p + 'ubsf1', 'group', 0, ub1), wfMatch(p + 'ubsf2', 'group', 0, ub2), wfMatch(p + 'ubf', 'group', step, ubf),
+    wfMatch(p + 'lbr1', 'group', 0, lbs), wfMatch(p + 'lbr2', 'group', step, lbf),
+    wfSingle(groupPlace(group, 1), 'Winner UB F', 2 * step, ubf + 34),
+    wfSingle(groupPlace(group, 2), 'Winner LB R2', 2 * step, lbf + 34)
+  ];
+  return `<section class="wf-panel"><h3>Group ${group}</h3>${wfTree(width, height, lines, items)}</section>`;
+}
+const WF_CHAMP_W = 206;   // 5 columns + this = exactly the width of both group panels
+function wfChampion(){
+  const r = bracketState.playoffResults.gf, t = getPlayoffTeams('gf');
+  return r && t[0] && t[1] ? (r.winner || (r.scoreA > r.scoreB ? t[0] : t[1])) : null;
+}
+function renderPlayoffs(){
+  const { colW:W, step, matchH:M, head, pitch } = WFL, X = c => c * step;
+  const y0 = head + 8;
+  const qf = [0, 1, 2, 3].map(i => y0 + i * pitch);
+  const sf = [qf[0] + pitch / 2, qf[2] + pitch / 2];
+  const ubf = (sf[0] + sf[1]) / 2;
+  const hd2 = qf[3] + M + 24;
+  const r1 = [hd2 + head + 24, hd2 + head + 24 + pitch];
+  const lq = r1.map(y => y - 16);
+  const lsf = (lq[0] + lq[1]) / 2, lbf = lsf - 16, gf = (ubf + lbf) / 2;
+  const width = X(5) + WF_CHAMP_W, height = r1[1] + M + 4;
+  const champ = wfChampion();
+  const done = id => !!bracketState.playoffResults[id];
+  const lines = [
+    // upper quarterfinals -> upper semifinals
+    wfLine(X(0) + W, qf[0] + 34, X(1), sf[0] + 18, done('ubqf1')),
+    wfLine(X(0) + W, qf[1] + 34, X(1), sf[0] + 50, done('ubqf2')),
+    wfLine(X(0) + W, qf[2] + 34, X(1), sf[1] + 18, done('ubqf3')),
+    wfLine(X(0) + W, qf[3] + 34, X(1), sf[1] + 50, done('ubqf4')),
+    // upper semifinals -> upper final
+    wfLine(X(1) + W, sf[0] + 34, X(3), ubf + 18, done('ubsf1')),
+    wfLine(X(1) + W, sf[1] + 34, X(3), ubf + 50, done('ubsf2')),
+    // upper semifinal losers: half-cut stubs into the top of lower round 2
+    wfStub(X(1), lq[0] + 18), wfStub(X(1), lq[1] + 18),
+    // upper final -> grand final, upper final loser: half-cut stub into the top of lower round 4
+    wfLine(X(3) + W, ubf + 34, X(4), gf + 18, done('ubf')),
+    wfStub(X(3), lbf + 18),
+    // lower round 1 winners -> lower round 2 (bottom slots)
+    wfLine(X(0) + W, r1[0] + 34, X(1), lq[0] + 50, done('lbr1b')),
+    wfLine(X(0) + W, r1[1] + 34, X(1), lq[1] + 50, done('lbr1a')),
+    // lower round 2 winners -> lower round 3 (top slot from LB R2a, bottom slot from LB R2b)
+    wfLine(X(1) + W, lq[0] + 34, X(2), lsf + 18, done('lbr2a')),
+    wfLine(X(1) + W, lq[1] + 34, X(2), lsf + 50, done('lbr2b')),
+    // lower round 3 winner -> lower round 4 (bottom slot)
+    wfLine(X(2) + W, lsf + 34, X(3), lbf + 50, done('lbr3')),
+    // lower round 4 winner -> grand final, grand final -> champion
+    wfLine(X(3) + W, lbf + 34, X(4), gf + 50, done('lbr4')),
+    wfLine(X(4) + W, gf + 34, X(5), gf + 34, !!champ)
+  ];
+  const items = [
+    wfHead('Upper Bracket Quarterfinals', 0, 0), wfHead('Upper Bracket Semifinals', 1, 0),
+    wfHead('Upper Bracket Final', 3, 0), wfHead('Grand Final', 4, 0),
+    wfHead('Lower Bracket Round 1', 0, hd2), wfHead('Lower Bracket Round 2', 1, hd2),
+    wfHead('Lower Bracket Round 3', 2, hd2), wfHead('Lower Bracket Round 4', 3, hd2),
+    wfHead('Champion', 5, 0, WF_CHAMP_W),
+    (() => {
+      const cx = X(5), cy = gf + 34 - 110, box = 220;
+      if(!champ) return `<div class="wf-champ" style="position:absolute;left:${cx}px;top:${cy}px;width:${WF_CHAMP_W}px;height:${box}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0d0a22;border:2px solid #000;border-radius:8px;box-sizing:border-box"><div class="wf-champ-empty">?</div><span>World Champion</span></div>`;
+      const logo = DB.orgs[champ] && DB.orgs[champ].logo;
+      return `<div class="wf-champ" style="position:absolute;left:${cx}px;top:${cy}px;width:${WF_CHAMP_W}px;height:${box}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#183c2b;border:2px solid #ffcc00;border-radius:8px;box-sizing:border-box;text-align:center">
+        <div style="width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,204,0,.55) 0%,rgba(255,204,0,.2) 60%,rgba(255,204,0,0) 72%)">
+          <img src="${esc(logo || '')}" alt="" style="width:100px;height:100px;object-fit:contain">
+        </div>
+        <b style="font-size:16px;color:#fff;text-transform:uppercase;line-height:1.15">${esc(bracketTeamName(champ))}</b>
+      </div>`;
+    })(),
+    wfMatch('ubqf1', 'playoff', X(0), qf[0]), wfMatch('ubqf2', 'playoff', X(0), qf[1]),
+    wfMatch('ubqf3', 'playoff', X(0), qf[2]), wfMatch('ubqf4', 'playoff', X(0), qf[3]),
+    wfMatch('ubsf1', 'playoff', X(1), sf[0]), wfMatch('ubsf2', 'playoff', X(1), sf[1]),
+    wfMatch('ubf', 'playoff', X(3), ubf), wfMatch('gf', 'playoff', X(4), gf),
+    wfMatch('lbr1b', 'playoff', X(0), r1[0]), wfMatch('lbr1a', 'playoff', X(0), r1[1]),
+    wfMatch('lbr2a', 'playoff', X(1), lq[0]), wfMatch('lbr2b', 'playoff', X(1), lq[1]),
+    wfMatch('lbr3', 'playoff', X(2), lsf), wfMatch('lbr4', 'playoff', X(3), lbf)
+  ];
+  return `<div class="wf-center"><section class="wf-panel">${wfTree(width, height, lines, items)}</section></div>`;
+}
+function renderBracket(){
+  if(!$('bracket-content')) return;
+  const orgs = [...new Set([...Object.values(WF26_GROUPS).flat(), ...WF26_SEEDS])];
+  const anySearchMatch = orgs.some(bracketSearchMatches);
+  $('bracket-content').innerHTML = `${bracketQuery && !anySearchMatch ? '<p class="wf-search-empty">No World Finals team or roster member matches that search.</p>' : ''}
+    <section class="bracket-section"><h2>Group Stage</h2><div class="wf-groups">${Object.keys(WF26_GROUPS).map(renderGroup).join('')}</div></section>
+    <section class="bracket-section"><h2>Playoffs</h2>${renderPlayoffs()}
+    </section>`;
+    updateExportButton();
+}
+function clearPlayoffDescendants(matchId, cleared = new Set()){
+  (WF26_DOWNSTREAM[matchId] || []).forEach(next => {
+    if(cleared.has(next)) return;
+    cleared.add(next);
+    delete bracketState.playoffResults[next];
+    clearPlayoffDescendants(next, cleared);
+  });
+}
+function clearGroupDescendants(matchId, cleared = new Set()){
+  (WF26_GROUP_DOWNSTREAM[matchId] || []).forEach(next => {
+    if(cleared.has(next)) return;
+    cleared.add(next);
+    delete bracketState.groupResults[next];
+    clearGroupDescendants(next, cleared);
+  });
+}
+/* Corestats compare link: https://corestats.pro/compare/teams/{team1}-vs-{team2}
+   The tags below match the org ids; add an entry here if a Corestats tag ever differs. */
+const CORESTATS_TAG = { hmb:'hmb', th:'th', red:'red', ttm:'ttm', cr:'cr', navi:'navi', novo:'novo', te:'te', fut:'fut', bh:'bh', zeta:'zeta', trb:'trb' };
+function corestatsUrl(a, b){
+  const tag = id => CORESTATS_TAG[id] || id;
+  return `https://corestats.pro/compare/teams/${tag(a)}-vs-${tag(b)}`;
+}
+/* score steppers: values are limited to the valid range for each match type */
+let stepScores = { a:0, b:0 }, stepMax = 3;
+function renderSteppers(){
+  $('bracket-score-a').textContent = String(stepScores.a);
+  $('bracket-score-b').textContent = String(stepScores.b);
+  document.querySelectorAll('.bk-step').forEach(btn => {
+    const [side, dir] = btn.dataset.step.split(':');
+    const v = stepScores[side] + Number(dir);
+    btn.disabled = v < 0 || v > stepMax;
+  });
+}
+function stepScore(side, dir){
+  const next = stepScores[side] + dir;
+  if(next < 0 || next > stepMax) return;
+  stepScores[side] = next;
+  $('bracket-score-error').textContent = '';
+  renderSteppers();
+}
+document.querySelector('.bracket-score-fields').addEventListener('click', e => {
+  const btn = e.target.closest('.bk-step');
+  if(!btn || btn.disabled) return;
+  const [side, dir] = btn.dataset.step.split(':');
+  stepScore(side, Number(dir));
+});
+function openBracketScore(matchId, selectedOrg){
+  const groupMatch = WF26_GROUP_MATCHES.find(match => match.id === matchId);
+  const teams = groupMatch ? getGroupMatchTeams(matchId) : getPlayoffTeams(matchId);
+  if(!teams[0] || !teams[1]) return;
+  const grandFinal = matchId === 'gf';
+  const saved = groupMatch ? bracketState.groupResults[matchId] : bracketState.playoffResults[matchId];
+  const target = grandFinal ? 4 : 3;
+  let scoreA = saved ? saved.scoreA : grandFinal ? 1 : selectedOrg === teams[0] ? target : 0;
+  let scoreB = saved ? saved.scoreB : grandFinal ? 0 : selectedOrg === teams[1] ? target : 0;
+  if(grandFinal && !saved){ scoreA = selectedOrg === teams[0] ? 4 : 1; scoreB = selectedOrg === teams[1] ? 4 : 0; }
+  activeBracketMatch = { id:matchId, type:groupMatch ? 'group' : 'playoff', a:teams[0], b:teams[1] };
+  $('bracket-corestats').href = corestatsUrl(teams[0], teams[1]);
+  $('bracket-score-title').textContent = groupMatch ? `Group ${groupMatch.group} · Best of 5` : `${matchId === 'gf' ? 'Grand Final · Best of 7' : 'Playoff · Best of 5'}`;
+  $('bracket-score-note').textContent = grandFinal
+    ? 'The Upper Bracket finalist starts 1-0. Enter the final score; first to 4 wins.'
+    : 'Enter the final set score. A Bo5 match ends when a team reaches 3 wins.';
+    const logoHtml = orgId => {
+    const logo = DB.orgs[orgId] && DB.orgs[orgId].logo;
+    return logo ? `<img class="bk-team-logo" src="${esc(logo)}" alt="">` : '';
+  };
+  $('bracket-score-name-a').innerHTML = `${logoHtml(teams[0])}<span class="bk-team-text">${esc(bracketTeamName(teams[0]))}</span>`;
+  $('bracket-score-name-b').innerHTML = `${logoHtml(teams[1])}<span class="bk-team-text">${esc(bracketTeamName(teams[1]))}</span>`;
+  stepMax = target;
+  stepScores = { a:scoreA, b:scoreB };
+  renderSteppers();
+  $('bracket-score-error').textContent = '';
+  $('bracket-score-modal').classList.add('active');
+  $('bracket-score-modal').setAttribute('aria-hidden', 'false');
+  syncScrollLock();
+  fitScoreOverlay();
+}
+/* keep the score popup inside the visible area when the iPad/iPhone keyboard opens */
+const scoreOverlay = $('bracket-score-modal');
+function fitScoreOverlay(){
+  const vv = window.visualViewport;
+  if(!vv || !scoreOverlay.classList.contains('active')) return;
+  scoreOverlay.style.top = vv.offsetTop + 'px';
+  scoreOverlay.style.height = vv.height + 'px';
+}
+if(window.visualViewport){
+  visualViewport.addEventListener('resize', fitScoreOverlay);
+  visualViewport.addEventListener('scroll', fitScoreOverlay);
+}
+/* stop the page behind the popup from scrolling; the form itself can still scroll */
+scoreOverlay.addEventListener('touchmove', e => { if(!e.target.closest('form')) e.preventDefault(); }, { passive:false });
+function closeBracketScore(){
+  $('bracket-score-modal').classList.remove('active');
+  $('bracket-score-modal').setAttribute('aria-hidden', 'true');
+  activeBracketMatch = null;
+  scoreOverlay.style.top = '';
+  scoreOverlay.style.height = '';
+  syncScrollLock();
+}
+/* drop any saved result whose winner is no longer one of the two teams in that match */
+function pruneInvalidResults(){
+  let changed = true;
+  while(changed){
+    changed = false;
+    WF26_GROUP_MATCHES.forEach(match => {
+      const r = bracketState.groupResults[match.id];
+      if(!r) return;
+      const [a, b] = getGroupMatchTeams(match.id);
+      if(!a || !b || (r.winner !== a && r.winner !== b)){
+        delete bracketState.groupResults[match.id];
+        changed = true;
+      }
+    });
+    Object.keys(WF26_PLAYOFF_SOURCES).forEach(id => {
+      const r = bracketState.playoffResults[id];
+      if(!r) return;
+      const [a, b] = getPlayoffTeams(id);
+      if(!a || !b || (r.winner !== a && r.winner !== b)){
+        delete bracketState.playoffResults[id];
+        changed = true;
+      }
+    });
+  }
+}
+function submitBracketScore(event){
+  event.preventDefault();
+  if(!activeBracketMatch) return;
+  const scoreA = stepScores.a, scoreB = stepScores.b;
+  const match = activeBracketMatch, grandFinal = match.id === 'gf';
+  const validScore = Number.isInteger(scoreA) && Number.isInteger(scoreB) && scoreA >= 0 && scoreB >= 0
+    && (grandFinal ? (scoreA === 4 && scoreB <= 3 && scoreB >= 0) || (scoreB === 4 && scoreA >= 1 && scoreA <= 3)
+      : (scoreA === 3 && scoreB <= 2) || (scoreB === 3 && scoreA <= 2));
+  if(!validScore){
+    $('bracket-score-error').textContent = grandFinal
+      ? 'The Bo7 Grand Final score must end 4-X or 1-4 through 3-4  (with the 1-set advantage).'
+      : 'A Bo5 score must end 3-X or X-3, with the losing score below 3.';
+    return;
+  }
+  bkRemember();
+  const result = { scoreA, scoreB, winner:scoreA > scoreB ? match.a : match.b };
+  if(match.type === 'group') bracketState.groupResults[match.id] = result;
+  else bracketState.playoffResults[match.id] = result;
+  pruneInvalidResults();
+  saveBracketState();
+  closeBracketScore();
+  renderBracket();
+}
+function showBracketRosterPreview(orgId, anchor){
+  const roster = bracketOfficialRoster(orgId);
+  if(!roster || !anchor) return;
+  const preview = $('bracket-roster-preview');
+  preview.innerHTML = exportCard(roster, bracketTeamName(orgId)).replace('class="export-card"', 'class="export-card bracket-roster-card"');
+  preview.classList.add('active');
+  preview.setAttribute('aria-hidden', 'false');
+  const viewport = window.visualViewport;
+  const offsetLeft = viewport?.offsetLeft || 0, offsetTop = viewport?.offsetTop || 0;
+  const viewportWidth = viewport?.width || window.innerWidth, viewportHeight = viewport?.height || window.innerHeight;
+  const width = Math.max(1, Math.min(340, viewportWidth - 24));
+  preview.style.width = `${width}px`;
+  const box = anchor.getBoundingClientRect(), popup = preview.getBoundingClientRect(), margin = 12;
+  const center = box.left + offsetLeft + box.width / 2;
+  const left = Math.max(offsetLeft + margin, Math.min(offsetLeft + viewportWidth - popup.width - margin, center - popup.width / 2));
+  const belowTop = box.bottom + offsetTop + 8;
+  const top = belowTop + popup.height <= offsetTop + viewportHeight - margin
+    ? belowTop : Math.max(offsetTop + margin, box.top + offsetTop - popup.height - 8);
+  preview.style.left = `${left}px`;
+  preview.style.top = `${top}px`;
+}
+function hideBracketRosterPreview(){
+  $('bracket-roster-preview').classList.remove('active');
+  $('bracket-roster-preview').setAttribute('aria-hidden', 'true');
+}
 function renderGrid(){
   const list = oldestFirst(state.teams.filter(visible));
   $('grid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">Currently no rosters to edit. Press "+ NEW ROSTER" to make a new one.</p>';
-  requestAnimationFrame(() => { fitOrgNames(); fitPlayerNames(); });
+  fitOrgNames();
+  fitPlayerNames();
 }
 
 document.fonts.ready.then(() => { fitOrgNames(); fitPlayerNames(); });
 
 function render(){ renderTabs(); renderGrid(); }
-/* shrink only the org names that would wrap to a second line */
+/* true if the text is wider than its box, measured to a fraction of a pixel */
+function textOverflows(el){
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  return r.getBoundingClientRect().width > el.getBoundingClientRect().width + 0.1
+      || el.scrollWidth > el.clientWidth + 1;
+}
+function orgNameOverflows(el){
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  const textW = r.getBoundingClientRect().width;
+  const ls = parseFloat(getComputedStyle(el).letterSpacing) || 0;   // the 1px Safari doesn't measure
+  const avail = el.parentElement.clientWidth;                       // space between trash and X
+  return textW + ls + 3 > avail || el.scrollWidth > el.clientWidth;
+}
 function fitOrgNames(){
-  const names = document.querySelectorAll('.team-name');
-  names.forEach(el => {
+  document.querySelectorAll('.team-name').forEach(el => {
     el.style.fontSize = '';
-    // only shrink names that overflow their own constrained box
-    if(el.scrollWidth > el.clientWidth){
-      let fs = 18;
-      el.style.fontSize = fs + 'px';
-      while(el.scrollWidth > el.clientWidth && fs > 8){
-        fs -= 1;
-        el.style.fontSize = fs + 'px';
-      }
-    }
+    let fs = 19;
+    while(orgNameOverflows(el) && fs > 8){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
   });
+}
+function nameOverflows(el){
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  const textW = r.getBoundingClientRect().width;
+  const box = el.parentElement;                       // .person-identity
+  const flagEl = box.querySelector('.flag');
+  const gap = parseFloat(getComputedStyle(box).columnGap) || 0;
+  const avail = box.getBoundingClientRect().width - (flagEl ? flagEl.getBoundingClientRect().width + gap : 0);
+  return textW > avail - 1 || el.scrollWidth > el.clientWidth;
 }
 function fitPlayerNames(){
   const b = document.body;
   b.classList.add('fitting', 'no-fx');
   document.querySelectorAll('.team-card .row .nm').forEach(el => {
     el.style.fontSize = '';
-    if(el.scrollWidth <= el.clientWidth) return;
-    const base = parseFloat(getComputedStyle(el).fontSize);
-    let fs = Math.max(7, Math.floor(base * el.clientWidth / el.scrollWidth * 2) / 2);
-    el.style.fontSize = fs + 'px';
-    while(el.scrollWidth > el.clientWidth && fs > 7){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while(nameOverflows(el) && fs > 7){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
   });
   b.classList.remove('fitting');
-  void b.offsetWidth;            // apply the change while transitions are off
+  void b.offsetWidth;
   b.classList.remove('no-fx');
 }
 
 /* ---------- sidebar ---------- */
 function toggleSidebar(force){
-  const open = force === true || !$('sidebar').classList.contains('active');
+  const open = force === undefined ? !$('sidebar').classList.contains('active') : force;
   $('sidebar').classList.toggle('active', open);
   $('sidebar').setAttribute('aria-hidden', String(!open));
   $('sidebar-overlay').classList.toggle('active', open);
@@ -1865,36 +3149,93 @@ function closeAchievementPopup(){
   const popup = $('achievement-popup');
   popup.classList.remove('active', 'below');
   popup.setAttribute('aria-hidden', 'true');
-  if(activeAchievementButton) activeAchievementButton.setAttribute('aria-expanded', 'false');
+  if(activeAchievementButton){
+    activeAchievementButton.setAttribute('aria-expanded', 'false');
+    activeAchievementButton.classList.remove('selected');
+    activeAchievementButton.closest('.team-card .row')?.classList.remove('achievement-open');
+  }
   activeAchievementButton = null;
+}
+function rosterTransferInfo(team){
+  if(!OFFICIAL.some(roster => roster.id === team.id)) return null;
+  const info = TRANSFER_INFO[team.id];
+  if(!info) return null;
+  const items = value => Array.isArray(value) ? value.filter(item => typeof item === 'string' && item.trim()) : [];
+  const transfers = items(info.transfers), rumors = items(info.rumors);
+  return transfers.length || rumors.length ? { transfers, rumors } : null;
+}
+function closeTransferPopup(){
+  const popup = $('transfer-popup');
+  popup.classList.remove('active', 'below');
+  popup.setAttribute('aria-hidden', 'true');
+  if(activeTransferButton){
+    activeTransferButton.setAttribute('aria-expanded', 'false');
+    activeTransferButton.classList.remove('selected');
+  }
+  activeTransferButton = null;
 }
 function showAchievementPopup(button){
   if(activeAchievementButton === button){ closeAchievementPopup(); return; }
+  closeTransferPopup();
   closeAchievementPopup();
   const { k, id, i } = button.dataset;
   const achievement = DB[DBK[k]][id].ach[Number(i)];
   const popup = $('achievement-popup');
-  popup.textContent = achievement.t;
+  popup.innerHTML = flagTextToHtml(achievement.t);
   popup.classList.add('active');
   popup.setAttribute('aria-hidden', 'false');
   button.setAttribute('aria-expanded', 'true');
+  button.classList.add('selected');
+  button.closest('.team-card .row')?.classList.add('achievement-open');
   activeAchievementButton = button;
 
+  positionPopup(popup, button, 280);
+}
+function showTransferPopup(button){
+  if(activeTransferButton === button){ closeTransferPopup(); return; }
+  closeAchievementPopup();
+  closeTransferPopup();
+  const team = state.teams.find(roster => roster.id === button.dataset.t);
+  const info = team && rosterTransferInfo(team);
+  if(!info) return;
+  const popup = $('transfer-popup');
+  const list = (items, emptyText) => items.length
+    ? `<ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`
+    : `<p class="transfer-empty">${emptyText}</p>`;
+  popup.innerHTML = `
+    <section class="transfer-popup-section"><h3>Transfers</h3>${list(info.transfers, '*no recent transfers*')}</section>
+    <section class="transfer-popup-section"><h3>Rumors</h3>${list(info.rumors, '*no recent rumors*')}</section>`;
+  popup.classList.add('active');
+  popup.setAttribute('aria-hidden', 'false');
+  button.setAttribute('aria-expanded', 'true');
+  button.classList.add('selected');
+  activeTransferButton = button;
+  positionPopup(popup, button, 340);
+}
+function positionPopup(popup, button, maxWidth){
+  const viewport = window.visualViewport;
+  const offsetLeft = viewport?.offsetLeft || 0;
+  const offsetTop = viewport?.offsetTop || 0;
+  const viewportWidth = viewport?.width || window.innerWidth;
+  const viewportHeight = viewport?.height || window.innerHeight;
+  popup.style.maxWidth = `${Math.max(1, Math.min(maxWidth, viewportWidth - 24))}px`;
   popup.style.left = '0px';                    // measure at a neutral position
   popup.style.top = '0px';
   const anchor = button.getBoundingClientRect();
   const bubble = popup.getBoundingClientRect();
   const margin = 12;
-  const center = anchor.left + anchor.width / 2;
-  const left = Math.max(margin, Math.min(window.innerWidth - bubble.width - margin, center - bubble.width / 2));
-  const below = anchor.top < bubble.height + margin + 12;
-  const desiredTop = below ? anchor.bottom + margin : anchor.top - bubble.height - margin;
-  const top = Math.max(margin, Math.min(window.innerHeight - bubble.height - margin, desiredTop));
+  const center = anchor.left + offsetLeft + anchor.width / 2;
+  const anchorTop = anchor.top + offsetTop;
+  const anchorBottom = anchor.bottom + offsetTop;
+  const left = Math.max(offsetLeft + margin, Math.min(offsetLeft + viewportWidth - bubble.width - margin, center - bubble.width / 2));
+  const below = anchorTop < offsetTop + bubble.height + margin + 12;
+  const desiredTop = below ? anchorBottom + margin : anchorTop - bubble.height - margin;
+  const top = Math.max(offsetTop + margin, Math.min(offsetTop + viewportHeight - bubble.height - margin, desiredTop));
   popup.classList.toggle('below', below);
   popup.style.left = `${left}px`;
   popup.style.top = `${top}px`;
   // the arrow is positioned inside the border, so measure from the padding edge
-  const inner = popup.getBoundingClientRect().left + popup.clientLeft;
+  const inner = left + popup.clientLeft;
   const arrowX = Math.max(14, Math.min(popup.clientWidth - 14, center - inner));
   popup.style.setProperty('--arrow-x', `${arrowX}px`);
 }
@@ -1914,23 +3255,54 @@ function restoreSnapshot(json){
   state = sanitize({ teams: s.teams, n: s.n });
   save(); render();
 }
+/* bracket history: separate from the roster history */
+const bkUndoStack = [], bkRedoStack = [];
+const bkSnapshot = () => JSON.stringify(bracketState);
+function bkRemember(){                      // call right BEFORE changing the bracket
+  bkUndoStack.push(bkSnapshot());
+  if(bkUndoStack.length > HISTORY_LIMIT) bkUndoStack.shift();
+  bkRedoStack.length = 0;
+  updateNavButtons();
+}
+function bkRestore(json){
+  bracketState = JSON.parse(json);
+  saveBracketState();
+  renderBracket();
+}
 function undo(){
+  if(document.body.classList.contains('brackets-active')){
+    if(!bkUndoStack.length) return;
+    closeBracketScore(); hideBracketRosterPreview();
+    bkRedoStack.push(bkSnapshot());
+    bkRestore(bkUndoStack.pop());
+    updateNavButtons();
+    return;
+  }
   if(!undoStack.length) return;
-  closeModal(); closeAchievementPopup();
+  closeModal(); closeAchievementPopup(); closeTransferPopup();
   redoStack.push(snapshot());
   restoreSnapshot(undoStack.pop());
   updateNavButtons();
 }
 function redo(){
+  if(document.body.classList.contains('brackets-active')){
+    if(!bkRedoStack.length) return;
+    closeBracketScore(); hideBracketRosterPreview();
+    bkUndoStack.push(bkSnapshot());
+    bkRestore(bkRedoStack.pop());
+    updateNavButtons();
+    return;
+  }
   if(!redoStack.length) return;
-  closeModal(); closeAchievementPopup();
+  closeModal(); closeAchievementPopup(); closeTransferPopup();
   undoStack.push(snapshot());
   restoreSnapshot(redoStack.pop());
   updateNavButtons();
 }
 function updateNavButtons(){
-  $('nav-back').disabled = !undoStack.length;
-  $('nav-fwd').disabled  = !redoStack.length;
+  const onBrackets = document.body.classList.contains('brackets-active');
+  $('nav-back').disabled = onBrackets ? !bkUndoStack.length : !undoStack.length;
+  $('nav-fwd').disabled  = onBrackets ? !bkRedoStack.length : !redoStack.length;
 }
 /* Ctrl/Cmd+Z = undo, Ctrl/Cmd+Shift+Z or Ctrl+Y = redo (ignored while typing) */
 document.addEventListener('keydown', e => {
@@ -1942,13 +3314,29 @@ document.addEventListener('keydown', e => {
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
-  if(activeAchievementButton && !e.target.closest('.ach')) closeAchievementPopup();
+  const selection = window.getSelection();
+  const selectionTouches = popup => selection && !selection.isCollapsed
+    && (popup.contains(selection.anchorNode) || popup.contains(selection.focusNode));
+  if(activeAchievementButton
+    && !e.target.closest('.ach, .achievement-popup')
+    && !selectionTouches($('achievement-popup'))) closeAchievementPopup();
+  if(activeTransferButton
+    && !e.target.closest('.transfer-info-button, .transfer-popup')
+    && !selectionTouches($('transfer-popup'))) closeTransferPopup();
   const el = e.target.closest('[data-act]');
   if(!el) return;
-  const { act, id, t, k, i } = el.dataset;
+  const { act, id, t, k, i, matchId, org } = el.dataset;
   if((act === 'close-bg' || act === 'close-export-bg') && e.target !== el) return;
   const team = state.teams.find(x => x.id === t);
   switch(act){
+    case 'page-tab': setActivePage(el.dataset.page); break;
+    case 'bracket-score': openBracketScore(matchId, org); break;
+    case 'close-bracket-score': closeBracketScore(); break;
+    case 'bracket-reset':
+      askConfirm({ title:'Reset tournament bracket?', text:'Every prediction gets cleared and matches are reseted. You can undo this with the back arrow.', ok:'RESET', danger:true })
+        .then(ok => { if(!ok) return; bkRemember(); bracketState = { groupResults:{}, playoffResults:{} }; saveBracketState(); renderBracket(); });
+      break;
+    case 'bracket-export': exportBracketImage(); break;
     case 'main': main = id; sub = 'All'; render(); break;
     case 'sub':  sub = id; render(); break;
     case 'tab':  ui[t] = id; renderGrid(); break;
@@ -1968,7 +3356,6 @@ document.addEventListener('click', e => {
     case 'download-export': downloadExportImage(); break;
     case 'share-export': shareExportImage(); break;
     case 'copy-export': copyExportImage(); break;
-    case 'social-export': $('export-status').textContent = 'If prompted, attach the downloaded PNG to your post.'; break;
     case 'close-export': case 'close-export-bg': closeExportModal(); break;
     case 'hamburger': toggleSidebar(); break;
     case 'close-sidebar': closeSidebar(); break;
@@ -1985,11 +3372,28 @@ document.addEventListener('click', e => {
       showAchievementPopup(el);
       break;
     }
+    case 'transfer-info': showTransferPopup(el); break;
     case 'pick': pick(id); break;
     case 'close': case 'close-bg': closeModal(); break;
   }
 });
 $('hamburger').addEventListener('click', () => toggleSidebar());
+$('bracket-score-form').addEventListener('submit', submitBracketScore);
+$('bracket-content').addEventListener('pointerover', e => {
+  const team = e.target.closest('.wf-team[data-org]');
+  if(team && !team.contains(e.relatedTarget)) showBracketRosterPreview(team.dataset.org, team);
+});
+$('bracket-content').addEventListener('pointerout', e => {
+  const team = e.target.closest('.wf-team[data-org]');
+  if(team && !team.contains(e.relatedTarget)) hideBracketRosterPreview();
+});
+$('bracket-content').addEventListener('focusin', e => {
+  const team = e.target.closest('.wf-team[data-org]');
+  if(team) showBracketRosterPreview(team.dataset.org, team);
+});
+$('bracket-content').addEventListener('focusout', e => {
+  if(e.target.closest('.wf-team[data-org]')) hideBracketRosterPreview();
+});
 $('sidebar-overlay').addEventListener('click', closeSidebar);
 $('nav-back').addEventListener('click', undo);
 $('nav-fwd').addEventListener('click', redo);
@@ -1999,6 +3403,7 @@ $('m-sort').addEventListener('change', e => { modalSort = e.target.value; if(m) 
 let searchTimer;
   $('m-input').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { if(m) renderResults(); }, 120); });/* main roster search */
 $('q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+$('bracket-search').addEventListener('input', e => { bracketQuery = e.target.value.trim().toLowerCase(); renderBracket(); });
 /* region / league dropdowns (touch devices) */
 $('main-tabs').addEventListener('change', e => {
   const sel = e.target.closest('[data-act="picker-main"]');
@@ -2017,12 +3422,22 @@ window.addEventListener('resize', () => {
 });document.addEventListener('keydown', e => {
   if(e.key !== 'Escape') return;
   if(confirmDone){ confirmDone(false); return; }
-  closeModal(); closeAchievementPopup(); closeExportModal(); closeSidebar();
+  if($('bracket-score-modal').classList.contains('active')){ closeBracketScore(); return; }
+  closeModal(); closeAchievementPopup(); closeTransferPopup(); closeExportModal(); closeSidebar();
 });
 /* if a logo file fails to load, fall back to the placeholder */
+/* if an image fails to load, retry a few times before falling back to the placeholder */
 document.addEventListener('error', e => {
   const img = e.target;
-  if(img.tagName !== 'IMG' || !img.parentNode || !img.parentNode.classList.contains('has-img')) return;
+  if(img.tagName !== 'IMG' || img.closest('#export-stage')) return;
+  const src = img.getAttribute('src');
+  const tries = Number(img.dataset.retry || 0);
+  if(tries < 3 && src && !src.startsWith('data:')){
+    img.dataset.retry = tries + 1;
+    setTimeout(() => { img.src = src.split('?')[0] + '?r=' + Date.now(); }, 400 * (tries + 1));
+    return;
+  }
+  if(!img.parentNode || !img.parentNode.classList.contains('has-img')) return;
   const p = img.parentNode;
   p.classList.remove('has-img');
   img.replaceWith(Object.assign(document.createElement('span'), { className: p.classList.contains('ach') ? 'ach-placeholder' : '', textContent:'LOGO' }));
@@ -2030,12 +3445,69 @@ document.addEventListener('error', e => {
 document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target.classList.contains('side-link')) e.target.click();
 });
+/* flip the dropdown arrow only when the picker really opens (a completed tap), reset when it closes */
+/* custom dropdowns (touch devices): the arrow points up exactly while the list is open */
+function closeDd(dd){
+  dd.classList.remove('open');
+  const b = dd.querySelector('.picker-select');
+  b.classList.remove('open');
+  b.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.dd > .picker-select');
+  const opt = e.target.closest('.dd-opt');
+  document.querySelectorAll('.dd.open').forEach(d => { if(!btn || d !== btn.parentElement) closeDd(d); });
+  if(opt){
+    const dd = opt.closest('.dd'), v = opt.dataset.val;
+    closeDd(dd);                                    // closes even when the same entry is picked
+    if(dd.dataset.dd === 'main'){ if(v !== main){ main = v; sub = 'All'; render(); } }
+    else if(v !== sub){ sub = v; render(); }
+    return;
+  }
+  if(btn){
+    const dd = btn.parentElement, open = !dd.classList.contains('open');
+    dd.classList.toggle('open', open);
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+});
+window.addEventListener('load', () => { fitOrgNames(); fitPlayerNames(); });
+document.fonts.load('16px "Lilita One"').then(() => { fitOrgNames(); fitPlayerNames(); });
+window.addEventListener('orientationchange', () => setTimeout(() => { fitOrgNames(); fitPlayerNames(); }, 300));
 /* close the achievement bubble on any scroll (page, search list, modal) */
-window.addEventListener('scroll', () => { if(activeAchievementButton) closeAchievementPopup(); }, { passive:true, capture:true });
-window.addEventListener('wheel',  () => { if(activeAchievementButton) closeAchievementPopup(); }, { passive:true });
-window.addEventListener('touchmove', () => { if(activeAchievementButton) closeAchievementPopup(); }, { passive:true });
+const eventIsInsideInfoPopup = e => e.target instanceof Element && e.target.closest('.achievement-popup, .transfer-popup');
+window.addEventListener('scroll', e => {
+  if(eventIsInsideInfoPopup(e)) return;
+  if(activeAchievementButton) closeAchievementPopup();
+  if(activeTransferButton) closeTransferPopup();
+}, { passive:true, capture:true });
+window.addEventListener('wheel', e => {
+  if(eventIsInsideInfoPopup(e)) return;
+  if(activeAchievementButton) closeAchievementPopup();
+  if(activeTransferButton) closeTransferPopup();
+}, { passive:true });
+window.addEventListener('touchmove', e => {
+  if(eventIsInsideInfoPopup(e)) return;
+  if(activeAchievementButton) closeAchievementPopup();
+  if(activeTransferButton) closeTransferPopup();
+}, { passive:true });
+/* re-fit names whenever the layout settles (images loaded, grid width changed) */
+let fitTimer, lastGridWidth = 0;
+function scheduleFit(){
+  clearTimeout(fitTimer);
+  fitTimer = setTimeout(() => { fitOrgNames(); fitPlayerNames(); }, 60);
+}
+document.addEventListener('load', e => { if(e.target.tagName === 'IMG') scheduleFit(); }, true);
+if(window.ResizeObserver){
+  new ResizeObserver(() => {
+    const w = $('grid').clientWidth;
+    if(w !== lastGridWidth){ lastGridWidth = w; scheduleFit(); }
+  }).observe($('grid'));
+}
 updateNavButtons();
+setActivePage('rostermania');
 render();
+renderBracket();
 </script>
 </body>
 </html>
