@@ -205,13 +205,58 @@ img.flag{display:inline-block;height:13px;width:auto;flex:0 0 auto;vertical-alig
 .del:hover{color:#ff6b6b;filter:brightness(1.25)}
 .empty{color:#aaa;grid-column:1/-1}
 button:hover{filter:brightness(1.25)}
-.team-card .row .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0;background:rgba(0,0,0,.4);color:#fff;border:2px solid #000;border-radius:4px;font-size:12px;padding:2px 6px;opacity:0;pointer-events:none;transition:opacity .12s ease}
-.team-card .row:hover .x,.team-card .row:focus-within .x,.team-card .row.achievement-open .x{opacity:1;pointer-events:auto}
-.team-card .row .x:hover{background:#b71c1c;filter:brightness(1.25)}
-.team-card .row .ach-list{margin-right:0;transition:margin-right .15s ease}
-.team-card .row:hover .ach-list,.team-card .row:focus-within .ach-list,.team-card .row.achievement-open .ach-list{margin-right:30px}
+.team-card .row .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0;background:#1a1438;color:#fff;border:2px solid #000;border-radius:4px;font-size:12px;padding:2px 6px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .06s ease,visibility 0s linear .06s}
+.team-card .row:hover .x,.team-card .row:focus-within .x,.team-card .row.achievement-open .x,.team-card .row.entity-menu-open .x{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .06s ease .06s,visibility 0s linear .06s}
+.team-card .row .x[aria-expanded="true"]{background:#ffcc00;color:#111;border-color:#ffcc00;box-shadow:none;filter:none}
+.team-card .row .x:hover:not([aria-expanded="true"]){background:#303b6e;filter:brightness(1.25)}
+.team-card .row .ach-list{margin-right:0;transition:margin-right .06s ease-in .06s}
+.team-card .row:hover .ach-list,.team-card .row:focus-within .ach-list,.team-card .row.achievement-open .ach-list,.team-card .row.entity-menu-open .ach-list{margin-right:30px;transition:margin-right .06s ease-out}
 body.fitting .team-card .row .ach-list{margin-right:30px;transition:none}
 body.no-fx .team-card .row .ach-list{transition:none!important}
+.team-card .row .x{width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.row-grip{cursor:grab;touch-action:none}
+.row-grip:active{cursor:grabbing}
+.row.status-very-unlikely{background:rgba(220,72,78,.30);border-bottom-color:rgba(231,112,117,.56)}
+.row.status-unlikely{background:rgba(224,150,76,.24);border-bottom-color:rgba(224,150,76,.45)}
+.row.status-unknown{background:rgba(163,123,218,.24);border-bottom-color:rgba(163,123,218,.45)}
+.row.status-trials{background:rgba(186,88,207,.34);border-bottom-color:rgba(194,111,214,.6)}
+.row.status-rumor{background:rgba(235,119,170,.34);border-bottom-color:rgba(241,147,189,.60)}
+.row.status-likely{background:rgba(52,126,67,.42);border-bottom-color:rgba(72,159,86,.7)}
+.row.status-very-likely{background:rgba(163,210,94,.34);border-bottom-color:rgba(174,222,107,.68)}
+.entity-menu{display:none;position:fixed;z-index:1450;width:min(220px,calc(100vw - 16px));max-height:min(420px,calc(100vh - 16px));overflow:auto;box-sizing:border-box;padding:8px;background:#211a42;border:1px solid #4b3b64;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.45);text-align:left;will-change:transform}
+.entity-menu.active{display:block}
+.entity-menu.anchor-offscreen,.achievement-popup.anchor-offscreen,.transfer-popup.anchor-offscreen{visibility:hidden!important;pointer-events:none!important}
+.entity-menu-title{margin:2px 6px 7px;color:#d2cfe2;font:12px 'Lilita One',sans-serif;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entity-menu-option{width:100%;display:flex;align-items:center;gap:8px;padding:7px 8px;background:transparent;border:0;border-radius:4px;color:#fff;font:13px 'Lilita One',sans-serif;text-align:left}
+.entity-menu-option:hover,.entity-menu-option.selected{background:#3a2e50}
+.entity-menu-option .entity-menu-icon{display:inline-flex;align-items:center;justify-content:center;width:12px;flex:0 0 12px;line-height:1}
+.entity-menu-option .entity-menu-move-icon{font-size:10px}
+.entity-menu-option .status-dot,.status-legend-swatch{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--status-color)}
+.entity-menu-divider{height:1px;margin:6px 2px;background:#51445f}
+.entity-menu-option.danger{color:#ffb5b5}
+.entity-menu-option.danger:hover{background:#592e4a}
+.status-dot[data-status="very-unlikely"],.status-legend-swatch[data-status="very-unlikely"]{--status-color:#e8757d}
+.status-dot[data-status="unlikely"],.status-legend-swatch[data-status="unlikely"]{--status-color:#e7ad70}
+.status-dot[data-status="unknown"],.status-legend-swatch[data-status="unknown"]{--status-color:#b89ade}
+.status-dot[data-status="trials"],.status-legend-swatch[data-status="trials"]{--status-color:#c276d3}
+.status-dot[data-status="rumor"],.status-legend-swatch[data-status="rumor"]{--status-color:#ee8eb8}
+.status-dot[data-status="likely"],.status-legend-swatch[data-status="likely"]{--status-color:#4f9b5b}
+.status-dot[data-status="very-likely"],.status-legend-swatch[data-status="very-likely"]{--status-color:#b8dc78}
+.status-dot[data-status="current"],.status-legend-swatch[data-status="current"]{--status-color:#514879}
+.status-legend{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin:8px 0 2px}
+.status-legend-item{display:flex;align-items:center;gap:7px;color:#d2cfe2;font-size:12px;line-height:1.2}
+.status-legend-footer{width:min(580px,100%);margin:18px auto 30px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+.status-legend-footer h2{margin:0 0 12px;color:#a0a0c0;font-size:16px;text-align:center;text-transform:uppercase}
+.status-legend-footer .status-legend{max-width:480px;margin:0 auto;gap:10px 18px}
+.status-legend-footer .status-legend-item{font-size:14px}
+.sidebar .status-legend-footer{width:100%;margin:12px 0 0;padding:14px 0 0}
+.sidebar .status-legend-footer h2{text-align:center;color:#fff;font-size:14px;margin-bottom:14px}
+.sidebar .status-legend-footer .status-legend{grid-template-columns:repeat(2,minmax(0,1fr));max-width:100%;margin:0 auto;gap:9px 10px}
+.sidebar .status-legend-footer .status-legend-item{justify-content:flex-start;text-align:left;color:#fff;font-size:11px}
+.teams-grid .moving-banner{flex:1 1 100%;margin:0;padding:10px 14px;background:#1a254f;border:1px solid #44568d;border-radius:8px;color:#e3e8ff;font-size:14px}
+.moving-banner .entity-menu-option{display:inline-flex;width:auto;margin-left:8px;color:#ffcc00}
+.team-card .row.move-target,.team-card .add-slot.move-target{outline:2px dashed #ffcc00;outline-offset:1px;cursor:pointer}
+.team-card .row.drag-target,.team-card .add-slot.drag-target{background:#323e70;border-color:#ffcc00}
 
 /* region strips (glowing) */
 .region-strip{width:5px;height:24px;border-radius:3px;flex-shrink:0;border:1px solid rgba(0,0,0,.5)}
@@ -227,8 +272,11 @@ body.no-fx .team-card .row .ach-list{transition:none!important}
 .ach{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:20px;height:20px;flex:0 0 20px;padding:0;overflow:hidden;background:rgba(0,0,0,.35);border:1.5px solid #000;border-radius:5px;line-height:1;cursor:pointer}
 .ach img{display:block;width:100%;height:100%;object-fit:contain}
 .ach-placeholder{font-size:6px;color:#fff;letter-spacing:0}
-.achievement-popup,.transfer-popup{display:none;position:fixed;z-index:1200;width:max-content;box-sizing:border-box;padding:10px 12px;background:#fff;color:#1b1730;border:2px solid #111;border-radius:6px;box-shadow:0 3px 0 #000;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.achievement-popup,.transfer-popup{display:none;position:fixed;z-index:1200;width:max-content;box-sizing:border-box;padding:10px 12px;background:#fff;color:#1b1730;border:2px solid #111;border-radius:6px;box-shadow:0 3px 0 #000;font-size:14px;line-height:1.35;overflow-wrap:anywhere;will-change:transform}
+.popup-content{max-height:var(--popup-content-max-height,calc(100vh - 48px));overflow-y:auto;overscroll-behavior:contain}
 .achievement-popup{max-width:min(280px,calc(100vw - 24px));text-align:center}
+.achievement-popup img.flag{position:relative;top:-.12em}
+.achievement-location{display:inline-block;white-space:nowrap}
 .transfer-popup{max-width:min(340px,calc(100vw - 24px));text-align:left;font-family:'Lilita One',sans-serif;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0}
 .achievement-popup.active,.transfer-popup.active{display:block}
 .transfer-popup-section+.transfer-popup-section{margin-top:10px}
@@ -367,8 +415,8 @@ button.ach.has-img:hover{border-color:#ffcc00}
 }
 @media (hover:none){
   .header-action{opacity:1;pointer-events:auto}
-  .team-card .row .x{opacity:1;pointer-events:auto}
-  .team-card .row .ach-list{margin-right:30px}
+  .team-card .row .x{opacity:1;visibility:visible;pointer-events:auto;transition:none}
+  .team-card .row .ach-list{margin-right:30px;transition:none}
   button.ach.selected,button.ach.selected:hover{border-color:#ffcc00;box-shadow:0 0 8px 2px #ffcc00;filter:brightness(1.25)}
 }
 
@@ -400,7 +448,7 @@ body.modal-open .hamburger,body.modal-open .nav-btn{z-index:900}
   .res:hover{background:rgba(0,0,0,.3);border-color:transparent}
   .add-slot:hover{border-color:rgba(255,255,255,.25);color:#bbb}
   .header-action:hover,.team-header .del:hover{background:rgba(255,255,255,.08);border-color:#555;color:#fff;filter:none}
-  .team-card .row .x:hover{background:rgba(0,0,0,.4);filter:none}
+  .team-card .row .x:hover:not([aria-expanded="true"]){background:#303b6e;filter:none}
   button.ach:hover{border-color:#000;filter:none}
   button.ach.has-img:hover{border-color:transparent}
   .sidebar .side-link:hover{filter:none;background:rgba(0,0,0,.25)}
@@ -427,8 +475,16 @@ body.modal-open .hamburger,body.modal-open .nav-btn{z-index:900}
   .label{font-size:16px;margin:0}
   .picker-col + .picker-col{margin-top:6px}
   .picker-select{width:min(100%,300px);font-size:16px;padding-top:8px;padding-bottom:8px}
-  .teams-grid{gap:10px}
-  .teams-grid .team-card{zoom:.62}   /* smaller roster cards: 2 per row on most phones */
+  .teams-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:none}
+  .teams-grid .team-card{width:min(260px,calc(73.53vw - 30.88px));max-width:none;min-width:0;flex:none;zoom:.68;justify-self:center}
+  .res{flex-wrap:nowrap;gap:4px;padding:4px 8px}
+  .res > small:empty{display:none}
+  .res > small:not(:empty){flex:0 1 auto;min-width:0;margin-left:auto;overflow:hidden;text-align:right;text-overflow:ellipsis;font-size:9px;line-height:1;white-space:nowrap}
+}
+@media (max-width:340px){
+  .teams-grid{grid-template-columns:1fr}
+  .teams-grid .team-card{width:260px;max-width:100%;zoom:1}
+  .res > small:not(:empty){display:none}
 }
 @media (hover:none),(pointer:coarse){
   .pickers{margin-bottom:22px}
@@ -677,29 +733,43 @@ button.wf-team[data-act]:hover{background:#2b2254}
     <p class="side-subtitle">Some other cool websites:</p>
     <div class="side-section">
       <hr>
-      <div class="side-link" data-act="nav" data-url="https://brawlping.github.io/info/" role="link" tabindex="0">
+      <a class="side-link" href="https://brawlping.github.io/info/" target="_blank" rel="noopener noreferrer" data-act="nav">
         <b>Brawlping</b>
         <small>Measure your Brawl Stars latency</small>
-      </div>
-      <div class="side-link" data-act="nav" data-url="https://liquipedia.net/brawlstars/Main_Page" role="link" tabindex="0">
+      </a>
+      <a class="side-link" href="https://liquipedia.net/brawlstars/Main_Page" target="_blank" rel="noopener noreferrer" data-act="nav">
         <b>Liquipedia</b>
         <small>Brawl Esports encyclopedia</small>
-      </div>
-      <div class="side-link" data-act="nav" data-url="https://corestats.pro" role="link" tabindex="0">
+      </a>
+      <a class="side-link" href="https://corestats.pro" target="_blank" rel="noopener noreferrer" data-act="nav">
         <b>Corestats</b>
         <small>Brawl Stars competitive tools</small>
-      </div>
-      <div class="side-link" data-act="nav" data-url="https://www.bsen.news" role="link" tabindex="0">
+      </a>
+      <a class="side-link" href="https://www.bsen.news" target="_blank" rel="noopener noreferrer" data-act="nav">
         <b>BSEN</b>
         <small>Latest Brawl Esports news</small>
-      </div>
-      <div class="side-link" data-act="nav" data-url="https://slesdrafts.com/m" role="link" tabindex="0">
+      </a>
+      <a class="side-link" href="https://slesdrafts.com/m" target="_blank" rel="noopener noreferrer" data-act="nav">
         <b>Slesdrafts</b>
         <small>Brawl Stars draft engine</small>
-      </div>
+      </a>
     </div>
+    <section class="status-legend-footer" aria-labelledby="status-legend-title">
+      <h2 id="status-legend-title">Status Legend</h2>
+      <div class="status-legend">
+        <div class="status-legend-item"><span class="status-legend-swatch" data-status="very-unlikely"></span>Very Unlikely</div>
+        <div class="status-legend-item"><span class="status-legend-swatch" data-status="unlikely"></span>Unlikely</div>
+        <div class="status-legend-item"><span class="status-legend-swatch" data-status="unknown"></span>Unknown</div>
+        <div class="status-legend-item"><span class="status-legend-swatch" data-status="trials"></span>Trials</div>
+        <div class="status-legend-item"><span class="status-legend-swatch" data-status="rumor"></span>Rumor</div>
+        <div class="status-legend-item"><span class="status-legend-swatch" data-status="likely"></span>Likely</div>
+        <div class="status-legend-item"><span class="status-legend-swatch" data-status="very-likely"></span>Very Likely</div>
+        <div class="status-legend-item"><span class="status-legend-swatch" data-status="current"></span>Current</div>
+      </div>
+    </section>
     <div class="sidebar-footer">Brawlteams &mdash; Brawl Stars Esports roster builder.</div>
   </aside>
+  <div id="entity-menu" class="entity-menu" role="menu" aria-label="Roster member options" aria-hidden="true"></div>
   <header>
     <h1>Brawlteams</h1>
     <hr/>
@@ -863,6 +933,11 @@ button.wf-team[data-act]:hover{background:#2b2254}
   <div class="disclaimer-text">
     Based on information from<br>
     <a href="https://liquipedia.net/brawlstars/Portal:Teams" target="_blank">Liquipedia</a>
+  </div>
+
+  <div class="disclaimer-text">
+    Most Rostermania rumors via<br>
+    <a href="https://www.bsen.news/transfers" target="_blank">BSEN</a>
   </div>
 
   <footer class="disclaimer-text">
@@ -1304,11 +1379,11 @@ const DB = {
     grezze: {n:'Grezze', sub:'Championship North America', cc:'MX', ach:[]},
     secondbest: {n:'Secondbest', sub:'Championship North America', cc:'US', ach:[]},
     sunnyy: {n:'Sunnyy', sub:'Championship North America', cc:'US', ach:[]},
-    kirito: {n:'Kirito', sub:'Challengers NA West', cc:'MX', ach:[]},
+    kirito: {n:'Kirito', sub:'Championship North America', cc:'MX', ach:[]},
     pain: {n:'PaiN', sub:'Challengers NA West', cc:'MX', ach:[]},
     pacho: {n:'Pacho', sub:'Challengers NA East', cc:'VE', ach:[]},
     steel: {n:'Steel', sub:'Challengers NA East', cc:'US', ach:[]},
-    math: {n:'Math', sub:'Challengers NA East', cc:'CA', ach:[]},
+    math: {n:'Math', sub:'Championship North America', cc:'CA', ach:[]},
     sam: {n:'Sam', sub:'Challengers NA East', cc:'US', ach:[]},
     alyanys: {n:'Alyanys', sub:'Challengers NA West', cc:'MX', ach:[]},
     charlz: {n:'Charlz', sub:'Challengers NA West', cc:'US', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Charlz earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}]},
@@ -1352,6 +1427,8 @@ const DB = {
     lukiebear: {n:'Lukiebear', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Lukiebear earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as a manager'}]},
     og: {n:'OG', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'OG earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}]},
     cori: {n:'Cori', sub:'Challengers NA East', cc:'CA', ach:[]},
+    sadtaxi: {n:'SadTaxi', sub:'Championship North America', cc:'CA', ach:[]},
+    optical: {n:'Optical', sub:'Championship North America', cc:'US', ach:[]},
 
     diuqiang: {n:'DiuQiang', sub:'Championship China', cc:'CN', ach:[]},
     dynamike: {n:'DynaMike', sub:'Championship China', cc:'CN', ach:[]},
@@ -1413,6 +1490,12 @@ const DB = {
     pigboy: {n:'Pigboy', sub:'Championship China', cc:'CN', ach:[]}, 
     lenglinboy: {n:'Lenglinboy', sub:'Championship China', cc:'CN', ach:[]}, 
     桃子: {n:'桃子', sub:'Championship China', cc:'CN', ach:[]}, 
+    小v: {n:'小v', sub:'Championship China', cc:'CN', ach:[]}, 
+    小伙子: {n:'小伙子', sub:'Championship China', cc:'CN', ach:[]}, 
+    dreamside: {n:'Dreamside', sub:'Championship China', cc:'CN', ach:[]},
+    mortalmi: {n:'Mortalmi', sub:'Championship China', cc:'CN', ach:[]}, 
+    free1218: {n:'Free1218', sub:'Championship China', cc:'CN', ach:[]}, 
+    sakiya627: {n:'Sakiya627', sub:'Championship China', cc:'CN', ach:[]}, 
   },
 
   staff: {
@@ -1530,6 +1613,8 @@ const DB = {
     haibara_ai: {n:'Haibara Ai', role:'HC', sub:'Championship China', cc:'CN', ach:[]},
     南楼: {n:'南楼', role:'A', sub:'Championship China', cc:'CN', ach:[]},
     little0: {n:'Little0', role:'HC', sub:'Championship China', cc:'CN', ach:[]},
+    box: {n:'Box', role:'HC', sub:'Championship China', cc:'CN', ach:[]},
+    mlng0117: {n:'MLng0117', role:'A', sub:'Championship China', cc:'CN', ach:[]},
   },
 
   orgs: {
@@ -1632,7 +1717,7 @@ const DB = {
     goats: {n:'F/A Goats', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/misc.png', ach:[]},
     sbd: {n:'F/A Skibidi Sigmas', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/misc.png', ach:[]},
     mcqt: {n:'F/A Macaquitos', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/mcqt.png', ach:[]},
-    krü: {n:'KRÜ Esports', sub:'Championship South America', homeRegion:'SA', cc:'AR', logo:'img/teams/krü.png', ach:[]},
+    krue: {n:'KRÜ Esports', sub:'Championship South America', homeRegion:'SA', cc:'AR', logo:'img/teams/krue.png', ach:[]},
     fur: {n:'FURIA Esports', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/fur.png', ach:[]},
     lev: {n:'Leviatan', sub:'Championship South America', homeRegion:'SA', cc:'AR', logo:'img/teams/lev.png', ach:[]},
    
@@ -1677,7 +1762,7 @@ const DB = {
   }
 };
 
-/* Official baseline rosters (what everyone starts with (o41, o47, o48, o70 empty)) */
+/* Official baseline rosters (what everyone starts with (o41, o47 empty)) */
 const OFFICIAL = [
   {id:'o1', org:'zeta', sub:'Championship East Asia',  players:['sitetampo', 'sizuku', 'batman'], staff:['mameshi', 'leightox', 'taro']},
   {id:'o2', org:'cr', sub:'Championship East Asia',  players:['tensai', 'moya', 'milkreo'], staff:['relyh']},
@@ -1687,13 +1772,13 @@ const OFFICIAL = [
   {id:'o6', org:'', sub:'Championship East Asia',  players:['shigemyon', 'drake', 'nyades'], staff:[]},
   {id:'o7', org:'ins', sub:'Championship East Asia',  players:['jene_azure', 'wahochi', 'koga'], staff:['xena']},
   {id:'o8', org:'fz', sub:'Championship East Asia',  players:['toridesu','ferkel'], staff:[]},
-  {id:'o9', org:'rc', sub:'Championship East Asia',  players:['melty', 'shu', 'levi'], staff:[]},
+  {id:'o9', org:'', sub:'Championship East Asia',  players:['melty', 'shu', 'levi'], staff:[]},
   {id:'o10', org:'axis', sub:'Championship East Asia',  players:['menmi', 'yume'], staff:['nem']},
   {id:'o60', org:'nes', sub:'Championship East Asia',  players:['geki', 'sunrise', 'nelu215'], staff:[]},
   {id:'o61', org:'flc', sub:'Championship East Asia',  players:['sun','sourin', 'yukimll'], staff:[]},
   {id:'o62', org:'モーティス', sub:'Championship East Asia',  players:['ponkey', 'ater', 'midoronashi'], staff:[]},
   {id:'o63', org:'モングラー', sub:'Championship East Asia',  players:['もちのすけ', 'モコモコ羊ちゃん', 'ドブ枠じゅげむ'], staff:[]},
-  {id:'o11', org:'wwl', sub:'Challengers Korea',  players:['behappy', 'gon', 'jake'], staff:['ilpae07']},
+  {id:'o11', org:'', sub:'Challengers Korea',  players:['terry', 'gon', 'jake'], staff:['']},
   {id:'o13', org:'rntx', sub:'Challengers APAC',  players:['sergeant', 'x9jay', 'walkthrough'], staff:['stardragon']},
   {id:'o14', org:'slg', sub:'Challengers India',  players:['trashant', 'raw', 'ash_king'], staff:['spark']},
 
@@ -1735,21 +1820,24 @@ const OFFICIAL = [
   {id:'o44', org:'', sub:'Championship North America',  players:['sans'], staff:['lukiebear', 'realcanadian', 'lollo']},
   {id:'o45', org:'vtc', sub:'Championship North America',  players:['ezlivi', 'duckie', 'belal'], staff:['lotus']},
    {id:'o46', org:'hml', sub:'Championship North America',  players:['tyrant', 'rafiki', 'ducky'], staff:[]},
+  {id:'o48', org:'', sub:'Championship North America',  players:['sunnyy', 'optical', 'sadtaxi'], staff:[]},
   {id:'o49', org:'', sub:'Championship North America',  players:['chino','vegeta'], staff:['og']},
   {id:'o50', org:'da', sub:'Championship North America',  players:['razuen', 'godnoob'], staff:[]},
   {id:'o51', org:'mtry', sub:'Championship North America',  players:['jared', 'grezze'], staff:[]},
   {id:'o69', org:'name', sub:'Championship North America',  players:['zee', 'vsxolar', 'kayjayoh'], staff:[]},
+  {id:'o70', org:'', sub:'Championship North America',  players:['math', 'kirito'], staff:[]},
   {id:'o71', org:'lime', sub:'Championship North America',  players:['pierre', 'pika'], staff:[]},
   {id:'o72', org:'', sub:'Championship North America',  players:['darkwolf', 'polone', 'akeno'], staff:[]},
 
   {id:'o52', org:'toc', sub:'Championship China',  players:['diuqiang', 'dynamike', 'xpr'], staff:['pirin329']},
   {id:'o53', org:'axr', sub:'Championship China',  players:['galaxy', 'david', 'coldrink'], staff:['kroos']},
   {id:'o54', org:'tl', sub:'Championship China',  players:['engine', 'white'], staff:['stardragon']},
-  {id:'o55', org:'io', sub:'Championship China',  players:['valentine', 'expression', '下山'], staff:['natsuki']},
+  {id:'o55', org:'io', sub:'Championship China',  players:['valentine', 'expression', '下山'], staff:[]},
   {id:'o56', org:'smdy', sub:'Championship China',  players:['sodaa', 'fengou', 'clear'], staff:[]},
-  {id:'o57', org:'lhf', sub:'Championship China',  players:['story', 'lightstar', 'yunikuai'], staff:[]},
+  {id:'o57', org:'lhf', sub:'Championship China',  players:['story', 'lightstar'], staff:[]},
   {id:'o58', org:'tig_r', sub:'Championship China',  players:['builder', 'loaf4r', '_1764'], staff:['little0', '风之灵']},
-  {id:'o59', org:'ds', sub:'Championship China',  players:['_10kyears', 'decatree', 'nagi'], staff:['haibara_ai']},
+  {id:'o59', org:'ds', sub:'Championship China',  players:['_10kyears', 'decatree'], staff:['haibara_ai']},
+  {id:'o73', org:'', sub:'Championship China',  players:['nagi', 'yunikuai', 'pigboy'], staff:[]},
 ];
 
 // Add transfer news here, keyed by the official roster ID above (for example: 'o1').
@@ -1761,19 +1849,20 @@ const TRANSFER_INFO = {
   o5: { transfers:[], rumors:['Achapi, Ken-G and I see split up '] },
   o6: { transfers:['IGM releases the roster'], rumors:[] },
   o8: { transfers:['Danshari leaves and becomes F/A'], rumors:[] },
-  o9: { transfers:[], rumors:['Melty, Shu and Levi split up'] },
+  o9: { transfers:['RC releases the roster'], rumors:['Melty, Shu and Levi split up'] },
   o10: { transfers:['Terry leaves and becomes F/A'], rumors:[] },
+  o11: { transfers:['Behappy leaves and becomes F/A', 'Ilpae07 (A) leaves and becomes F/A', 'WWL releases the roster', 'Terry joins'], rumors:[] },
   o13: { transfers:[], rumors:['X9Jay leaves and retires', 'Sergeant leaves for an EA or EMEA team'] },
   o14: { transfers:[], rumors:['Ash King leaves', 'Spark (HC) leaves for another team'] },
   
   o15: { transfers:[], rumors:['Ricky (A) leaves for another team'] },
   o16: { transfers:[], rumors:['Symantec leaves', 'Joker joins'] },
-  o17: { transfers:[], rumors:['Joker leaves for HMB/NOVO', 'DaaNTz (HC) leaves for another EMEA team', 'Sergeant joins', 'IKaoss joins'] },
-  o18: { transfers:['Bashira (A) leaves and becomes F/A'], rumors:['Jus leaves for another team', 'Joker joins','Ope joins', 'The roster is aquired by SK'] },
-  o19: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['Subeme leaves and retires', 'IKaoss doesn´t have a contract, but will most likely renew', 'Marco most likely doesn´t have a contract and might renew or leave for another EMEA team', 'XCasta (HC) leaves for another team', 'Sergeant joins'] },
+  o17: { transfers:[], rumors:['Joker leaves for HMB/TH', 'DaaNTz (HC) leaves for another EMEA team', 'Sergeant or IKaoss joins'] },
+  o18: { transfers:['Bashira (A) leaves and becomes F/A'], rumors:['Jus leaves for another team', 'Ope joins', 'The roster is aquired by SK'] },
+  o19: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['Subeme leaves and retires', 'IKaoss is undecided whether to stay or leave for another EMEA team ', 'Marco most likely doesn´t have a contract and might renew or leave for another EMEA team', 'XCasta (HC) leaves for another team', 'Sergeant or Joker joins'] },
   o20: { transfers:[], rumors:['Acee (A) leaves for another team'] },
-  o21: { transfers:['Treymi29 (A) leaves and becomes F/A'], rumors:['LeNain leaves for another EMEA team','Yoko joins', 'Lollo (M) leaves for another team'] },
-  o22: { transfers:[], rumors:['Melih leaves and retires', 'Salty leaves for another EMEA team', 'Inso (HC) leaves for another EMEA team', 'Plantyse (A) leaves for another EMEA team'] },
+  o21: { transfers:['Treymi29 (A) leaves and becomes F/A'], rumors:['LeNain leaves for another EMEA team','Dompe leaves for another EMEA team','Yoko joins', 'Lollo (M) leaves for another team'] },
+  o22: { transfers:[], rumors:['Melih leaves and retires', 'Salty leaves for another EMEA team','Dede leaves for another EMEA team', 'Inso (HC) leaves for another EMEA team', 'Plantyse (A) leaves for another EMEA team', 'Coverz joins'] },
   o23: { transfers:['Ray092 leaves and becomes F/A'], rumors:[] },
   o24: { transfers:['FNRS releases the roster'], rumors:[] },
   o25: { transfers:[], rumors:['Natrix leaves for a new EMEA team'] },
@@ -1782,35 +1871,37 @@ const TRANSFER_INFO = {
   o29: { transfers:['SXS releases the roster', 'Lucas leaves and becomes F/A','Biso leaves and becomes F/A', 'Bashira (A) leaves and becomes F/A'], rumors:[] },
   o30: { transfers:['Decaii leaves and becomes F/A', 'BIG C releases the roster'], rumors:['Arthur, Unlucky, Inso (HC), Plantyse (A) and Auge (M) split up'] },
 
-  o31: { transfers:[], rumors:['Prozy leaves for another SA team', 'Killer (HC) leaves for a new SA team', 'Kai or Bielz joins'] },
-  o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['CaueBR leaves for another SA team', 'AlchemicalX (HC) leaves for another SA team', 'Mohtep leaves for a new SA team'] },
+  o31: { transfers:[], rumors:['Prozy leaves for another SA team', 'Killer (HC) leaves for a new SA team', 'KaioDog, Jubileu, IceCrow or Kai  joins'] },
+  o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['CaueBR leaves for another SA team', 'AlchemicalX (HC) leaves for another SA team', 'Mohtep leaves for a new SA team', 'Jubileu leaves for LOUD'] },
   o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Lipizin joins'] },
   o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins'] },
   o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster'], rumors:['Kristian leaves for another SA team'] },
   o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'IceCrow leaves for a new SA team'] },
   o37: { transfers:['OCX releases the roster'], rumors:['Pekka leaves for a new SA team', 'Kristian joins', 'Rol (HC) leaves for another SA team', 'Murilek (A) leaves for another SA team'] },
   o38: { transfers:['Sennin leaves and becomes F/A'], rumors:['Tufa leaves for another SA team', 'Todd joins'] },
-  o39: { transfers:[], rumors:['Todd leaves and becomes F/A'] },
+  o39: { transfers:[], rumors:['Todd leaves and becomes F/A', 'Lux (A) joins'] },
   o68: { transfers:['Sterixx leaves and becomes F/A'], rumors:[] },
 
-  o42: { transfers:[], rumors:['ROLEDU (HC) leaves for another team'] },
+  o42: { transfers:[], rumors:['ROLEDU (HC) leaves for another team', 'Lxffy leaves for another NA team', 'Duckie joins'] },
   o43: { transfers:['Lexus (M) leaves and becomes F/A'], rumors:['Quinaia (A) leaves for another team', 'TE releases the roster'] },
-  o44: { transfers:['Bobby leaves and retires','KDS releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another team'] },
-  o45: { transfers:['Drizz (A) leaves and becomes F/A'], rumors:['Ezlivi leaves and retires', 'Vegeta joins', 'Lotus (HC) leaves for a new NA team'] },
+  o44: { transfers:['Bobby leaves and retires','KDS releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another team', 'Sans leaves for another NA team'] },
+  o45: { transfers:['Drizz (A) leaves and becomes F/A'], rumors:['Ezlivi leaves and retires', 'Vegeta joins', 'Lotus (HC) leaves for a new NA team', 'Duckie leaves for TRB'] },
   o46: { transfers:[], rumors:['Tyrant leaves for another NA team'] },
-  o49: { transfers:['AMN releases the roster', 'Tacos leaves and becomes F/A'], rumors:['Vegeta leaves for VTC'] },
+  o49: { transfers:['AMN releases the roster', 'Tacos leaves and becomes F/A'], rumors:['Vegeta leaves for VTC', 'Sans joins', 'Tyrant joins'] },
   o50: { transfers:['David leaves and becomes F/A'], rumors:[] },
   o51: { transfers:['Samuelito leaves and becomes F/A'], rumors:[] },
+  o69: { transfers:[], rumors:['Zee leaves for another NA team', 'VSxolar leaves for another NA team', 'Lxffy joins', 'Zoulan or Zeus joins'] },
   o71: { transfers:['Lukiebear leaves to coach KDS'], rumors:[] },
   o72: { transfers:['LGCY A releases the roster'], rumors:[] },
 
   o52: { transfers:['Abdzz (A) leaves and becomes F/A'], rumors:['XPR leaves for AXR', 'DiuQiang leaves for LHF', 'Galaxy and Coldrink join'] },
   o53: { transfers:[], rumors:['Galaxy and Coldrink leave for TOC', 'XPR joins', 'Linglin joins'] },
   o54: { transfers:['OU leaves and retires'], rumors:[] },
-  o57: { transfers:[], rumors:['Yunikuai leaves for a new CNML team', 'Story leaves for another CNML team', 'DiuQiang joins', '桃子 joins'] },
+  o55: { transfers:['Natsuki (HC) leaves for another CNML team'], rumors:['Valentine leaves for another CNML team', 'Expression leaves for another CNML team', '下山 leaves for another CNML team', '花緑青 joins', 'Mortalmi joins', 'Free1218 joins', 'Box (HC) joins', 'MLng0117 (A) joins'] },
+  o56: { transfers:[], rumors:['Clear leaves for another CNML team', 'Sodaa leaves for another CNML team', 'Dreamside joins', '小伙子 joins'] },
+  o57: { transfers:['Yunikuai leaves for a new CNML team', ], rumors:['Story leaves for another CNML team', 'DiuQiang joins', '桃子 joins'] },
   o58: { transfers:[], rumors:['1764 leaves for another CNML team', 'Lenglinboy joins'] },
-  o59: { transfers:[], rumors:['Nagi leaves for a new CNML team'] },
-  // 'o1': { transfers:['Confirmed transfer details'], rumors:['Reported rumor details'] }
+  o59: { transfers:['Nagi leaves for a new CNML team'], rumors:[] },
 };
 
 const WF26_GROUPS = {
@@ -1924,6 +2015,17 @@ function setActivePage(page){
 const KEY = 'brawlteams_v2';
 const SAVE_VERSION = 2;
 const DBK = { player:'players', staff:'staff', org:'orgs' };
+const STATUS_OPTIONS = [
+  { id:'very-unlikely', label:'Very Unlikely' },
+  { id:'unlikely', label:'Unlikely' },
+  { id:'unknown', label:'Unknown' },
+  { id:'trials', label:'Trials' },
+  { id:'rumor', label:'Rumor' },
+  { id:'likely', label:'Likely' },
+  { id:'very-likely', label:'Very Likely' },
+  { id:'current', label:'Current' }
+];
+const VALID_STATUSES = new Set(STATUS_OPTIONS.map(status => status.id));
 function regionForSubregion(subregion){
   return Object.entries(REGIONS).find(([, subregions]) => subregions.includes(subregion))?.[0] || null;
 }
@@ -1936,6 +2038,15 @@ function sanitize(s){
     t.players = t.players.filter(i => DB.players[i]);
     t.staff   = t.staff.filter(i => DB.staff[i]);
     if(t.org && !DB.orgs[t.org]) t.org = null;
+    const storedStatuses = t.statuses || {};
+    t.statuses = { players:{}, staff:{} };
+    for(const kind of ['players', 'staff']){
+      const savedStatuses = storedStatuses[kind] || {};
+      t[kind].forEach(id => {
+        const status = savedStatuses[id] === 'announced' ? 'current' : savedStatuses[id];
+        if(VALID_STATUSES.has(status)) t.statuses[kind][id] = status;
+      });
+    }
   });
   return s;
 }
@@ -1944,8 +2055,14 @@ let state = sanitize(saved && Array.isArray(saved.teams) ? saved : { teams: clon
 let main = 'All Regions', sub = 'All', query = '', modalSort = 'region';
 let ui = {};       // per-card tab: {teamId:'players'|'staff'}
 let m = null;      // open search modal: {tid, k}
+let openEntityMenu = null;
+let movingEntity = null;
+let draggedEntity = null;
 let activeAchievementButton = null;
 let activeTransferButton = null;
+const popupLayouts = new WeakMap();
+const entityMenuLayouts = new WeakMap();
+const clippingAncestors = new WeakMap();
 let currentExportBlob = null;
 let currentExportUrl = '';
 let currentExportFilename = '';
@@ -2040,8 +2157,8 @@ const needsWarmup = /iP(ad|hone|od)/.test(navigator.userAgent)
   || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
   /* load every <img> in the export sheet as an inline data URL, so html-to-image never has to fetch anything */
 const imageCache = new Map();   // url -> data URL, so later exports are instant
-/* shrink a blob to max 160px so Safari decodes it instantly, returns a PNG data URL */
-async function shrinkToDataUrl(blob, maxDim = 160){
+/* Keep enough source detail for high-DPI exports without retaining huge originals. */
+async function shrinkToDataUrl(blob, maxDim = 320){
   const url = URL.createObjectURL(blob);
   try{
     const img = new Image();
@@ -2164,7 +2281,7 @@ if(!window.htmlToImage){ askConfirm({ title:'Export unavailable', text:'PNG expo
     const exportSheet = $('export-sheet');
     const fontCss = await getFontCss();
     /* keep the canvas under ~14 megapixels so phones don't fail on big exports */
-    const ratio = Math.max(1, Math.min(2, Math.sqrt(14e6 / (exportSheet.offsetWidth * exportSheet.offsetHeight))));
+    const ratio = Math.max(1, Math.min(3, Math.sqrt(14e6 / (exportSheet.offsetWidth * exportSheet.offsetHeight))));
     const options = { pixelRatio:ratio, cacheBust:false, imagePlaceholder:BLANK_PIXEL, backgroundColor:'#120e2e' };
     if(fontCss) options.fontEmbedCSS = fontCss; else options.skipFonts = true;
     const blob = await renderStable(exportSheet, options);
@@ -2296,20 +2413,35 @@ function flagForExport(cc){
 function flagTextToHtml(text){
   const isRegionalIndicator = c => c >= 0x1F1E6 && c <= 0x1F1FF;
   const chars = [...(text || '')];
-  let out = '';
+  let out = '', plain = '';
+  const appendFlag = cc => {
+    const trimmed = plain.trimEnd();
+    const trailing = plain.slice(trimmed.length);
+    const lower = trimmed.toLowerCase();
+    const locationMarker = Math.max(lower.lastIndexOf(' in '), lower.lastIndexOf(' at '));
+    const placeStart = locationMarker >= 0 ? locationMarker + 1 : trimmed.lastIndexOf(' ') + 1;
+    out += esc(trimmed.slice(0, placeStart));
+    out += `<span class="achievement-location">${esc(trimmed.slice(placeStart))}${trailing}${flag(cc)}</span>`;
+    plain = '';
+  };
   for(let i = 0; i < chars.length; i++){
     const a = chars[i].codePointAt(0);
     const b = chars[i + 1] ? chars[i + 1].codePointAt(0) : undefined;
     if(isRegionalIndicator(a) && b !== undefined && isRegionalIndicator(b)){
-      out += flag(String.fromCharCode(a - 0x1F1E6 + 65, b - 0x1F1E6 + 65));
+      appendFlag(String.fromCharCode(a - 0x1F1E6 + 65, b - 0x1F1E6 + 65));
       i++;
     }else{
-      out += esc(chars[i]);
+      plain += chars[i];
     }
   }
-  return out;
+  return out + esc(plain);
 }
-function strip(s){ return `<span class="region-strip strip-${STRIPS[s] || 'none'}" title="${esc(s || '')}"></span>`; }
+function strip(s, slot = null){
+  const dragAttributes = slot
+    ? ` class="region-strip row-grip strip-${STRIPS[s] || 'none'}" draggable="true" data-slot-team="${esc(slot.team)}" data-slot-kind="${slot.kind}" data-slot-id="${esc(slot.id)}" aria-label="Drag to move ${esc(slot.name)}"`
+    : ` class="region-strip strip-${STRIPS[s] || 'none'}"`;
+  return `<span${dragAttributes} title="${esc(s || '')}"></span>`;
+}
 function achievementLogo(a){ return a.logo ? `<img src="${esc(a.logo)}" alt="">` : '<span class="ach-placeholder">LOGO</span>'; }
 function achs(kind, id, clickable){
   const list = DB[DBK[kind]][id].ach || [];
@@ -2321,10 +2453,10 @@ function achs(kind, id, clickable){
       : `<span class="${cls}" title="${esc(a.t)}">${achievementLogo(a)}</span>`;
   }).join('')}</span>`;
 }
-function person(kind, id, clickable, forExport = false){
+function person(kind, id, clickable, forExport = false, slot = null){
   const p = DB[DBK[kind]][id];
   const flagHtml = forExport ? flagForExport(p.cc) : flag(p.cc);
-  return `${strip(p.sub)}<span class="person-info"><span class="person-identity"><span class="nm">${esc(p.n)}${p.role ? ' (' + esc(p.role) + ')' : ''}</span>${flagHtml}</span>${achs(kind, id, clickable)}</span>`;
+  return `${strip(p.sub, slot ? { ...slot, name:p.n } : null)}<span class="person-info"><span class="person-identity"><span class="nm">${esc(p.n)}${p.role ? ' (' + esc(p.role) + ')' : ''}</span>${flagHtml}</span>${achs(kind, id, clickable)}</span>`;
 }
 
 const REGION_CLASS = {'All Regions':'r-ALL','Asia Pacific':'r-APAC','EMEA':'r-EMEA','South America':'r-SA','North America':'r-NA','Chinese Mainland':'r-CNML'};
@@ -2467,9 +2599,16 @@ function card(t){
       : '<span class="header-spacer" aria-hidden="true"></span>'}`;
   const kind = tab === 'players' ? 'player' : 'staff';
   const ids = t[tab];
-  let body = ids.map(id => `<div class="row">${person(kind, id, true)}<button class="x" aria-label="Remove" data-act="rm" data-t="${t.id}" data-k="${tab}" data-id="${id}">✕</button></div>`).join('');
+  let body = ids.map((id, index) => {
+    const status = t.statuses?.[tab]?.[id];
+    const statusClass = status && status !== 'current' ? ` status-${status}` : '';
+    const moveClass = movingEntity?.kind === tab ? ' move-target' : '';
+    const memberName = DB[DBK[kind]][id].n;
+    const slot = { team:t.id, kind:tab, id };
+    return `<div class="row${statusClass}${moveClass}" data-slot-team="${esc(t.id)}" data-slot-kind="${tab}" data-slot-id="${esc(id)}" data-slot-index="${index}">${person(kind, id, true, false, slot)}<button type="button" class="x entity-menu-trigger" aria-label="Options for ${esc(memberName)}" aria-haspopup="menu" aria-expanded="false" data-act="entity-menu" data-t="${esc(t.id)}" data-k="${tab}" data-id="${esc(id)}"><span aria-hidden="true">⋮</span></button></div>`;
+  }).join('');
   for(let i = ids.length; i < SLOTS[tab]; i++)
-    body += `<button class="add-slot" data-act="add" data-t="${t.id}" data-k="${kind}">+ add ${kind}</button>`;
+    body += `<button type="button" class="add-slot${movingEntity?.kind === tab ? ' move-target' : ''}" data-act="add" data-t="${esc(t.id)}" data-k="${kind}" data-slot-team="${esc(t.id)}" data-slot-kind="${tab}" data-slot-index="${ids.length}">+ add ${kind}</button>`;
   return `<div class="team-card">
     <div class="team-header">${head}</div>
     <div class="card-tabs">
@@ -2483,17 +2622,25 @@ function exportCard(t, orgNameOverride){
   const org = t.org && DB.orgs[t.org];
   const displayName = typeof orgNameOverride === 'string' ? orgNameOverride : org ? org.n : 'F/A team';
   const logo = org && org.logo ? `<img src="${esc(org.logo)}" alt="">` : '<span>LOGO</span>';
-  const section = (title, kind, ids) => `<section class="export-section">
-    <h3 class="export-section-title">${title}</h3>
-    <div class="export-people">${ids.length
-      ? ids.map(id => `<div class="row export-person">${person(kind, id, false, true)}</div>`).join('')
-      : '<div class="export-empty">No members listed</div>'}</div>
-  </section>`;
+  const fallbackSub = t.sub || CHAMPIONSHIP_BY_REGION[regionForSubregion(t.sub) || t.homeRegion] || '';
+  const fallbackHeader = `<div class="export-org-logo has-img"><img src="img/teams/misc.png" alt=""></div>${strip(fallbackSub)}`;
+  const section = (title, kind, ids) => {
+    const statusKey = kind === 'player' ? 'players' : 'staff';
+    const people = ids.length ? ids.map(id => {
+      const status = t.statuses?.[statusKey]?.[id];
+      const statusClass = status && status !== 'current' ? ` status-${status}` : '';
+      return `<div class="row export-person${statusClass}">${person(kind, id, false, true)}</div>`;
+    }).join('') : '<div class="export-empty">No members listed</div>';
+    return `<section class="export-section">
+      <h3 class="export-section-title">${title}</h3>
+      <div class="export-people">${people}</div>
+    </section>`;
+  };
   return `<article class="export-card">
     <header class="export-card-header">
-      ${org ? `<div class="export-org-logo${org.logo ? ' has-img' : ''}">${logo}</div>${strip(org.sub)}` : ''}
+      ${org ? `<div class="export-org-logo${org.logo ? ' has-img' : ''}">${logo}</div>${strip(org.sub)}` : fallbackHeader}
       <h2 class="export-team-name">${esc(displayName)}</h2>
-      ${org ? `<span class="export-org-meta">${flag(org.cc)}${achs('org', t.org, false)}</span>` : ''}
+      ${org ? `<span class="export-org-meta">${flag(org.cc)}${achs('org', t.org, false)}</span>` : '<span class="export-org-meta" aria-hidden="true"></span>'}
     </header>
     ${section('PLAYERS', 'player', t.players)}
     ${section('STAFF', 'staff', t.staff)}
@@ -2883,9 +3030,195 @@ function hideBracketRosterPreview(){
 }
 function renderGrid(){
   const list = oldestFirst(state.teams.filter(visible));
-  $('grid').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">Currently no rosters to edit. Press "+ NEW ROSTER" to make a new one.</p>';
+  const movingNotice = movingEntity
+    ? `<div class="moving-banner">Choose a highlighted ${movingEntity.kind === 'players' ? 'player' : 'staff'} slot to move this member. <button type="button" class="entity-menu-option" data-act="cancel-move">Cancel move</button></div>`
+    : '';
+  $('grid').innerHTML = movingNotice + (list.length ? list.map(card).join('') : '<p class="empty">Currently no rosters to edit. Press "+ NEW ROSTER" to make a new one.</p>');
   fitOrgNames();
   fitPlayerNames();
+}
+
+function visibleAnchorRect(anchor){
+  if(!anchor?.isConnected) return null;
+  const rect = anchor.getBoundingClientRect();
+  const viewport = window.visualViewport;
+  let left = viewport?.offsetLeft || 0, top = viewport?.offsetTop || 0;
+  let right = left + (viewport?.width || window.innerWidth);
+  let bottom = top + (viewport?.height || window.innerHeight);
+  let ancestors = clippingAncestors.get(anchor);
+  if(!ancestors){
+    ancestors = [];
+    for(let parent = anchor.parentElement; parent; parent = parent.parentElement){
+      const style = getComputedStyle(parent);
+      const clipsX = /(auto|scroll|hidden|clip|overlay)/.test(style.overflowX);
+      const clipsY = /(auto|scroll|hidden|clip|overlay)/.test(style.overflowY);
+      if(clipsX || clipsY) ancestors.push({ parent, clipsX, clipsY });
+    }
+    clippingAncestors.set(anchor, ancestors);
+  }
+  for(const { parent, clipsX, clipsY } of ancestors){
+    const bounds = parent.getBoundingClientRect();
+    const clipLeft = bounds.left + parent.clientLeft, clipTop = bounds.top + parent.clientTop;
+    if(clipsX){
+      left = Math.max(left, clipLeft);
+      right = Math.min(right, clipLeft + parent.clientWidth);
+    }
+    if(clipsY){
+      top = Math.max(top, clipTop);
+      bottom = Math.min(bottom, clipTop + parent.clientHeight);
+    }
+  }
+  const visible = {
+    left:Math.max(rect.left, left),
+    top:Math.max(rect.top, top),
+    right:Math.min(rect.right, right),
+    bottom:Math.min(rect.bottom, bottom)
+  };
+  if(visible.right <= visible.left || visible.bottom <= visible.top) return null;
+  return { ...visible, width:visible.right - visible.left, height:visible.bottom - visible.top };
+}
+function anchorIsVisible(anchor){
+  return !!visibleAnchorRect(anchor);
+}
+function syncAnchoredPopupVisibility(popup, anchor, visible = anchorIsVisible(anchor)){
+  popup.classList.toggle('anchor-offscreen', !visible);
+  popup.setAttribute('aria-hidden', String(!visible));
+  return visible;
+}
+function closeEntityMenu(){
+  openEntityMenu?.trigger?.closest('.row')?.classList.remove('entity-menu-open');
+  openEntityMenu?.trigger?.setAttribute('aria-expanded', 'false');
+  openEntityMenu = null;
+  $('entity-menu').classList.remove('active', 'anchor-offscreen');
+  $('entity-menu').setAttribute('aria-hidden', 'true');
+}
+function entityMenuPosition(trigger, width, height){
+  const viewport = window.visualViewport;
+  const offsetLeft = viewport?.offsetLeft || 0, offsetTop = viewport?.offsetTop || 0;
+  const viewportWidth = viewport?.width || window.innerWidth, viewportHeight = viewport?.height || window.innerHeight;
+  const margin = 8, gap = 6;
+  const anchor = trigger.getBoundingClientRect();
+  const anchorLeft = anchor.left + offsetLeft, anchorRight = anchor.right + offsetLeft;
+  const anchorTop = anchor.top + offsetTop, anchorBottom = anchor.bottom + offsetTop;
+  const minLeft = offsetLeft + margin;
+  const maxLeft = Math.max(minLeft, offsetLeft + viewportWidth - width - margin);
+  let left = Math.max(minLeft, Math.min(maxLeft, anchorRight - width));
+  const viewportBottom = offsetTop + viewportHeight;
+  const belowTop = anchorBottom + gap, aboveTop = anchorTop - height - gap;
+  const besideTop = anchorTop + (anchor.height - height) / 2;
+  let top;
+  if(belowTop + height <= viewportBottom - margin){
+    top = belowTop;
+  }else{
+    const rightLeft = anchorRight + gap, leftLeft = anchorLeft - width - gap;
+    if(rightLeft + width <= offsetLeft + viewportWidth - margin){
+      left = rightLeft;
+      top = Math.max(offsetTop + margin, Math.min(viewportBottom - height - margin, besideTop));
+    }else if(leftLeft >= minLeft){
+      left = leftLeft;
+      top = Math.max(offsetTop + margin, Math.min(viewportBottom - height - margin, besideTop));
+    }else if(aboveTop >= offsetTop + margin){
+      top = aboveTop;
+    }else{
+      top = Math.max(offsetTop + margin, Math.min(viewportBottom - height - margin, belowTop));
+    }
+  }
+  return { left, top };
+}
+function positionEntityMenu(trigger){
+  const menu = $('entity-menu');
+  if(!menu.classList.contains('active')) return;
+  const viewport = window.visualViewport;
+  const viewportWidth = viewport?.width || window.innerWidth, viewportHeight = viewport?.height || window.innerHeight;
+  const margin = 8;
+  menu.style.maxWidth = `${Math.max(1, viewportWidth - margin * 2)}px`;
+  menu.style.maxHeight = `${Math.max(1, Math.min(420, viewportHeight - margin * 2))}px`;
+  menu.style.transform = 'translate3d(0,0,0)';
+  const bounds = menu.getBoundingClientRect();
+  const position = entityMenuPosition(trigger, bounds.width, bounds.height);
+  menu.style.left = `${position.left}px`;
+  menu.style.top = `${position.top}px`;
+  entityMenuLayouts.set(menu, { ...position, width:bounds.width, height:bounds.height });
+}
+function followEntityMenu(trigger){
+  const menu = $('entity-menu');
+  const layout = entityMenuLayouts.get(menu);
+  if(!layout){ positionEntityMenu(trigger); return; }
+  const position = entityMenuPosition(trigger, layout.width, layout.height);
+  menu.style.transform = `translate3d(${position.left - layout.left}px,${position.top - layout.top}px,0)`;
+}
+function showEntityMenu(trigger){
+  const { t, k, id } = trigger.dataset;
+  if(openEntityMenu?.t === t && openEntityMenu.k === k && openEntityMenu.id === id){
+    closeEntityMenu();
+    return;
+  }
+  closeEntityMenu();
+  const team = state.teams.find(item => item.id === t);
+  const personKind = k === 'players' ? 'player' : 'staff';
+  const name = DB[DBK[personKind]][id]?.n;
+  if(!team || !name) return;
+  openEntityMenu = { t, k, id, trigger };
+  trigger.closest('.row')?.classList.add('entity-menu-open');
+  trigger.setAttribute('aria-expanded', 'true');
+  const selectedStatus = team.statuses?.[k]?.[id] || 'current';
+  const menu = $('entity-menu');
+  menu.innerHTML = `<p class="entity-menu-title">${esc(name)} Status</p>
+    ${STATUS_OPTIONS.map(status => `<button type="button" class="entity-menu-option${selectedStatus === status.id ? ' selected' : ''}" role="menuitemradio" aria-checked="${selectedStatus === status.id}" data-act="entity-status" data-status="${status.id}" data-t="${esc(t)}" data-k="${k}" data-id="${esc(id)}"><span class="status-dot" data-status="${status.id}"></span>${status.label}</button>`).join('')}
+    <div class="entity-menu-divider"></div>
+    <button type="button" class="entity-menu-option" role="menuitem" data-act="move-entity" data-t="${esc(t)}" data-k="${k}" data-id="${esc(id)}"><span class="entity-menu-icon entity-menu-move-icon" aria-hidden="true">↗</span>Move to another slot</button>
+    <button type="button" class="entity-menu-option danger" role="menuitem" data-act="remove-entity" data-t="${esc(t)}" data-k="${k}" data-id="${esc(id)}"><span class="entity-menu-icon" aria-hidden="true">×</span>Remove</button>`;
+  menu.classList.add('active');
+  positionEntityMenu(trigger);
+  syncAnchoredPopupVisibility(menu, trigger);
+}
+function completeEntityMove(destinationTeamId, destinationKind, destinationIndex){
+  if(!movingEntity || movingEntity.kind !== destinationKind) return false;
+  const sourceTeam = state.teams.find(item => item.id === movingEntity.t);
+  const destinationTeam = state.teams.find(item => item.id === destinationTeamId);
+  if(!sourceTeam || !destinationTeam) return false;
+  const sourceIds = sourceTeam[movingEntity.kind];
+  const destinationIds = destinationTeam[movingEntity.kind];
+  const movingId = movingEntity.id;
+  const sourceIndex = sourceIds.indexOf(movingId);
+  if(sourceIndex < 0 || (sourceTeam !== destinationTeam && destinationIds.includes(movingId))) return false;
+  let insertAt = Number.isInteger(destinationIndex) ? Math.max(0, Math.min(destinationIndex, destinationIds.length)) : destinationIds.length;
+  if(sourceTeam !== destinationTeam && destinationIds.length >= SLOTS[movingEntity.kind]){
+    if(insertAt >= destinationIds.length) return false;
+    const targetId = destinationIds[insertAt];
+    const sourceStatus = sourceTeam.statuses[movingEntity.kind][movingId];
+    const targetStatus = destinationTeam.statuses[movingEntity.kind][targetId];
+    remember();
+    sourceIds[sourceIndex] = targetId;
+    destinationIds[insertAt] = movingId;
+    delete sourceTeam.statuses[movingEntity.kind][movingId];
+    delete destinationTeam.statuses[movingEntity.kind][targetId];
+    if(targetStatus) sourceTeam.statuses[movingEntity.kind][targetId] = targetStatus;
+    if(sourceStatus) destinationTeam.statuses[movingEntity.kind][movingId] = sourceStatus;
+    movingEntity = null;
+    save();
+    renderGrid();
+    return true;
+  }
+  if(sourceTeam === destinationTeam && sourceIndex === insertAt){
+    movingEntity = null;
+    renderGrid();
+    return true;
+  }
+  remember();
+  const [id] = sourceIds.splice(sourceIndex, 1);
+  const status = sourceTeam.statuses?.[movingEntity.kind]?.[id];
+  if(sourceTeam !== destinationTeam){
+    delete sourceTeam.statuses[movingEntity.kind][id];
+    if(status) destinationTeam.statuses[movingEntity.kind][id] = status;
+  }else if(insertAt > sourceIndex){
+    insertAt--;
+  }
+  destinationIds.splice(Math.min(insertAt, destinationIds.length), 0, id);
+  movingEntity = null;
+  save();
+  renderGrid();
+  return true;
 }
 
 document.fonts.ready.then(() => { fitOrgNames(); fitPlayerNames(); });
@@ -2926,7 +3259,7 @@ function nameOverflows(el){
 function fitPlayerNames(){
   const b = document.body;
   b.classList.add('fitting', 'no-fx');
-  document.querySelectorAll('.team-card .row .nm').forEach(el => {
+  document.querySelectorAll('.team-card .row .nm, .res .nm').forEach(el => {
     el.style.fontSize = '';
     let fs = parseFloat(getComputedStyle(el).fontSize);
     while(nameOverflows(el) && fs > 7){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
@@ -3127,6 +3460,7 @@ function renderResults(){
     const where = here ? 'already on this roster' : others ? `on ${others} other roster${others > 1 ? 's' : ''}` : '';
     return `<div class="res${here ? ' taken' : ''}" data-act="pick" data-id="${id}">${person(m.k, id, true)}<small>${where}</small></div>`;
   }).join('') || '<p>No results.</p>';
+  fitPlayerNames();
 }
 function pick(id){
   const t = state.teams.find(x => x.id === m.tid);
@@ -3147,7 +3481,7 @@ function pick(id){
 }
 function closeAchievementPopup(){
   const popup = $('achievement-popup');
-  popup.classList.remove('active', 'below');
+  popup.classList.remove('active', 'below', 'anchor-offscreen');
   popup.setAttribute('aria-hidden', 'true');
   if(activeAchievementButton){
     activeAchievementButton.setAttribute('aria-expanded', 'false');
@@ -3166,7 +3500,7 @@ function rosterTransferInfo(team){
 }
 function closeTransferPopup(){
   const popup = $('transfer-popup');
-  popup.classList.remove('active', 'below');
+  popup.classList.remove('active', 'below', 'anchor-offscreen');
   popup.setAttribute('aria-hidden', 'true');
   if(activeTransferButton){
     activeTransferButton.setAttribute('aria-expanded', 'false');
@@ -3181,7 +3515,7 @@ function showAchievementPopup(button){
   const { k, id, i } = button.dataset;
   const achievement = DB[DBK[k]][id].ach[Number(i)];
   const popup = $('achievement-popup');
-  popup.innerHTML = flagTextToHtml(achievement.t);
+  popup.innerHTML = `<div class="popup-content">${flagTextToHtml(achievement.t)}</div>`;
   popup.classList.add('active');
   popup.setAttribute('aria-hidden', 'false');
   button.setAttribute('aria-expanded', 'true');
@@ -3190,6 +3524,7 @@ function showAchievementPopup(button){
   activeAchievementButton = button;
 
   positionPopup(popup, button, 280);
+  syncAnchoredPopupVisibility(popup, button);
 }
 function showTransferPopup(button){
   if(activeTransferButton === button){ closeTransferPopup(); return; }
@@ -3202,15 +3537,17 @@ function showTransferPopup(button){
   const list = (items, emptyText) => items.length
     ? `<ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`
     : `<p class="transfer-empty">${emptyText}</p>`;
-  popup.innerHTML = `
+  popup.innerHTML = `<div class="popup-content">
     <section class="transfer-popup-section"><h3>Transfers</h3>${list(info.transfers, '*no recent transfers*')}</section>
-    <section class="transfer-popup-section"><h3>Rumors</h3>${list(info.rumors, '*no recent rumors*')}</section>`;
+    <section class="transfer-popup-section"><h3>Rumors</h3>${list(info.rumors, '*no recent rumors*')}</section>
+  </div>`;
   popup.classList.add('active');
   popup.setAttribute('aria-hidden', 'false');
   button.setAttribute('aria-expanded', 'true');
   button.classList.add('selected');
   activeTransferButton = button;
   positionPopup(popup, button, 340);
+  syncAnchoredPopupVisibility(popup, button);
 }
 function positionPopup(popup, button, maxWidth){
   const viewport = window.visualViewport;
@@ -3218,27 +3555,90 @@ function positionPopup(popup, button, maxWidth){
   const offsetTop = viewport?.offsetTop || 0;
   const viewportWidth = viewport?.width || window.innerWidth;
   const viewportHeight = viewport?.height || window.innerHeight;
+  const margin = 12;
   popup.style.maxWidth = `${Math.max(1, Math.min(maxWidth, viewportWidth - 24))}px`;
+  popup.style.setProperty('--popup-content-max-height', `${Math.max(1, viewportHeight - margin * 2 - 24)}px`);
+  popup.style.transform = 'translate3d(0,0,0)';
   popup.style.left = '0px';                    // measure at a neutral position
   popup.style.top = '0px';
-  const anchor = button.getBoundingClientRect();
+  const anchor = visibleAnchorRect(button) || button.getBoundingClientRect();
   const bubble = popup.getBoundingClientRect();
+  const position = popupPosition(anchor, bubble.width, bubble.height, popup.clientLeft, popup.clientWidth);
+  popup.classList.toggle('below', position.below);
+  popup.style.left = `${position.left}px`;
+  popup.style.top = `${position.top}px`;
+  popup.style.setProperty('--arrow-x', `${position.arrowX}px`);
+  popupLayouts.set(popup, {
+    left:position.left, top:position.top, width:bubble.width, height:bubble.height,
+    clientLeft:popup.clientLeft, clientWidth:popup.clientWidth
+  });
+}
+function popupPosition(anchor, width, height, clientLeft, clientWidth){
+  const viewport = window.visualViewport;
+  const offsetLeft = viewport?.offsetLeft || 0;
+  const offsetTop = viewport?.offsetTop || 0;
+  const viewportWidth = viewport?.width || window.innerWidth;
+  const viewportHeight = viewport?.height || window.innerHeight;
   const margin = 12;
   const center = anchor.left + offsetLeft + anchor.width / 2;
   const anchorTop = anchor.top + offsetTop;
   const anchorBottom = anchor.bottom + offsetTop;
-  const left = Math.max(offsetLeft + margin, Math.min(offsetLeft + viewportWidth - bubble.width - margin, center - bubble.width / 2));
-  const below = anchorTop < offsetTop + bubble.height + margin + 12;
-  const desiredTop = below ? anchorBottom + margin : anchorTop - bubble.height - margin;
-  const top = Math.max(offsetTop + margin, Math.min(offsetTop + viewportHeight - bubble.height - margin, desiredTop));
-  popup.classList.toggle('below', below);
-  popup.style.left = `${left}px`;
-  popup.style.top = `${top}px`;
-  // the arrow is positioned inside the border, so measure from the padding edge
-  const inner = left + popup.clientLeft;
-  const arrowX = Math.max(14, Math.min(popup.clientWidth - 14, center - inner));
-  popup.style.setProperty('--arrow-x', `${arrowX}px`);
+  const left = Math.max(offsetLeft + margin, Math.min(offsetLeft + viewportWidth - width - margin, center - width / 2));
+  const viewportTop = offsetTop + margin;
+  const viewportBottom = offsetTop + viewportHeight - margin;
+  const spaceAbove = Math.max(0, anchorTop - viewportTop);
+  const spaceBelow = Math.max(0, viewportBottom - anchorBottom);
+  const below = spaceAbove < height && (spaceBelow >= height || spaceBelow > spaceAbove);
+  const desiredTop = below ? anchorBottom + margin : anchorTop - height - margin;
+  const top = Math.max(offsetTop + margin, Math.min(offsetTop + viewportHeight - height - margin, desiredTop));
+  const inner = left + clientLeft;
+  const arrowX = Math.max(14, Math.min(clientWidth - 14, center - inner));
+  return { left, top, below, arrowX };
 }
+function followPopupPosition(popup, button){
+  const layout = popupLayouts.get(popup);
+  if(!layout){ positionPopup(popup, button, popup === $('transfer-popup') ? 340 : 280); return; }
+  const anchor = visibleAnchorRect(button) || button.getBoundingClientRect();
+  const position = popupPosition(anchor, layout.width, layout.height, layout.clientLeft, layout.clientWidth);
+  popup.classList.toggle('below', position.below);
+  popup.style.transform = `translate3d(${position.left - layout.left}px,${position.top - layout.top}px,0)`;
+  popup.style.setProperty('--arrow-x', `${position.arrowX}px`);
+}
+let popupUpdateFrame = 0, remeasurePopupsAfterFrame = false;
+function schedulePopupUpdate(remeasure = false){
+  remeasurePopupsAfterFrame ||= remeasure;
+  if(popupUpdateFrame) return;
+  popupUpdateFrame = requestAnimationFrame(() => {
+    popupUpdateFrame = 0;
+    const shouldRemeasure = remeasurePopupsAfterFrame;
+    remeasurePopupsAfterFrame = false;
+    if(activeAchievementButton){
+      const popup = $('achievement-popup');
+      const visible = anchorIsVisible(activeAchievementButton);
+      if(shouldRemeasure) positionPopup(popup, activeAchievementButton, 280);
+      else if(visible) followPopupPosition(popup, activeAchievementButton);
+      syncAnchoredPopupVisibility(popup, activeAchievementButton, visible);
+    }
+    if(activeTransferButton){
+      const popup = $('transfer-popup');
+      const visible = anchorIsVisible(activeTransferButton);
+      if(shouldRemeasure) positionPopup(popup, activeTransferButton, 340);
+      else if(visible) followPopupPosition(popup, activeTransferButton);
+      syncAnchoredPopupVisibility(popup, activeTransferButton, visible);
+    }
+    if(openEntityMenu){
+      const menu = $('entity-menu');
+      const visible = anchorIsVisible(openEntityMenu.trigger);
+      if(shouldRemeasure) positionEntityMenu(openEntityMenu.trigger);
+      else if(visible) followEntityMenu(openEntityMenu.trigger);
+      syncAnchoredPopupVisibility(menu, openEntityMenu.trigger, visible);
+    }
+  });
+}
+document.addEventListener('scroll', () => schedulePopupUpdate(), { passive:true, capture:true });
+window.visualViewport?.addEventListener('scroll', () => schedulePopupUpdate(), { passive:true });
+window.addEventListener('resize', () => schedulePopupUpdate(true), { passive:true });
+window.visualViewport?.addEventListener('resize', () => schedulePopupUpdate(true), { passive:true });
 
 /* ---------- undo / redo (the ← → buttons) ---------- */
 const HISTORY_LIMIT = 100;
@@ -3306,6 +3706,10 @@ function updateNavButtons(){
 }
 /* Ctrl/Cmd+Z = undo, Ctrl/Cmd+Shift+Z or Ctrl+Y = redo (ignored while typing) */
 document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(openEntityMenu){ closeEntityMenu(); e.preventDefault(); return; }
+    if(movingEntity){ movingEntity = null; renderGrid(); e.preventDefault(); return; }
+  }
   if(!(e.metaKey || e.ctrlKey) || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
   const key = e.key.toLowerCase();
   if(key === 'z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); }
@@ -3313,7 +3717,47 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- events ---------- */
+document.addEventListener('dragstart', e => {
+  const grip = e.target.closest('.row-grip[draggable="true"]');
+  if(!grip) return;
+  draggedEntity = { t:grip.dataset.slotTeam, kind:grip.dataset.slotKind, id:grip.dataset.slotId };
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', draggedEntity.id);
+});
+document.addEventListener('dragover', e => {
+  if(!draggedEntity) return;
+  const target = e.target.closest('.row[data-slot-team], .add-slot[data-slot-team]');
+  if(!target || target.dataset.slotKind !== draggedEntity.kind) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  target.classList.add('drag-target');
+});
+document.addEventListener('dragleave', e => {
+  const target = e.target.closest('.row[data-slot-team], .add-slot[data-slot-team]');
+  if(target && !target.contains(e.relatedTarget)) target.classList.remove('drag-target');
+});
+document.addEventListener('drop', e => {
+  if(!draggedEntity) return;
+  const target = e.target.closest('.row[data-slot-team], .add-slot[data-slot-team]');
+  document.querySelectorAll('.drag-target').forEach(slot => slot.classList.remove('drag-target'));
+  if(!target || target.dataset.slotKind !== draggedEntity.kind) return;
+  e.preventDefault();
+  movingEntity = draggedEntity;
+  completeEntityMove(target.dataset.slotTeam, target.dataset.slotKind, Number(target.dataset.slotIndex));
+});
+document.addEventListener('dragend', () => {
+  draggedEntity = null;
+  document.querySelectorAll('.drag-target').forEach(slot => slot.classList.remove('drag-target'));
+});
 document.addEventListener('click', e => {
+  if(openEntityMenu && !e.target.closest('#entity-menu, .entity-menu-trigger')) closeEntityMenu();
+  if(movingEntity){
+    const destination = e.target.closest('.row[data-slot-team], .add-slot[data-slot-team]');
+    if(destination && destination.dataset.slotKind === movingEntity.kind){
+      completeEntityMove(destination.dataset.slotTeam, destination.dataset.slotKind, Number(destination.dataset.slotIndex));
+      return;
+    }
+  }
   const selection = window.getSelection();
   const selectionTouches = popup => selection && !selection.isCollapsed
     && (popup.contains(selection.anchorNode) || popup.contains(selection.focusNode));
@@ -3341,7 +3785,26 @@ document.addEventListener('click', e => {
     case 'sub':  sub = id; render(); break;
     case 'tab':  ui[t] = id; renderGrid(); break;
     case 'add':  openSearch(t, k); break;
-    case 'rm':  remember(); team[k] = team[k].filter(x => x !== id); save(); renderGrid(); break;
+    case 'entity-menu': showEntityMenu(el); break;
+    case 'entity-status':
+      if(!VALID_STATUSES.has(el.dataset.status)) break;
+      remember();
+      team.statuses[k][id] = el.dataset.status;
+      save(); closeEntityMenu(); renderGrid(); break;
+    case 'move-entity':
+      movingEntity = { t, kind:k, id };
+      closeEntityMenu(); renderGrid(); break;
+    case 'remove-entity':
+      remember();
+      team[k] = team[k].filter(member => member !== id);
+      delete team.statuses[k][id];
+      save(); closeEntityMenu(); renderGrid(); break;
+    case 'cancel-move': movingEntity = null; renderGrid(); break;
+    case 'rm':
+      remember();
+      team[k] = team[k].filter(x => x !== id);
+      if(team.statuses?.[k]) delete team.statuses[k][id];
+      save(); renderGrid(); break;
     case 'delteam':   remember(); state.teams = state.teams.filter(x => x.id !== t); save(); renderGrid(); break;
     case 'removeorg': remember(); team.org = null; save(); renderGrid(); break;
     case 'newteam': {
@@ -3359,11 +3822,7 @@ document.addEventListener('click', e => {
     case 'close-export': case 'close-export-bg': closeExportModal(); break;
     case 'hamburger': toggleSidebar(); break;
     case 'close-sidebar': closeSidebar(); break;
-    case 'nav': {
-      const url = el.dataset.url;
-      if(url){ window.open(url, '_blank', 'noopener'); closeSidebar(); }
-      break;
-    }
+    case 'nav': closeSidebar(); break;
     case 'reset':
   askConfirm({ title:'Reset all rosters?', text:'Every roster goes back to the official baseline. You can undo this with the back arrow.', ok:'RESET', danger:true })
     .then(ok => { if(!ok) return; remember(); state = { teams: clone(OFFICIAL), n: 1 }; save(); render(); });
@@ -3442,9 +3901,6 @@ document.addEventListener('error', e => {
   p.classList.remove('has-img');
   img.replaceWith(Object.assign(document.createElement('span'), { className: p.classList.contains('ach') ? 'ach-placeholder' : '', textContent:'LOGO' }));
 }, true);
-document.addEventListener('keydown', e => {
-  if(e.key === 'Enter' && e.target.classList.contains('side-link')) e.target.click();
-});
 /* flip the dropdown arrow only when the picker really opens (a completed tap), reset when it closes */
 /* custom dropdowns (touch devices): the arrow points up exactly while the list is open */
 function closeDd(dd){
@@ -3474,23 +3930,6 @@ document.addEventListener('click', e => {
 window.addEventListener('load', () => { fitOrgNames(); fitPlayerNames(); });
 document.fonts.load('16px "Lilita One"').then(() => { fitOrgNames(); fitPlayerNames(); });
 window.addEventListener('orientationchange', () => setTimeout(() => { fitOrgNames(); fitPlayerNames(); }, 300));
-/* close the achievement bubble on any scroll (page, search list, modal) */
-const eventIsInsideInfoPopup = e => e.target instanceof Element && e.target.closest('.achievement-popup, .transfer-popup');
-window.addEventListener('scroll', e => {
-  if(eventIsInsideInfoPopup(e)) return;
-  if(activeAchievementButton) closeAchievementPopup();
-  if(activeTransferButton) closeTransferPopup();
-}, { passive:true, capture:true });
-window.addEventListener('wheel', e => {
-  if(eventIsInsideInfoPopup(e)) return;
-  if(activeAchievementButton) closeAchievementPopup();
-  if(activeTransferButton) closeTransferPopup();
-}, { passive:true });
-window.addEventListener('touchmove', e => {
-  if(eventIsInsideInfoPopup(e)) return;
-  if(activeAchievementButton) closeAchievementPopup();
-  if(activeTransferButton) closeTransferPopup();
-}, { passive:true });
 /* re-fit names whenever the layout settles (images loaded, grid width changed) */
 let fitTimer, lastGridWidth = 0;
 function scheduleFit(){
