@@ -114,7 +114,7 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .export-sheet{box-sizing:border-box;padding:32px;background:#120e2e;color:#fff;font-family:'Lilita One',sans-serif;text-align:center}
 .export-title{margin:0 0 8px;font-size:28px;color:#fff}
 .export-subtitle{margin:0 0 24px;font-size:14px;color:#c8c5dc}
-.export-grid{display:grid;grid-template-columns:repeat(var(--export-columns,2),minmax(0,1fr));align-items:start;gap:18px}
+.export-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:18px}
 .export-card{background:#2b2254;border:4px solid #000;border-radius:12px;box-shadow:0 6px 0 #000;overflow:hidden;text-align:center;width:340px;flex:0 0 340px}
 .export-card-header{display:flex;flex-direction:column;align-items:center;gap:6px;background:#000;padding:14px 12px;border-bottom:3px solid #000}
 .export-card-header .region-strip{width:60px;height:4px;flex:0 0 4px}
@@ -410,7 +410,7 @@ button.ach.has-img:hover{border-color:#ffcc00}
 }
 
 @font-face{font-family:'Lilita One';src:url('lilita-one-v17-latin-regular.woff2') format('woff2');font-display:swap}
-.export-sheet .export-card{width:340px;flex:0 0 340px}
+.export-sheet .export-card{box-sizing:border-box;width:348px;flex:0 0 348px}
 
 @media (hover:none),(pointer:coarse){
   .hamburger,.nav-btn{width:34px;height:34px;top:8px;border-width:2.5px;border-radius:8px;box-shadow:0 2px 0 #000}
@@ -1841,7 +1841,7 @@ const TRANSFER_INFO = {
   o15: { transfers:[], rumors:['Ricky (A) leaves for another team'] },
   o16: { transfers:[], rumors:['Symantec leaves', 'Joker joins'] },
   o17: { transfers:[], rumors:['Joker leaves for HMB/TH', 'DaaNTz (HC) leaves for another EMEA team', 'Sergeant or IKaoss joins'] },
-  o18: { transfers:['Bashira (A) leaves and becomes F/A'], rumors:['Jus leaves for another team', 'Ope joins', 'The roster is aquired by SK'] },
+  o18: { transfers:['Bashira (A) leaves and becomes F/A'], rumors:['Jus leaves for another team', 'Ope joins', 'The roster is aquired by FKS', 'The roster is aquired by SK'] },
   o19: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['Subeme leaves and retires', 'IKaoss is undecided whether to stay or leave for another EMEA team ', 'Marco most likely doesn´t have a contract and might renew or leave for another EMEA team', 'XCasta (HC) leaves for another team', 'Sergeant or Joker joins'] },
   o20: { transfers:[], rumors:['Acee (A) leaves for another team'] },
   o21: { transfers:['Treymi29 (A) leaves and becomes F/A', 'Lollo (M) leaves and becomes F/A'], rumors:['LeNain leaves for another EMEA team','Dompe leaves for another EMEA team','Yoko joins'] },
@@ -2232,7 +2232,7 @@ if(!window.htmlToImage){ askConfirm({ title:'Export unavailable', text:'PNG expo
 }
   const n = teams.length;
   const columns = n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4;
-  const cardWidth = 340;
+  const cardWidth = 348;
   const sheetWidth = columns * cardWidth + (columns - 1) * 18 + 64;
   const button = document.querySelector('[data-act="export"]');
   const stage = $('export-stage');
@@ -2244,7 +2244,7 @@ if(!window.htmlToImage){ askConfirm({ title:'Export unavailable', text:'PNG expo
   stage.innerHTML = `<div class="export-sheet" id="export-sheet" style="width:${sheetWidth}px">
     <h1 class="export-title">Brawlteams Rosters</h1>
     <p class="export-subtitle">${esc(main)} / ${esc(sub === 'All' ? 'All Leagues' : sub)}${query ? ` / Search: ${esc(query)}` : ''}${n < total ? ` / ${n} of ${total} rosters` : ''} / ${date}</p>
-    <div class="export-grid" style="--export-columns:${columns}">${teams.map(exportCard).join('')}</div>
+    <div class="export-grid">${teams.map(exportCard).join('')}</div>
   </div>`;
 
   try{
