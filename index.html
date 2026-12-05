@@ -1475,6 +1475,9 @@ const DB = {
     mortalmi: {n:'Mortalmi', sub:'Championship China', cc:'CN', ach:[]}, 
     free1218: {n:'Free1218', sub:'Championship China', cc:'CN', ach:[]}, 
     sakiya627: {n:'Sakiya627', sub:'Championship China', cc:'CN', ach:[]}, 
+    axb: {n:'AXB', sub:'Championship China', cc:'CN', ach:[]}, 
+    sunset: {n:'Sunset', sub:'Championship China', cc:'CN', ach:[]}, 
+    natsuki: {n:'Natsuki', sub:'Championship China', cc:'CN', ach:[]}, 
   },
 
   staff: {
@@ -1595,6 +1598,7 @@ const DB = {
     little0: {n:'Little0', role:'HC', sub:'Championship China', cc:'CN', ach:[]},
     box: {n:'Box', role:'HC', sub:'Championship China', cc:'CN', ach:[]},
     mlng0117: {n:'MLng0117', role:'A', sub:'Championship China', cc:'CN', ach:[]},
+    下山: {n:'下山', role:'HC', sub:'Championship China', cc:'CN', ach:[]},
   },
 
   orgs: {
@@ -1668,6 +1672,7 @@ const DB = {
     vit: {n:'Team Vitality', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/vit.png', ach:[]},
     kc: {n:'Karmine Corp', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/kc.png', ach:[]},
     hvk: {n:'HavoK by Vitality', sub:'Challengers France', homeRegion:'EMEA', cc:'FR', logo:'img/teams/hvk.png', ach:[]},
+    fks: {n:'FOKUS', sub:'Challengers DACH', homeRegion:'EMEA', cc:'DE', logo:'img/teams/fks.png', ach:[]},
 
     bh: {n:'Bounty Hunters', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/bh.png', ach:[]},
     red: {n:'RED Canids', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/red.png', ach:[]},
@@ -1812,7 +1817,7 @@ const OFFICIAL = [
   {id:'o52', org:'toc', sub:'Championship China',  players:['diuqiang', 'lightstar', 'peach'], staff:['matos']},
   {id:'o53', org:'axr', sub:'Championship China',  players:['galaxy', 'david', 'coldrink'], staff:['kroos']},
   {id:'o54', org:'tl', sub:'Championship China',  players:['engine', 'toc'], staff:['stardragon']},
-  {id:'o55', org:'io', sub:'Championship China',  players:['valentine', 'expression', '下山'], staff:[]},
+  {id:'o55', org:'io', sub:'Championship China',  players:['valentine', 'expression', '下山'], staff:['natsuki']},
   {id:'o56', org:'smdy', sub:'Championship China',  players:['sodaa', 'fengou', 'clear'], staff:[]},
   {id:'o58', org:'tig_r', sub:'Championship China',  players:['builder', 'loaf4r', '_1764'], staff:['little0', '风之灵']},
   {id:'o59', org:'ds', sub:'Championship China',  players:['_10kyears', 'decatree'], staff:['haibara_ai']},
@@ -1822,7 +1827,7 @@ const OFFICIAL = [
 const TRANSFER_INFO = {
   o1: { transfers:[], rumors:['1/3 players leaves for another EA team'] },
   o2: { transfers:[], rumors:['Milkreo leaves for another EA team', 'Levi joins'] },
-  o3: { transfers:['Naipishu leaves and becomes F/A', 'Sebas (HC) leaves and becomes F/A'], rumors:['Kuru leaves for RVL', 'Ryohei joins' ] },
+  o3: { transfers:['Naipishu leaves and becomes F/A', 'Sebas (HC) leaves and becomes F/A'], rumors:['Kuru leaves for RVL', 'Ryohei joins', 'SKC EA releases the roster'] },
   o4: { transfers:['RVL releases the roster'], rumors:['Totoron leaves for another EA team', 'Kuru joins'] },
   o5: { transfers:[], rumors:['Achapi, Ken-G and I see split up '] },
   o6: { transfers:['IGM releases the roster'], rumors:[] },
@@ -1831,7 +1836,7 @@ const TRANSFER_INFO = {
   o10: { transfers:['Terry leaves and becomes F/A'], rumors:[] },
   o11: { transfers:['Behappy leaves and becomes F/A', 'Ilpae07 (A) leaves and becomes F/A', 'WWL releases the roster', 'Terry joins'], rumors:[] },
   o13: { transfers:[], rumors:['X9Jay leaves and retires', 'Sergeant leaves for an EA or EMEA team'] },
-  o14: { transfers:[], rumors:['Ash King leaves', 'Spark (HC) leaves for another team'] },
+  o14: { transfers:[], rumors:['Ash King leaves', 'Spark (HC) leaves for another team', 'SLG releases the roster'] },
   
   o15: { transfers:[], rumors:['Ricky (A) leaves for another team'] },
   o16: { transfers:[], rumors:['Symantec leaves', 'Joker joins'] },
@@ -1875,10 +1880,10 @@ const TRANSFER_INFO = {
   o52: { transfers:['Abdzz (A) leaves and becomes F/A', 'XPR leaves and becomes F/A', 'DynaMike leaves and becomes F/A', 'Pirin329 (HC) leaves and becomes F/A', 'Lightstar joins', 'Peach joins', 'Matos (M) joins'], rumors:[] },
   o53: { transfers:[], rumors:['Galaxy and/or Coldrink leave for a new CNML team', 'XPR joins', 'Linglin joins'] },
   o54: { transfers:['OU leaves and retires'], rumors:['Whiteee joins', 'The roster is acquired by HMB'] },
-  o55: { transfers:['Natsuki (HC) leaves for another CNML team'], rumors:['Valentine leaves for another CNML team', 'Expression leaves for another CNML team', '下山 leaves for another CNML team', '花緑青 joins', 'Mortalmi joins', 'Free1218 joins', 'Box (HC) joins', 'MLng0117 (A) joins'] },
+  o55: { transfers:[], rumors:['Valentine leaves for another CNML team', 'Expression leaves for another CNML team', '下山 switches from player to head coach', 'Natsuki (HC) switches from head coach to player', 'Mortalmi joins', 'Free1218 joins', 'Box (HC) joins', 'MLng0117 (A) joins'] },
   o56: { transfers:[], rumors:['Clear leaves for another CNML team', 'Sodaa leaves for another CNML team', 'Dreamside joins', '小伙子 joins'] },
-  o58: { transfers:[], rumors:['1764 leaves for another CNML team', 'Lenglinboy joins'] },
-  o59: { transfers:['Nagi leaves for a new CNML team'], rumors:[] },
+  o58: { transfers:[], rumors:[] },
+  o59: { transfers:['Nagi leaves for a new CNML team'], rumors:['Decatree leaves for another CNML team', 'AXB joins', 'Sunset joins'] },
 };
 
 const WF26_GROUPS = {
