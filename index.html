@@ -127,7 +127,7 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .export-section+.export-section{padding-top:0}
 .export-section-title{margin:0;padding-bottom:4px;border-bottom:2px solid #ffcc00;color:#ffcc00;font-size:13px;text-align:left}
 .export-people{display:flex;flex-direction:column;gap:6px}
-.export-person{min-height:40px;box-sizing:border-box;padding:8px 10px;gap:9px;text-align:left;overflow:visible}
+.export-person{min-height:46px;box-sizing:border-box;padding:8px 10px;gap:9px;text-align:left;overflow:visible}
 .export-person .region-strip{width:4px;height:18px;flex:0 0 4px;border:0;box-shadow:none;border-radius:2px}
 .export-person .person-info{gap:8px;min-width:0}
 .export-person .person-identity{gap:6px;min-width:0}
@@ -209,6 +209,8 @@ body.no-fx .team-card .row .ach-list{transition:none!important}
 .team-card .row .x{width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
 .row-grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .row-grip:active{cursor:grabbing}
+.row-grip.dragging-source{opacity:.25}
+.row-grip-drag-ghost{position:fixed;z-index:2000;pointer-events:none;opacity:.95}
 .row.status-very-unlikely{background:rgba(220,72,78,.30);border-bottom-color:rgba(231,112,117,.56)}
 .row.status-unlikely{background:rgba(224,150,76,.24);border-bottom-color:rgba(224,150,76,.45)}
 .row.status-unknown{background:rgba(163,123,218,.24);border-bottom-color:rgba(163,123,218,.45)}
@@ -540,7 +542,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 .export-card-header{
   box-sizing:border-box;
-  min-height:152px;
+  min-height:157px;
   justify-content:center;
 }
 
@@ -1630,6 +1632,7 @@ const DB = {
     ssg_sea: {n:'Spacestation Gaming SEA', sub:'Challengers APAC', homeRegion:'Asia Pacific', cc:'US', logo:'img/teams/ssg_sea.png', ach:[]},
     rs_sea: {n:'Rising Sun Esports', sub:'Challengers Japan', homeRegion:'Asia Pacific', cc:'US', logo:'img/teams/rs_sea.png', ach:[]},
     gen: {n:'Gen.G Esports', sub:'Challengers Korea', homeRegion:'Asia Pacific', cc:'KR', logo:'img/teams/gen.png', ach:[]},
+    drx: {n:'DRX', sub:'Challengers Korea', homeRegion:'Asia Pacific', cc:'KR', logo:'img/teams/drx.png', ach:[]},
 
     fut: {n:'FUT Esports', sub:'Championship EMEA', homeRegion:'EMEA', cc:'TR', logo:'img/teams/fut.png', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'FUT Esports earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}]},
     hmb: {n:'HMBLE', sub:'Championship EMEA', homeRegion:'EMEA', cc:'IT', logo:'img/teams/hmb.png', ach:[{logo:'img/tournaments/wf2024.png', event:'World Finals 2024', t:'HMBLE won the World Finals 2024 in Helsinki🇫🇮'}, {logo:'img/tournaments/bc2025.png', event:'Brawl Cup 2025', t:'HMBLE won the Brawl Cup 2025 in Dallas🇺🇸'}, {logo:'img/tournaments/bc2026.png', event:'Brawl Cup 2026', t:'HMBLE won the Brawl Cup 2026 in Berlin🇩🇪'}]},
@@ -1704,8 +1707,11 @@ const DB = {
     sbd: {n:'F/A Skibidi Sigmas', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/misc.png', ach:[]},
     mcqt: {n:'F/A Macaquitos', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/mcqt.png', ach:[]},
     krue: {n:'KRÜ Esports', sub:'Championship South America', homeRegion:'SA', cc:'AR', logo:'img/teams/krue.png', ach:[]},
-    fur: {n:'FURIA Esports', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/fur.png', ach:[]},
-    lev: {n:'Leviatan', sub:'Championship South America', homeRegion:'SA', cc:'AR', logo:'img/teams/lev.png', ach:[]},
+    fur: {n:'FURIA Esports', sub:'Challengers Brazil', homeRegion:'SA', cc:'BR', logo:'img/teams/fur.png', ach:[]},
+    lev: {n:'Leviatan', sub:'Championship North America', homeRegion:'SA', cc:'AR', logo:'img/teams/lev.png', ach:[]},
+    keyd: {n:'Keyd Stars', sub:'Championship South America', homeRegion:'SA', cc:'BR', logo:'img/teams/keyd.png', ach:[]},
+    fx7m: {n:'Fluxo W7M', sub:'Challengers Brazil', homeRegion:'SA', cc:'BR', logo:'img/teams/fx7m.png', ach:[]},
+    tbs: {n:'TBS Esports ', sub:'Challengers Brazil', homeRegion:'SA', cc:'BR', logo:'img/teams/tbs.png', ach:[]},
    
     trb: {n:'Tribe Gaming', sub:'Championship North America', homeRegion:'NA', cc:'US', logo:'img/teams/trb.png', ach:[]},
     te: {n:'Team Elektros', sub:'Championship North America', homeRegion:'NA', cc:'GB', logo:'img/teams/te.png', ach:[]},
@@ -1731,7 +1737,7 @@ const DB = {
     nova_2: {n:'Nova Esports', sub:'Championship North America', homeRegion:'NA', cc:'MX', logo:'img/teams/nova_2.png', ach:[]},
     lime: {n:'F/A Lime', sub:'Championship North America', homeRegion:'NA', cc:'CA', logo:'img/teams/misc.png', ach:[]},
     name: {n:'F/A Nameless', sub:'Championship North America', homeRegion:'NA', cc:'US', logo:'img/teams/name.png', ach:[]},
-    wc: {n:'Wildcard', sub:'Championship North America', homeRegion:'NA', cc:'US', logo:'img/teams/wc.png', ach:[]},
+    wc: {n:'Wildcard', sub:'Challengers NA West', homeRegion:'NA', cc:'US', logo:'img/teams/wc.png', ach:[]},
 
     toc: {n:'F/A Trick of China', sub:'Championship China', homeRegion:'CNML', cc:'CN', logo:'img/teams/toc.png', ach:[]},
     axr: {n:'F/A Ace Xero', sub:'Championship China', homeRegion:'CNML', cc:'CN', logo:'img/teams/axr.png', ach:[]},
@@ -1786,14 +1792,14 @@ const OFFICIAL = [
   {id:'o29', org:'', sub:'Challengers South Europe',  players:['saint'], staff:['fedeilrobo']},
   {id:'o30', org:'', sub:'Challengers DACH',  players:['arthur', 'unlucky'], staff:['inso', 'plantyse', 'auge']},
 
-  {id:'o31', org:'bh', sub:'Championship South America',  players:['prozy', 'portox', 'wesley'], staff:['killer', 'paolo']},
+  {id:'o31', org:'bh', sub:'Championship South America',  players:['prozy', 'portox', 'wesley'], staff:['paolo']},
   {id:'o32', org:'red', sub:'Championship South America',  players:['mohtep', 'jubileu', 'cauebr'], staff:['alchemicalx']},
   {id:'o33', org:'loud', sub:'Championship South America',  players:['firecrow', 'edinho'], staff:['role', 'trekking']},
   {id:'o34', org:'', sub:'Championship South America',  players:['brabao', 'golden'], staff:[]},
   {id:'o35', org:'', sub:'Championship South America',  players:['rhz', 'kristian'], staff:[]},
   {id:'o36', org:'al', sub:'Championship South America',  players:['fire_murilo', 'icecrow', 'lipizin'], staff:['kaiki']},
   {id:'o37', org:'', sub:'Championship South America',  players:['pekka', 'derrp', 'doritos'], staff:['rol', 'murilek']},
-  {id:'o38', org:'ns', sub:'Championship South America',  players:['tufa', 'rei_do_fut'], staff:['quinaia', 'diego']},
+  {id:'o38', org:'ns', sub:'Championship South America',  players:['tufa', 'rei_do_fut'], staff:['diego']},
   {id:'o39', org:'qqq', sub:'Championship South America',  players:['todd', 'b4st', 'deykon'], staff:[]},
   {id:'o40', org:'_67', sub:'Championship South America',  players:['bicho', 'gods', 'nubis'], staff:[]},
   {id:'o65', org:'dro', sub:'Championship South America',  players:['benjaxx', 'daidote', 'badlioncheat'], staff:[]},
@@ -1856,15 +1862,15 @@ const TRANSFER_INFO = {
   o29: { transfers:['SXS releases the roster', 'Lucas leaves and becomes F/A','Biso leaves and becomes F/A', 'Bashira (A) leaves and becomes F/A'], rumors:[] },
   o30: { transfers:['Decaii leaves and becomes F/A', 'BIG C releases the roster'], rumors:['Arthur, Unlucky, Inso (HC), Plantyse (A) and Auge (M) split up'] },
 
-  o31: { transfers:[], rumors:['Prozy leaves for another SA team', 'Killer (HC) leaves for a new SA team', 'KaioDog, Jubileu, IceCrow or Kai  joins'] },
-  o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['CaueBR leaves for another SA team', 'AlchemicalX (HC) leaves for another SA team', 'Jubileu leaves for LOUD', 'Pekka joins'] },
-  o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Lipizin joins'] },
+  o31: { transfers:['Killer (HC) leaves and becomes F/A'], rumors:['Prozy leaves for another SA team', 'Portox leaves for another SA team', 'Paolo (A) leaves for another SA team', 'Role (HC) joins', 'Kaiki (A) joins'] },
+  o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['CaueBR leaves for another SA team', 'AlchemicalX (HC) leaves for another SA team', 'Jubileu leaves for LOUD'] },
+  o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Role (HC) leaves for BH', 'Lipizin joins'] },
   o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins'] },
-  o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster'], rumors:['Kristian leaves for another SA team'] },
-  o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'IceCrow leaves for a new SA team'] },
-  o37: { transfers:['OCX releases the roster'], rumors:['Pekka leaves for RED', 'Kristian joins', 'Rol (HC) leaves for another SA team', 'Murilek (A) leaves for another SA team'] },
-  o38: { transfers:['Sennin leaves and becomes F/A'], rumors:['Tufa leaves for another SA team', 'Todd joins'] },
-  o39: { transfers:[], rumors:['Todd leaves and becomes F/A', 'Lux (A) joins'] },
+  o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster'], rumors:['The roster is signed by KRÜ'] },
+  o36: { transfers:[], rumors:['Lipizin leaves for LOUD'] },
+  o37: { transfers:['OCX releases the roster'], rumors:['Pekka leaves for another SA team', 'Derrp leaves for another SA team', 'Rol (HC) leaves for another SA team', 'Murilek (A) leaves for another SA team', 'The roster is signed by KEYD'] },
+  o38: { transfers:['Sennin leaves and becomes F/A'], rumors:['Tufa leaves for another SA team', 'Todd joins', 'Magic joins'] },
+  o39: { transfers:[], rumors:['Todd leaves and becomes F/A'] },
   o68: { transfers:['Sterixx leaves and becomes F/A'], rumors:[] },
 
   o42: { transfers:['Lxffy leaves and becomes F/A'], rumors:['ROLEDU (HC) leaves for another team', 'Duckie joins'] },
@@ -3665,6 +3671,8 @@ document.addEventListener('keydown', e => {
 
 /* ---------- events ---------- */
 function clearPointerDrag(){
+  if(pointerDrag?.ghost) pointerDrag.ghost.remove();
+  pointerDrag?.grip.classList.remove('dragging-source');
   pointerDrag = null;
   document.querySelectorAll('.drag-target').forEach(slot => slot.classList.remove('drag-target'));
 }
@@ -3675,11 +3683,18 @@ function slotAtPoint(x, y, kind){
 document.addEventListener('pointerdown', e => {
   const grip = e.target.closest('.row-grip[data-slot-team]');
   if(!grip || movingEntity || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const rect = grip.getBoundingClientRect();
   pointerDrag = {
     pointerId:e.pointerId,
     startX:e.clientX,
     startY:e.clientY,
     started:false,
+    grip,
+    offsetX:e.clientX - rect.left,
+    offsetY:e.clientY - rect.top,
+    width:rect.width,
+    height:rect.height,
+    ghost:null,
     t:grip.dataset.slotTeam,
     kind:grip.dataset.slotKind,
     id:grip.dataset.slotId
@@ -3689,6 +3704,18 @@ document.addEventListener('pointermove', e => {
   if(!pointerDrag || e.pointerId !== pointerDrag.pointerId) return;
   if(!pointerDrag.started && Math.hypot(e.clientX - pointerDrag.startX, e.clientY - pointerDrag.startY) < 6) return;
   pointerDrag.started = true;
+  if(!pointerDrag.ghost){
+    pointerDrag.ghost = pointerDrag.grip.cloneNode(true);
+    pointerDrag.ghost.classList.remove('dragging-source');
+    pointerDrag.ghost.classList.add('row-grip-drag-ghost');
+    pointerDrag.ghost.setAttribute('aria-hidden', 'true');
+    pointerDrag.ghost.style.width = `${pointerDrag.width}px`;
+    pointerDrag.ghost.style.height = `${pointerDrag.height}px`;
+    document.body.appendChild(pointerDrag.ghost);
+    pointerDrag.grip.classList.add('dragging-source');
+  }
+  pointerDrag.ghost.style.left = `${e.clientX - pointerDrag.offsetX}px`;
+  pointerDrag.ghost.style.top = `${e.clientY - pointerDrag.offsetY}px`;
   const target = slotAtPoint(e.clientX, e.clientY, pointerDrag.kind);
   document.querySelectorAll('.drag-target').forEach(slot => slot.classList.toggle('drag-target', slot === target));
 });
