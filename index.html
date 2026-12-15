@@ -1609,6 +1609,7 @@ const DB = {
     mlng0117: {n:'MLng0117', role:'A', sub:'Championship China', cc:'CN', ach:[]},
     下山: {n:'下山', role:'HC', sub:'Championship China', cc:'CN', ach:[]},
     sodaa: {n:'Sodaa', role:'HC', sub:'Championship China', cc:'HK', ach:[]},
+    kathy: {n:'Kathy', role:'M', sub:'Championship North America', cc:'CN', ach:[]},
   },
 
   orgs: {
@@ -1764,7 +1765,7 @@ const DB = {
   }
 };
 
-/* Official baseline rosters (o41, o57, o69 empty) */
+/* Official baseline rosters (o41, o69 empty) */
 const OFFICIAL = [
   {id:'o1', org:'zeta', sub:'Championship East Asia',  players:['sitetampo', 'sizuku', 'batman'], staff:['mameshi', 'leightox', 'taro']},
   {id:'o2', org:'cr', sub:'Championship East Asia',  players:['tensai', 'moya', 'milkreo'], staff:['relyh']},
@@ -1822,10 +1823,11 @@ const OFFICIAL = [
   {id:'o44', org:'', sub:'Championship North America',  players:['sans'], staff:['lukiebear', 'realcanadian', 'lollo']},
   {id:'o45', org:'vtc', sub:'Championship North America',  players:['ezlivi'], staff:['lotus']},
    {id:'o46', org:'hml', sub:'Championship North America',  players:['tyrant', 'ducky', 'toxicasher'], staff:['cosmicdoughnut']},
-  {id:'o48', org:'', sub:'Championship North America',  players:['sunnyy', 'optical', 'sadtaxi'], staff:[]},
+  {id:'o48', org:'', sub:'Championship North America',  players:['sunnyy', 'optical', 'sadtaxi'], staff:['kathy']},
   {id:'o49', org:'', sub:'Championship North America',  players:['chino'], staff:['og']},
   {id:'o50', org:'da', sub:'Championship North America',  players:['razuen', 'godnoob'], staff:[]},
   {id:'o51', org:'mtry', sub:'Championship North America',  players:['jared', 'grezze'], staff:[]},
+  {id:'o57', org:'utp', sub:'Championship North America',  players:['junnie', 'winq', 'david_2'], staff:['lux']},
   {id:'o70', org:'', sub:'Championship North America',  players:['math', 'kirito', 'zee'], staff:[]},
   {id:'o71', org:'lime', sub:'Championship North America',  players:['pierre', 'pika'], staff:[]},
   {id:'o72', org:'', sub:'Championship North America',  players:['darkwolf', 'polone', 'akeno'], staff:[]},
@@ -1851,12 +1853,12 @@ const TRANSFER_INFO = {
   o8: { transfers:['Danshari leaves and becomes F/A'], rumors:['Danshari joins back', 'Ferkel leaves for another EA team'] },
   o9: { transfers:['RC releases the roster'], rumors:['Levi leaves for CR', 'Melty and Shu split up'] },
   o10: { transfers:['Terry leaves and becomes F/A'], rumors:[] },
-  o11: { transfers:['Behappy leaves and becomes F/A', 'Ilpae07 (A) leaves and becomes F/A', 'WWL releases the roster', 'Terry joins', 'The roster is signed by RVL'], rumors:[] },
+  o11: { transfers:['Behappy leaves and becomes F/A', 'Ilpae07 (A) leaves and becomes F/A', 'WWL releases the roster', 'Terry joins'], rumors:['The roster is signed by RVL'] },
   o13: { transfers:[], rumors:['X9Jay leaves and retires', 'Sergeant leaves for an EA or EMEA team'] },
   o14: { transfers:[], rumors:['Ash King leaves', 'Spark (HC) leaves for another team', 'SLG releases the roster'] },
   
   o15: { transfers:[], rumors:['Ricky (A) leaves for another team'] },
-  o16: { transfers:[], rumors:['Symantec leaves for another EMEA team', 'Canaan (HC) leaves', 'Joker joins', 'The roster is acquired by SK'] },
+  o16: { transfers:[], rumors:['Symantec leaves for another EMEA team', 'Canaan (HC) leaves', 'Vid (A) leaves for another EMEA team', 'Joker joins', 'The roster is acquired by SK'] },
   o17: { transfers:[], rumors:['Joker leaves for HMB/TH', 'DaaNTz (HC) leaves for another EMEA team', 'Symantec, Marco or IKaoss joins'] },
   o18: { transfers:['Bashira (A) leaves and becomes F/A'], rumors:['Jus leaves for another EMEA team', 'Dorian (HC) leaves for another EMEA team', 'Kiwii (A) leaves for another EMEA team', 'Ope joins', 'Marco joins', 'The roster is aquired by FKS/SK'] },
   o19: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['Subeme leaves and retires', 'IKaoss is undecided whether to stay or leave for another EMEA team ', 'Marco leaves for another EMEA team', 'XCasta (HC) leaves for another team', 'Sergeant  joins'] },
@@ -1871,13 +1873,13 @@ const TRANSFER_INFO = {
   o29: { transfers:['SXS releases the roster', 'Lucas leaves and becomes F/A','Biso leaves and becomes F/A', 'Bashira (A) leaves and becomes F/A'], rumors:[] },
   o30: { transfers:['Decaii leaves and becomes F/A', 'Unlucky leaves and becomes F/A'], rumors:['Arthur, Inso (HC), Plantyse (A) and Auge (M) split up'] },
 
-  o31: { transfers:['Killer (HC) leaves and becomes F/A'], rumors:['Prozy leaves for another SA team', 'Portox leaves for another SA team', 'Paolo (A) leaves for another SA team', 'Jubileu joins', 'KaioDog joins','Role (HC) joins', 'Kaiki (A) joins', 'Peri (A) joins'] },
-  o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['AlchemicalX (HC) leaves for another SA team', 'Jubileu leaves for BH', 'Pekka joins'] },
+  o31: { transfers:['Killer (HC) leaves and becomes F/A'], rumors:['Prozy leaves for another SA team', 'Portox leaves for a new SA team', 'Paolo (A) leaves for another SA team', 'Jubileu joins', 'KaioDog joins','Role (HC) joins', 'Kaiki (A) joins', 'Peri (A) joins'] },
+  o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['AlchemicalX (HC) leaves for a new SA team', 'Jubileu leaves for BH', 'Pekka joins'] },
   o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Role (HC) leaves for BH', 'Lipizin joins', 'Acee (A) joins'] },
-  o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins', 'Kaiki (A) joins','OS signs the roster again'] },
-  o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster'], rumors:['Kristian leaves for another SA team', 'The roster is signed by KRÜ'] },
-  o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'Kaiki (A) leaves for another SA team', 'IceCrow leaves for another SA team'] },
-  o37: { transfers:['OCX releases the roster'], rumors:['Pekka leaves for RED', 'Rol (HC) leaves for another SA team', 'Murilek (A) leaves for another SA team', 'Kaiki (A) joins', 'The roster is signed by KEYD'] },
+  o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins', 'TBS signs the roster'] },
+  o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster'], rumors:['Kristian leaves for another SA team', 'Prozy joins', 'The roster is signed by KRÜ'] },
+  o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'Kaiki (A) leaves for another SA team', 'IceCrow leaves for another SA team', 'Redzin joins', 'Satisfyer joins'] },
+  o37: { transfers:['OCX releases the roster'], rumors:['Pekka leaves for RED', 'Rol (HC) leaves for another SA team', 'Murilek (A) leaves for another SA team', '8Viruss (A) joins', 'The roster is signed by KEYD'] },
   o38: { transfers:[], rumors:['Rei Do Fut leaves for a new SA team', 'Idk joins'] },
   o39: { transfers:[], rumors:['Todd leaves for a new SA team'] },
   o65: { transfers:['Daidote leaves and becomes F/A', 'Gian leaves and becomes F/A', 'Maxo joins', 'Navi joins'], rumors:[] },
