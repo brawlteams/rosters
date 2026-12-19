@@ -73,19 +73,28 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .tab-btn.logo img{
   display:block; height:var(--logo-h); width:auto;
   margin:calc(var(--trim) * -1) 0;
-  transform:translateY(calc(var(--nudge) * -1)) scale(var(--logo-scale, 1));
+  transform:translate(var(--logo-x-offset, 0px), calc(var(--nudge) * -1 + var(--logo-y-offset, 0px))) scale(var(--logo-scale, 1));
   filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9));
 }
-.tab-btn.logo[data-id="Challengers China"]{--nudge:-3px}
+.tab-btn.logo[data-id="Challengers China"]{--nudge:-3px;--logo-x-offset:.8px;--logo-y-offset:-.3px}
 .tab-btn.logo[data-id="Challengers Southern Europe"]{--nudge:1px}
 .tab-btn.logo[data-id="Challengers North America"]{--nudge:1px}
-.tab-btn.logo[data-id="Championship APAC"]{--nudge:-2px;--logo-scale:.88}
+.tab-btn.logo[data-id="Championship APAC"]{--nudge:-2px;--logo-scale:.88;--logo-x-offset:-.6px;--logo-y-offset:-.4px}
+.tab-btn.logo[data-id="Challengers APAC"],
+.tab-btn.logo[data-id="Challengers Japan"]{--logo-y-offset:.5px}
+.tab-btn.logo[data-id="Challengers Korea"]{--logo-x-offset:-.8px;--logo-y-offset:0px}
 .tab-btn.logo:hover{filter:brightness(1.2)}
 .tab-btn.logo:active{transform:scale(.95)}
 
 .tab-btn.logo.active{box-shadow:none; filter:drop-shadow(0 0 10px var(--c2)) drop-shadow(0 0 3px var(--c2))}
 .tab-btn.logo.off{filter:grayscale(1) brightness(.65)}
 .tab-btn.logo.off:hover{filter:grayscale(1) brightness(.65)}
+.tab-btn.logo[data-id="Championship North America"]:hover:not(.active):not(.off),
+.tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off){filter:none}
+.tab-btn.logo[data-id="Championship North America"] img,
+.tab-btn.logo[data-id="Challengers North America"] img{transition:filter .15s}
+.tab-btn.logo[data-id="Championship North America"]:hover:not(.active):not(.off) img,
+.tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off) img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) brightness(1.2)}
 .logo-ph{display:flex;align-items:center;justify-content:center;min-width:50px;height:50px;padding:0 6px;box-sizing:border-box;border:2px dashed rgba(0,0,0,.45);border-radius:6px;font-size:15px;-webkit-text-stroke:0;text-shadow:none;color:#000}
 
 /* toolbar */
@@ -2026,6 +2035,7 @@ function setActivePage(page){
   $('bracket-tab').classList.toggle('active', brackets);
   $('roster-tab').setAttribute('aria-selected', String(!brackets));
   $('bracket-tab').setAttribute('aria-selected', String(brackets));
+  saveViewState(brackets ? 'brackets' : 'roster');
   if(!brackets){
     render();
     fitOrgNames();
@@ -2035,6 +2045,25 @@ function setActivePage(page){
 }
 const KEY = 'brawlteams_v2';
 const SAVE_VERSION = 2;
+const VIEW_STATE_KEY = 'brawlteams_view_v1';
+function loadViewState(){
+  const defaults = { page:'roster', main:'All Regions', sub:'All' };
+  try{
+    const saved = JSON.parse(localStorage.getItem(VIEW_STATE_KEY) || 'null');
+    if(!saved || typeof saved !== 'object') return defaults;
+    const mainOptions = ['All Regions', ...Object.keys(REGIONS)];
+    const main = mainOptions.includes(saved.main) ? saved.main : defaults.main;
+    const subOptions = main === 'All Regions' ? ['All'] : ['All', ...REGIONS[main]];
+    return {
+      page: saved.page === 'brackets' ? 'brackets' : defaults.page,
+      main,
+      sub: subOptions.includes(saved.sub) ? saved.sub : 'All'
+    };
+  }catch(error){
+    console.warn('Unable to load saved page and league selection', error);
+    return defaults;
+  }
+}
 const DBK = { player:'players', staff:'staff', org:'orgs' };
 const STATUS_OPTIONS = [
   { id:'very-unlikely', label:'Very Unlikely' },
@@ -2073,7 +2102,15 @@ function sanitize(s){
 }
 const saved = load();
 let state = sanitize(saved && Array.isArray(saved.teams) ? saved : { teams: clone(OFFICIAL), n: 1 });
-let main = 'All Regions', sub = 'All', query = '', modalSort = 'region';
+const savedViewState = loadViewState();
+let main = savedViewState.main, sub = savedViewState.sub, query = '', modalSort = 'region';
+function saveViewState(page = document.body.classList.contains('brackets-active') ? 'brackets' : 'roster'){
+  try{
+    localStorage.setItem(VIEW_STATE_KEY, JSON.stringify({ page, main, sub }));
+  }catch(error){
+    console.warn('Unable to save page and league selection', error);
+  }
+}
 let ui = {};
 let m = null;
 let openEntityMenu = null;
@@ -3214,7 +3251,7 @@ function completeEntityMove(destinationTeamId, destinationKind, destinationIndex
 
 document.fonts.ready.then(() => { fitOrgNames(); fitPlayerNames(); });
 
-function render(){ renderTabs(); renderGrid(); }
+function render(){ saveViewState(); renderTabs(); renderGrid(); }
 function textOverflows(el){
   const r = document.createRange();
   r.selectNodeContents(el);
@@ -3946,7 +3983,7 @@ if(window.ResizeObserver){
   }).observe($('grid'));
 }
 updateNavButtons();
-setActivePage('rostermania');
+setActivePage(savedViewState.page);
 render();
 renderBracket();
 </script>
