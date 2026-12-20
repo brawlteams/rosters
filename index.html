@@ -90,11 +90,14 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .tab-btn.logo.off{filter:grayscale(1) brightness(.65)}
 .tab-btn.logo.off:hover{filter:grayscale(1) brightness(.65)}
 .tab-btn.logo[data-id="Championship North America"]:hover:not(.active):not(.off),
-.tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off){filter:none}
+.tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off),
+.tab-btn.logo[data-id="Challengers China"]:hover:not(.active):not(.off){filter:none}
 .tab-btn.logo[data-id="Championship North America"] img,
-.tab-btn.logo[data-id="Challengers North America"] img{transition:filter .15s}
+.tab-btn.logo[data-id="Challengers North America"] img,
+.tab-btn.logo[data-id="Challengers China"] img{transition:filter .15s}
 .tab-btn.logo[data-id="Championship North America"]:hover:not(.active):not(.off) img,
-.tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off) img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) brightness(1.2)}
+.tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off) img,
+.tab-btn.logo[data-id="Challengers China"]:hover:not(.active):not(.off) img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) brightness(1.2)}
 .logo-ph{display:flex;align-items:center;justify-content:center;min-width:50px;height:50px;padding:0 6px;box-sizing:border-box;border:2px dashed rgba(0,0,0,.45);border-radius:6px;font-size:15px;-webkit-text-stroke:0;text-shadow:none;color:#000}
 
 /* toolbar */
@@ -1589,7 +1592,7 @@ const DB = {
 
     sebas: {n:'Sebas', role:'HC', sub:'Championship APAC', cc:'CO', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as an analyst'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a head coach'}]},
     joaking: {n:'Joaking', role:'HC', sub:'Challengers South America West', cc:'AR', ach:[]},
-    lux: {n:'Lux', role:'A', sub:'Championship North America', cc:'AR', ach:[]},
+    lux: {n:'Lux', role:'A', sub:'Championship South America', cc:'AR', ach:[]},
     mariano: {n:'Mariano', role:'A', sub:'Championship South America', cc:'AR', ach:[]},
     trekking: {n:'Trekking', role:'A', sub:'Championship South America', cc:'AR', ach:[]},
     _8viruss: {n:'8Viruss', role:'A', sub:'Challengers Brazil', cc:'BR', ach:[]},
@@ -1605,6 +1608,7 @@ const DB = {
     paolo: {n:'Paolo', role:'A', sub:'Championship South America', cc:'PE', ach:[]},
     martins: {n:'Martins', role:'M', sub:'Challengers Brazil', cc:'BR', ach:[]},
     hipes: {n:'Hipes', role:'HC', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    godzera: {n:'Godzera', role:'M', sub:'Championship South America', cc:'BR', ach:[]},
 
     killer: {n:'Killer', role:'HC', sub:'Championship South America', cc:'GT', ach:[]},
     og: {n:'OG', role:'HC', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'OG earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}]},
@@ -1793,7 +1797,7 @@ const DB = {
   }
 };
 
-/* Official baseline rosters (o41, o69 empty) */
+/* Official baseline rosters (o69 empty) */
 const OFFICIAL = [
   {id:'o1', org:'zeta', sub:'Championship APAC',  players:['sitetampo', 'sizuku', 'batman'], staff:['mameshi', 'leightox', 'taro']},
   {id:'o2', org:'cr', sub:'Championship APAC',  players:['tensai', 'moya', 'milkreo'], staff:['relyh']},
@@ -1835,12 +1839,13 @@ const OFFICIAL = [
   {id:'o32', org:'red', sub:'Championship South America',  players:['mohtep', 'jubileu', 'cauebr'], staff:['alchemicalx']},
   {id:'o33', org:'loud', sub:'Championship South America',  players:['firecrow', 'edinho'], staff:['role', 'trekking']},
   {id:'o34', org:'', sub:'Championship South America',  players:['brabao', 'golden'], staff:[]},
-  {id:'o35', org:'', sub:'Championship South America',  players:['rhz', 'kristian'], staff:[]},
+  {id:'o35', org:'', sub:'Championship South America',  players:['rhz'], staff:[]},
   {id:'o36', org:'al', sub:'Championship South America',  players:['fire_murilo', 'icecrow', 'lipizin'], staff:['kaiki']},
   {id:'o37', org:'', sub:'Championship South America',  players:['pekka', 'derrp', 'doritos'], staff:['rol', 'murilek']},
-  {id:'o38', org:'ns', sub:'Championship South America',  players:['tufa', 'rei_do_fut', 'sennin'], staff:['diego']},
-  {id:'o39', org:'qqq', sub:'Championship South America',  players:['todd', 'b4st', 'deykon'], staff:[]},
+  {id:'o38', org:'ns', sub:'Championship South America',  players:['tufa', 'sennin'], staff:['diego']},
+  {id:'o39', org:'qqq', sub:'Championship South America',  players:['todd', 'b4st', 'deykon'], staff:['lux']},
   {id:'o40', org:'_67', sub:'Championship South America',  players:['bicho', 'gods', 'nubis'], staff:[]},
+  {id:'o41', org:'', sub:'Championship South America',  players:['kristian', 'rei_do_fut', 'magic'], staff:['godzera']},
   {id:'o65', org:'dro', sub:'Championship South America',  players:['daidote', 'gian', 'chinoo'], staff:['masof']},
   {id:'o66', org:'goats', sub:'Championship South America',  players:['fortistars', 'jonatas', 'mito'], staff:[]},
   {id:'o67', org:'sbd', sub:'Championship South America',  players:['mega_prime', 'luking', 'dex'], staff:[]},
@@ -1906,11 +1911,11 @@ const TRANSFER_INFO = {
   o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['AlchemicalX (HC) leaves for a new SA team', 'Jubileu leaves for BH', 'Bielz joins'] },
   o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Role (HC) leaves for BH', 'Lipizin joins', 'Acee (A) joins'] },
   o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins', 'Mariano (A) joins', 'The roster is signed by TSS'] },
-  o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster'], rumors:['Kristian leaves for QQQ', 'Prozy joins', 'IceCrow joins', 'Killer (HC) joins', 'Paolo (A) joins', 'The roster is signed by KRÜ'] },
+  o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster', 'Kristian leaves for a new SA team'], rumors:['Prozy joins', 'IceCrow joins', 'Killer (HC) joins', 'Paolo (A) joins', 'The roster is signed by KRÜ'] },
   o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'Kaiki (A) leaves for another SA team', 'IceCrow leaves for another SA team', 'Redzin joins', 'Satisfyer joins'] },
   o37: { transfers:['OCX releases the roster'], rumors:['Rol (HC) leaves for another SA team', 'Murilek (A) leaves for another SA team', '8Viruss (A) joins'] },
-  o38: { transfers:[], rumors:['Rei Do Fut leaves for a new SA team', 'Idk joins'] },
-  o39: { transfers:[], rumors:['Todd leaves for a new SA team', 'Kristian joins'] },
+  o38: { transfers:['Rei Do Fut leaves for a new SA team'], rumors:[ 'Idk joins'] },
+  o39: { transfers:['Lux (A) joins'], rumors:[] },
   o65: { transfers:['Benjaxx leaves for a new SA team', 'Chinoo joins', 'Masof (HC) joins'], rumors:[] },
   o68: { transfers:['Sterixx leaves and becomes F/A'], rumors:[] },
 
