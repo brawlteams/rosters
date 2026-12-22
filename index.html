@@ -86,18 +86,21 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .tab-btn.logo:hover{filter:brightness(1.2)}
 .tab-btn.logo:active{transform:scale(.95)}
 
-.tab-btn.logo.active{box-shadow:none; filter:drop-shadow(0 0 10px var(--c2)) drop-shadow(0 0 3px var(--c2))}
+.tab-btn.logo.active{z-index:1;box-shadow:none; filter:drop-shadow(0 0 10px var(--c2)) drop-shadow(0 0 3px var(--c2))}
 .tab-btn.logo.off{filter:grayscale(1) brightness(.65)}
 .tab-btn.logo.off:hover{filter:grayscale(1) brightness(.65)}
 .tab-btn.logo[data-id="Championship North America"]:hover:not(.active):not(.off),
 .tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off),
-.tab-btn.logo[data-id="Challengers China"]:hover:not(.active):not(.off){filter:none}
+.tab-btn.logo[data-id="Challengers China"]:hover:not(.active):not(.off),
+.tab-btn.logo[data-id="Championship APAC"]:hover:not(.active):not(.off){filter:none}
 .tab-btn.logo[data-id="Championship North America"] img,
 .tab-btn.logo[data-id="Challengers North America"] img,
-.tab-btn.logo[data-id="Challengers China"] img{transition:filter .15s}
+.tab-btn.logo[data-id="Challengers China"] img,
+.tab-btn.logo[data-id="Championship APAC"] img{transition:filter .15s}
 .tab-btn.logo[data-id="Championship North America"]:hover:not(.active):not(.off) img,
 .tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off) img,
-.tab-btn.logo[data-id="Challengers China"]:hover:not(.active):not(.off) img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) brightness(1.2)}
+.tab-btn.logo[data-id="Challengers China"]:hover:not(.active):not(.off) img,
+.tab-btn.logo[data-id="Championship APAC"]:hover:not(.active):not(.off) img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) brightness(1.2)}
 .logo-ph{display:flex;align-items:center;justify-content:center;min-width:50px;height:50px;padding:0 6px;box-sizing:border-box;border:2px dashed rgba(0,0,0,.45);border-radius:6px;font-size:15px;-webkit-text-stroke:0;text-shadow:none;color:#000}
 
 /* toolbar */
@@ -1589,6 +1592,7 @@ const DB = {
     masof: {n:'Masof', role:'HC', sub:'Championship South America', cc:'FR', ach:[]},
     ahmed: {n:'Ahmed', role:'A', sub:'Challengers EMEA', cc:'MA', ach:[]},
     dash: {n:'Dash', role:'HC', sub:'Challengers APAC', cc:'FR', ach:[]},
+    devgaz: {n:'DevGaz', role:'A', sub:'Challengers DACH', cc:'AT', ach:[]},
 
     sebas: {n:'Sebas', role:'HC', sub:'Championship APAC', cc:'CO', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as an analyst'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a head coach'}]},
     joaking: {n:'Joaking', role:'HC', sub:'Challengers South America West', cc:'AR', ach:[]},
@@ -1797,17 +1801,17 @@ const DB = {
   }
 };
 
-/* Official baseline rosters (nothing empty) */
+/* Official baseline rosters (current highest: o75; currently empty: nothing) */
 const OFFICIAL = [
   {id:'o1', org:'zeta', sub:'Championship APAC',  players:['sitetampo', 'sizuku', 'batman'], staff:['mameshi', 'leightox', 'taro']},
-  {id:'o2', org:'cr', sub:'Championship APAC',  players:['tensai', 'moya', 'milkreo'], staff:['relyh']},
+  {id:'o2', org:'cr', sub:'Championship APAC',  players:['tensai', 'moya'], staff:['relyh']},
   {id:'o3', org:'skc_ea', sub:'Championship APAC',  players:['kuru','ghost_t'], staff:[]},
   {id:'o4', org:'', sub:'Championship APAC',  players:['ryohei', 'yutapin', 'totoron'], staff:[]},
   {id:'o5', org:'fl', sub:'Championship APAC',  players:['achapi', 'ken_g', 'i_see'], staff:['lukluk23']},
   {id:'o6', org:'', sub:'Championship APAC',  players:['shigemyon', 'drake', 'nyades'], staff:[]},
   {id:'o7', org:'ins', sub:'Championship APAC',  players:['jene_azure', 'wahochi', 'koga'], staff:['xena']},
   {id:'o8', org:'fz', sub:'Championship APAC',  players:['toridesu','ferkel'], staff:[]},
-  {id:'o9', org:'', sub:'Championship APAC',  players:['melty', 'shu', 'levi'], staff:[]},
+  {id:'o9', org:'', sub:'Championship APAC',  players:['shu', 'levi'], staff:[]},
   {id:'o10', org:'axis', sub:'Championship APAC',  players:['menmi', 'yume'], staff:['nem']},
   {id:'o60', org:'nes', sub:'Championship APAC',  players:['geki', 'sunrise', 'nelu215'], staff:[]},
   {id:'o61', org:'flc', sub:'Championship APAC',  players:['sun','sourin', 'yukimll'], staff:[]},
@@ -1816,6 +1820,7 @@ const OFFICIAL = [
   {id:'o11', org:'', sub:'Challengers Korea',  players:['terry', 'gon', 'jake'], staff:['']},
   {id:'o13', org:'rntx', sub:'Challengers APAC',  players:['sergeant', 'x9jay', 'walkthrough'], staff:['stardragon']},
   {id:'o14', org:'slg', sub:'Challengers APAC',  players:['trashant', 'raw', 'ash_king'], staff:['spark']},
+  {id:'o74', org:'', sub:'Championship APAC',  players:['milkreo', 'melty', 'naipishu'], staff:['sebas']},
 
   {id:'o15', org:'fut', sub:'Championship EMEA',  players:['angelboy', 'guesti', 'nob'], staff:['ricky', 'mighty']},
   {id:'o16', org:'hmb', sub:'Championship EMEA',  players:['symantec', 'lukii', 'boss'], staff:['canaan', 'vid']},
@@ -1833,10 +1838,10 @@ const OFFICIAL = [
   {id:'o28', org:'', sub:'Challengers Southern Europe',  players:['rup'], staff:['domori', 'vxnkuu']},
   {id:'o64', org:'tgrb', sub:'Challengers France',  players:['gugu', 'tizzou', 'shawnn'], staff:[]},
   {id:'o29', org:'', sub:'Challengers Southern Europe',  players:['saint'], staff:['fedeilrobo']},
-  {id:'o30', org:'big_c', sub:'Challengers DACH',  players:['arthur'], staff:['inso', 'plantyse', 'auge']},
+  {id:'o30', org:'', sub:'Challengers DACH',  players:['arthur', 'cracky', 'jason_3'], staff:['lotus','devgaz']},
 
   {id:'o31', org:'bh', sub:'Championship South America',  players:['wesley'], staff:[]},
-  {id:'o32', org:'red', sub:'Championship South America',  players:['mohtep', 'jubileu', 'cauebr'], staff:['alchemicalx']},
+  {id:'o32', org:'red', sub:'Championship South America',  players:['mohtep', 'jubileu', 'cauebr'], staff:[]},
   {id:'o33', org:'loud', sub:'Championship South America',  players:['firecrow', 'edinho'], staff:['role', 'trekking']},
   {id:'o34', org:'', sub:'Championship South America',  players:['brabao', 'golden'], staff:[]},
   {id:'o35', org:'', sub:'Championship South America',  players:['rhz'], staff:[]},
@@ -1850,6 +1855,7 @@ const OFFICIAL = [
   {id:'o66', org:'goats', sub:'Championship South America',  players:['fortistars', 'jonatas', 'mito'], staff:[]},
   {id:'o67', org:'sbd', sub:'Championship South America',  players:['mega_prime', 'luking', 'dex'], staff:[]},
   {id:'o68', org:'mcqt', sub:'Championship South America',  players:['br_rqcrow', 'phz'], staff:[]},
+  {id:'o75', org:'', sub:'Championship South America',  players:['portox', 'meliodas', 'tilo'], staff:['alchemicalx', 'nic']},
 
   {id:'o42', org:'trb', sub:'Championship North America',  players:['rbm', 'diegogamer', 'duckie'], staff:['roledu', 'zhar']},
   {id:'o43', org:'te', sub:'Championship North America',  players:['snoiy', 'memxn', 'doin'], staff:['kapi', 'inso', 'quinaia']},
@@ -1878,39 +1884,38 @@ const OFFICIAL = [
 ];
 
 const TRANSFER_INFO = {
-  o1: { transfers:[], rumors:['Batman leaves for a new EA team', 'Mameshi (HC) leaves', 'TARO (M) leaves', 'Ghost T joins'] },
-  o2: { transfers:[], rumors:['Milkreo leaves for a new EA team', 'Levi joins'] },
+  o1: { transfers:[], rumors:['Batman leaves for a new APAC team', 'Mameshi (HC) leaves', 'TARO (M) leaves', 'Ghost T joins'] },
+  o2: { transfers:['Milkreo remains under contract with CR, but leaves for a new APAC roster'], rumors:['Levi joins'] },
   o3: { transfers:['Naipishu leaves and becomes F/A', 'Sebas (HC) leaves and becomes F/A'], rumors:['SKC EA releases the roster','Ghost T leaves for ZETA', 'Ryohei joins', 'I see joins', 'The roster is acquired by VL'] },
-  o4: { transfers:['RVL releases the roster'], rumors:['Totoron leaves for another EA team', 'Ryohei leaves for SKC EA'] },
-  o5: { transfers:[], rumors:['I see leaves for SKC EA', 'Achapi leaves for another EA team', 'Ken-G leaves for another EA team'] },
-  o6: { transfers:['IGM releases the roster'], rumors:['Shigemyon leaves for another EA team'] },
-  o7: { transfers:[], rumors:['Jene Azure leaves for another EA team', 'Ferkel joins'] },
+  o4: { transfers:['RVL releases the roster'], rumors:['Totoron leaves for another APAC team', 'Ryohei leaves for SKC EA'] },
+  o5: { transfers:[], rumors:['I see leaves for SKC EA', 'Achapi leaves for another APAC team', 'Ken-G leaves for another APAC team'] },
+  o6: { transfers:['IGM releases the roster'], rumors:['Shigemyon leaves for another APAC team'] },
+  o7: { transfers:[], rumors:['Jene Azure leaves for another APAC team', 'Ferkel joins'] },
   o8: { transfers:['Danshari leaves and becomes F/A'], rumors:['Danshari joins back', 'Ferkel leaves for INS'] },
-  o9: { transfers:['RC releases the roster'], rumors:['Levi leaves for CR', 'Shu leaves for a new EA team'] },
+  o9: { transfers:['RC releases the roster', 'Melty leaves for a new APAC team'], rumors:['Levi leaves for CR', 'Shu leaves for a new APAC team'] },
   o10: { transfers:['Terry leaves and becomes F/A'], rumors:[] },
   o11: { transfers:['Behappy leaves and becomes F/A', 'Ilpae07 (A) leaves and becomes F/A', 'WWL releases the roster', 'Terry joins'], rumors:['The roster is signed by RVL'] },
-  o13: { transfers:[], rumors:['X9Jay leaves and retires', 'Sergeant leaves for an EA or EMEA team'] },
+  o13: { transfers:[], rumors:['X9Jay leaves and retires', 'Sergeant leaves for an APAC or EMEA team'] },
   o14: { transfers:[], rumors:['Ash King leaves', 'Spark (HC) leaves for another team', 'SLG releases the roster'] },
   
   o15: { transfers:[], rumors:['Ricky (A) leaves for another team'] },
   o16: { transfers:[], rumors:['Symantec leaves for another EMEA team', 'Canaan (HC) leaves', 'Vid (A) leaves for another EMEA team', 'Joker joins', 'The roster is acquired by SK'] },
-  o17: { transfers:[], rumors:['Joker leaves for HMB', 'DaaNTz (HC) leaves for another EMEA team'] },
+  o17: { transfers:[], rumors:['Joker leaves for HMB', 'DaaNTz (HC) leaves for another EMEA team', 'Natrix joins'] },
   o18: { transfers:['Bashira (A) leaves and becomes F/A'], rumors:['Jus leaves for another EMEA team', 'Dorian (HC) leaves for another EMEA team', 'Kiwii (A) leaves for another EMEA team', 'Ope joins', 'The roster is aquired by FKS/SK'] },
   o19: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['Subeme leaves and retires', 'IKaoss is undecided whether to stay or leave for another EMEA team ', 'Marco leaves for another EMEA team', 'XCasta (HC) leaves for another team', 'Sergeant  joins', 'Coverz joins'] },
   o20: { transfers:['NAVI releases the roster'], rumors:['Acee (A) leaves for another team', 'The roster is signed again by NAVI'] },
-  o21: { transfers:['Treymi29 (A) leaves and becomes F/A', 'Lollo (M) leaves and becomes F/A'], rumors:['LeNain, Dompe and Nes split up','Yoko joins'] },
-  o22: { transfers:[], rumors:['Melih leaves for a new EMEA team', 'Salty leaves for another EMEA team','Dede leaves for another EMEA team', 'Inso (HC) leaves for another EMEA team', 'Plantyse (A) leaves for another EMEA team'] },
+  o21: { transfers:['Treymi29 (A) leaves and becomes F/A', 'Lollo (M) leaves and becomes F/A'], rumors:['Dompe leaves for BIG'] },
+  o22: { transfers:[], rumors:['Dede leaves for another EMEA team', 'Inso (HC) leaves for another team', 'Plantyse (A) leaves for another EMEA team', 'Dompe joins'] },
   o23: { transfers:['Ray092 leaves and becomes F/A'], rumors:['Ray092 joins back'] },
   o24: { transfers:['FNRS releases the roster'], rumors:['Ciro, Gordon and Tex split up'] },
-  o25: { transfers:[], rumors:['Natrix leaves for a new EMEA team', 'Ciro joins'] },
+  o25: { transfers:[], rumors:['Natrix leaves for TTM', 'Ciro joins'] },
   o27: { transfers:['OscarDC (A) leaves and retires'], rumors:['Ope leaves for another team', 'Yoko leaves for another EMEA team', 'Symantec joins', 'SK aquires the HMB/NOVO roster'] },
   o28: { transfers:['TLF releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A', 'Zoulan leaves to play for a new NA team'], rumors:[] },
   o29: { transfers:['SXS releases the roster', 'Lucas leaves and becomes F/A','Biso leaves and becomes F/A', 'Bashira (A) leaves and becomes F/A'], rumors:[] },
-  o30: { transfers:['Decaii leaves and becomes F/A', 'Unlucky leaves and becomes F/A'], rumors:['Arthur, Inso (HC), Plantyse (A) and Auge (M) split up'] },
 
   o31: { transfers:['Killer (HC) leaves and becomes F/A', 'Prozy leaves and becomes F/A', 'Portox leaves and becomes F/A', 'Paolo (A) leaves and becomes F/A'], rumors:['Jubileu joins', 'KaioDog joins','Role (HC) joins'] },
-  o32: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['AlchemicalX (HC) leaves for a new SA team', 'Jubileu leaves for BH', 'Bielz joins'] },
-  o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Role (HC) leaves for BH', 'Lipizin joins', 'Acee (A) joins'] },
+  o32: { transfers:['Peri (A) leaves and becomes F/A', 'AlchemicalX (HC) leaves for a new SA team'], rumors:['Jubileu leaves for BH', 'Bielz joins'] },
+  o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Role (HC) leaves for BH', 'Lipizin joins', 'Acee (A) joins', 'Trekking (A) switches from analyst to head coach'] },
   o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins', 'Mariano (A) joins', 'The roster is signed by TSS'] },
   o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster', 'Kristian leaves for a new SA team'], rumors:['Prozy joins', 'IceCrow joins', 'Killer (HC) joins', 'Paolo (A) joins', 'The roster is signed by KRÜ'] },
   o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'Kaiki (A) leaves for another SA team', 'IceCrow leaves for another SA team', 'Redzin joins', 'Satisfyer joins'] },
@@ -1923,7 +1928,7 @@ const TRANSFER_INFO = {
   o42: { transfers:['Lxffy leaves and becomes F/A', 'Sugus (A) leaves and becomes F/A', 'Duckie remains under contract with VTC, but joins the TRB roster', 'Zhar (M) joins'], rumors:['TRB releases the roster'] },
   o43: { transfers:['Lexus (M) leaves and becomes F/A', 'Inso (AC) joins'], rumors:['TE releases the roster', 'The roster is acquired by LEV'] },
   o44: { transfers:['Bobby leaves and retires','KDS releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another team', 'Sans leaves for another NA team'] },
-  o45: { transfers:['Drizz (A) leaves and becomes F/A', 'Belal leaves for a new NA team', 'Duckie remains under contract with VTC, but leaves for the TRB roster'], rumors:['Ezlivi leaves and retires', 'Vegeta joins', 'Lotus (HC) leaves for a new NA team', 'Zoulan joins'] },
+  o45: { transfers:['Drizz (A) leaves and becomes F/A', 'Belal leaves for a new NA team', 'Duckie remains under contract with VTC, but leaves for the TRB roster'], rumors:['Ezlivi leaves and retires', 'Vegeta joins', 'Lotus (HC) leaves for a new team', 'Zoulan joins'] },
   o46: { transfers:['Rafiki leaves and becomes F/A', 'ToxicAsher joins', 'CosmicDoughnut (HC) joins'], rumors:[] },
   o49: { transfers:['AMN releases the roster', 'Tacos leaves and becomes F/A', 'Vegeta leaves for a new NA team'], rumors:['Sans joins'] },
   o50: { transfers:['David leaves and becomes F/A'], rumors:[] },
