@@ -211,6 +211,7 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .nm{text-align:left;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .flag{flex:0 0 auto;font-size:18px;line-height:1}
 img.flag{display:inline-block;height:13px;width:auto;flex:0 0 auto;vertical-align:middle;background:none;border:1px solid #555;border-radius:2px;box-sizing:content-box}.add-slot{box-sizing:border-box;min-height:44px;background:rgba(255,255,255,.06);color:#bbb;border:2px dashed rgba(255,255,255,.25);border-radius:8px;font-size:16px;padding:8px;text-align:left}
+img.flag.flag-np{border:0;border-radius:0;filter:drop-shadow(0 0 1px #777)}
 .add-slot:hover{border-color:#ffcc00;color:#ffcc00;filter:brightness(1.25)}
 .add-org{margin:2px auto 0;font-size:13px;padding:4px 10px}
 .del{font-size:16px}
@@ -230,6 +231,8 @@ body.no-fx .team-card .row .ach-list{transition:none!important}
 .row-grip:active{cursor:grabbing}
 .row-grip.dragging-source{opacity:.25}
 .row-grip-drag-ghost{position:fixed;z-index:2000;pointer-events:none;opacity:.95}
+html.entity-pointer-drag,html.entity-pointer-drag *{user-select:none!important;-webkit-user-select:none!important}
+.team-card .team-header .row-grip.drag-target{outline:2px dashed #ffcc00;outline-offset:4px}
 .row.status-very-unlikely{background:rgba(220,72,78,.30);border-bottom-color:rgba(231,112,117,.56)}
 .row.status-unlikely{background:rgba(224,150,76,.24);border-bottom-color:rgba(224,150,76,.45)}
 .row.status-unknown{background:rgba(163,123,218,.24);border-bottom-color:rgba(163,123,218,.45)}
@@ -431,7 +434,7 @@ button.ach.has-img:hover{border-color:#ffcc00}
 }
 
 @font-face{font-family:'Lilita One';src:url('lilita-one-v17-latin-regular.woff2') format('woff2');font-display:swap}
-.export-sheet .export-card{box-sizing:border-box;width:348px;flex:0 0 348px}
+.export-sheet .export-card{box-sizing:border-box;width:348px;flex:0 0 348px;background-clip:padding-box}
 
 @media (hover:none),(pointer:coarse){
   .hamburger,.nav-btn{width:34px;height:34px;top:8px;border-width:2.5px;border-radius:8px;box-shadow:0 2px 0 #000}
@@ -1110,7 +1113,49 @@ const DB = {
     skarjos: {n:'SkarjOS', sub:'Challengers APAC', cc:'AU', ach:[]}, 
     fatbear: {n:'FatBear', sub:'Challengers APAC', cc:'HK', ach:[]},
     cymort: {n:'Cymort', sub:'Challengers APAC', cc:'HK', ach:[]},
-    prodigy: {n:'Prodigy', sub:'Challengers APAC', cc:'HK', ach:[]},
+    prodigy: {n:'Prodigy', sub:'Challengers APAC', cc:'TW', ach:[]},
+    water: {n:'Water', sub:'Championship APAC', cc:'HK', ach:[]},
+    rennosuke: {n:'Rennosuke', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    telpny: {n:'Telpny', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    greentea: {n:'GreenTea', sub:'Challengers China', cc:'CN', ach:[]}, 
+    一城烟雨一楼台: {n:'一城烟雨一楼台', sub:'Challengers China', cc:'CN', ach:[]}, 
+    yamasukes: {n:'Yamasukes', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    tessar: {n:'Tessar', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    human: {n:'Human', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    veti: {n:'Veti', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    owlcat: {n:'owlcat', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    rin: {n:'Rin', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    shabani: {n:'SHABANI', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    marin: {n:'Marin', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    arabashi: {n:'Arabashi', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    nabi: {n:'Nabi', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    zack: {n:'Zack', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    chuu: {n:'Chuu', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    itoshi_sae: {n:'Itoshi Sae', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    lov3: {n:'LOV3', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    wangmeshi: {n:'Wangmeshi', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    lastluv: {n:'Lastluv', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    neolusin: {n:'Neolusin', sub:'Challengers APAC', cc:'TW', ach:[]}, 
+    re_set: {n:'RE:SET', sub:'Challengers APAC', cc:'HK', ach:[]}, 
+    crong: {n:'Crong', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    plsniper: {n:'PLsniper', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    nyx: {n:'Nyx', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    raphael: {n:'Raphael', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    lemon: {n:'Lemon', sub:'Challengers China', cc:'CN', ach:[]}, 
+    _1004: {n:'1004', sub:'Challengers China', cc:'CN', ach:[]}, 
+    aa: {n:'AA', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    analy: {n:'Analy', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    bbange: {n:'BBangE', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    nem: {n:'Nem', sub:'Challengers Japan', cc:'JP', ach:[]}, 
+    tiger_kong: {n:'Tiger Kong', sub:'Challengers APAC', cc:'TW', ach:[]}, 
+    daenku: {n:'Daenku', sub:'Challengers Korea', cc:'KR', ach:[]}, 
+    kaden83: {n:'Kaden83', sub:'Challengers APAC', cc:'AU', ach:[]}, 
+    dot: {n:'Dot', sub:'Challengers APAC', cc:'AU', ach:[]}, 
+    victor: {n:'Victor', sub:'Challengers APAC', cc:'BD', ach:[]}, 
+    cyanide: {n:'Cyanide', sub:'Challengers APAC', cc:'NP', ach:[]}, 
+    brajesh: {n:'Brajesh', sub:'Challengers APAC', cc:'NP', ach:[]}, 
+    bearbear: {n:'Bearbear', sub:'Challengers APAC', cc:'PH', ach:[]}, 
+    chovy: {n:'Chovy', sub:'Challengers Korea', cc:'KR', ach:[]}, 
 
     angelboy: {n:'Angelboy', sub:'Championship EMEA', cc:'UA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Angelboy earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Angelboy earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]}, 
     guesti: {n:'Guesti', sub:'Championship EMEA', cc:'UA', ach:[]},
@@ -1183,7 +1228,7 @@ const DB = {
     rema: {n:'ReMa', sub:'Championship EMEA', cc:'RS', ach:[]},
     agachi: {n:'Agachi', sub:'Challengers EMEA', cc:'RO', ach:[]},
     mebius: {n:'Mebius', sub:'Challengers EMEA', cc:'UA', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Mebius earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}]},
-    xeno: {n:'Xeno', sub:'Challengers EMEA', cc:'UA', ach:[]},
+    xenoxz: {n:'Xenoxz', sub:'Challengers EMEA', cc:'UA', ach:[]},
     fade_2: {n:'Fade', sub:'Challengers EMEA', cc:'UA', ach:[]},
     jyro: {n:'Jyro', sub:'Challengers EMEA', cc:'UA', ach:[]},
     silent: {n:'Silent', sub:'Challengers EMEA', cc:'UA', ach:[]},
@@ -1261,7 +1306,113 @@ const DB = {
     stoprob: {n:'StopRob', sub:'Challengers EMEA', cc:'RU', ach:[]},
     bbgs: {n:'BBgs', sub:'Challengers EMEA', cc:'RU', ach:[]},
     canaan: {n:'Canaan', sub:'Championship EMEA', cc:'GB', ach:[{logo:'img/tournaments/wf2024.png', event:'World Finals 2024', t:'Canaan won the World Finals 2024 in Helsinki🇫🇮 as a head coach'}, {logo:'img/tournaments/bc2025.png', event:'Brawl Cup 2025', t:'Canaan won the Brawl Cup 2025 in Dallas🇺🇸 as a head coach'}, {logo:'img/tournaments/bc2026.png', event:'Brawl Cup 2026', t:'Canaan won the Brawl Cup 2026 in Berlin🇩🇪 as a head coach'}]},
-    alexone: {n:'AleXone', sub:'Challengers EMEA', cc:'RO', ach:[]},
+    alexone: {n:'AleXone', sub:'Challengers EMEA', cc:'IT', ach:[]},
+    seba: {n:'Seba', sub:'Challengers EMEA', cc:'PL', ach:[]},
+    mrt: {n:'Mrt', sub:'Challengers EMEA', cc:'TR', ach:[]},
+    yoichi: {n:'Yoichi', sub:'Challengers EMEA', cc:'TR', ach:[]},
+    gaming_guru: {n:'Gaming guru', sub:'Challengers DACH', cc:'CH', ach:[]},
+    kanyeeast: {n:'KanyeEast', sub:'Challengers EMEA', cc:'PL', ach:[]},
+    ondy: {n:'Ondy', sub:'Challengers EMEA', cc:'CZ', ach:[]},
+    suffo: {n:'Suffo', sub:'Challengers EMEA', cc:'GB', ach:[]},
+    swarm_2: {n:'Swarm', sub:'Challengers EMEA', cc:'RO', ach:[]},
+    neroxx: {n:'Neroxx', sub:'Challengers France', cc:'FR', ach:[]},
+    gripzz: {n:'Gripzz', sub:'Challengers France', cc:'FR', ach:[]},
+    elox: {n:'Elox', sub:'Challengers France', cc:'FR', ach:[]},
+    sweetluigi: {n:'SweetLuigi', sub:'Challengers France', cc:'FR', ach:[]},
+    anton: {n:'Anton', sub:'Challengers EMEA', cc:'FI', ach:[]},
+    paapi: {n:'Paapi', sub:'Challengers EMEA', cc:'FI', ach:[]},
+    fraax: {n:'Fraax', sub:'Challengers Southern Europe', cc:'IT', ach:[]},
+    wind: {n:'Wind', sub:'Challengers France', cc:'FR', ach:[]},
+    a_polocreed: {n:'A_polocreed', sub:'Challengers France', cc:'FR', ach:[]},
+    susiguy: {n:'SusiGuy', sub:'Challengers EMEA', cc:'RS', ach:[]},
+    mare: {n:'MaRe', sub:'Challengers EMEA', cc:'RS', ach:[]},
+    mimit: {n:'Mimit', sub:'Challengers Southern Europe', cc:'IT', ach:[]},
+    mantasdabs: {n:'MantasDabs', sub:'Challengers EMEA', cc:'LT', ach:[]},
+    arka: {n:'Arka', sub:'Challengers France', cc:'FR', ach:[]},
+    gonaaal: {n:'Gonaaal', sub:'Challengers France', cc:'FR', ach:[]},
+    poun: {n:'Poun', sub:'Challengers France', cc:'FR', ach:[]},
+    geejay: {n:'GeeJay', sub:'Challengers EMEA', cc:'KR', ach:[]},
+    gordon_2: {n:'Gordon', sub:'Challengers EMEA', cc:'IL', ach:[]},
+    adriano: {n:'Adriano', sub:'Challengers EMEA', cc:'RU', ach:[]},
+    kylie: {n:'Kylie', sub:'Challengers DACH', cc:'DE', ach:[]},
+    vsweazy: {n:'VSwEaZy', sub:'Challengers DACH', cc:'NG', ach:[]},
+    movess: {n:'Movess', sub:'Challengers DACH', cc:'DE', ach:[]},
+    flow: {n:'Flow', sub:'Challengers DACH', cc:'DE', ach:[]},
+    spocki: {n:'Spocki', sub:'Challengers DACH', cc:'DE', ach:[]},
+    abdzz: {n:'Abdzz', sub:'Challengers Southern Europe', cc:'ES', ach:[]},
+    gargas: {n:'Gargas', sub:'Challengers EMEA', cc:'NO', ach:[]},
+    magga: {n:'Magga', sub:'Challengers DACH', cc:'DE', ach:[]},
+    deezent: {n:'Deezent', sub:'Challengers EMEA', cc:'UA', ach:[]},
+    nick: {n:'Nick', sub:'Challengers DACH', cc:'DE', ach:[]},
+    smoufo: {n:'Smoufo', sub:'Challengers France', cc:'FR', ach:[]},
+    snk_2: {n:'Snk', sub:'Challengers EMEA', cc:'UA', ach:[]},
+    auka: {n:'AuKa', sub:'Challengers EMEA', cc:'KZ', ach:[]},
+    kusosha: {n:'Kusosha', sub:'Challengers EMEA', cc:'KZ', ach:[]},
+    lerroy: {n:'Lerroy', sub:'Challengers EMEA', cc:'KZ', ach:[]},
+    lxo: {n:'Lxo', sub:'Challengers DACH', cc:'DE', ach:[]},
+    escxnor: {n:'Escxnor', sub:'Challengers EMEA', cc:'TR', ach:[]},
+    sxjic: {n:'Sxjic', sub:'Challengers EMEA', cc:'RS', ach:[]},
+    moha21: {n:'Moha21', sub:'Challengers France', cc:'BE', ach:[]},
+    cxssmo: {n:'Cxssmo', sub:'Challengers DACH', cc:'DE', ach:[]},
+    fxsion: {n:'Fxsion', sub:'Challengers DACH', cc:'DE', ach:[]},
+    adriuber: {n:'Adriuber', sub:'Challengers Southern Europe', cc:'ES', ach:[]},
+    fanta: {n:'Fanta', sub:'Challengers Southern Europe', cc:'ES', ach:[]},
+    patata: {n:'Patata', sub:'Challengers Southern Europe', cc:'ES', ach:[]},
+    hazzah: {n:'Hazzah', sub:'Challengers EMEA', cc:'GB', ach:[]},
+    kyoru: {n:'Kyoru', sub:'Challengers EMEA', cc:'RS', ach:[]},
+    matys: {n:'Matys', sub:'Challengers EMEA', cc:'CZ', ach:[]},
+    neptun: {n:'Neptun', sub:'Challengers EMEA', cc:'CZ', ach:[]},
+    pika_2: {n:'Pika', sub:'Challengers EMEA', cc:'CZ', ach:[]},
+    madper: {n:'Madper', sub:'Challengers EMEA', cc:'UA', ach:[]},
+    zaiko: {n:'Zaiko', sub:'Challengers France', cc:'FR', ach:[]},
+    sadba: {n:'Sadba', sub:'Challengers France', cc:'BE', ach:[]},
+    shibama: {n:'Shibama', sub:'Challengers Southern Europe', cc:'IT', ach:[]},
+    bougy: {n:'Bougy', sub:'Challengers France', cc:'FR', ach:[]},
+    sebylosul: {n:'Sebylosul', sub:'Challengers EMEA', cc:'RO', ach:[]},
+    dani: {n:'DaNi', sub:'Challengers Southern Europe', cc:'IT', ach:[]},
+    biluux: {n:'Biluux', sub:'Challengers France', cc:'FR', ach:[]},
+    nibaz: {n:'Nibaz', sub:'Challengers EMEA', cc:'FI', ach:[]},
+    quaaby: {n:'Quaaby', sub:'Challengers France', cc:'FR', ach:[]},
+    extrigotin: {n:'Extrigotin', sub:'Challengers EMEA', cc:'BG', ach:[]},
+    f3loxx: {n:'F3loxx', sub:'Challengers France', cc:'FR', ach:[]},
+    zeno: {n:'Zeno', sub:'Challengers DACH', cc:'DE', ach:[]},
+    flourezz: {n:'Flourezz', sub:'Challengers EMEA', cc:'KG', ach:[]},
+    the_meg: {n:'The Meg', sub:'Challengers EMEA', cc:'SE', ach:[]},
+    hegwigZzz: {n:'HegwigZzz', sub:'Challengers EMEA', cc:'AZ', ach:[]},
+    lobb: {n:'Lobb', sub:'Challengers EMEA', cc:'NO', ach:[]},
+    ohad: {n:'Ohad', sub:'Challengers EMEA', cc:'IL', ach:[]},
+    theo_peske: {n:'Theo Peske', sub:'Challengers EMEA', cc:'GR', ach:[]},
+    oren_gottlieb: {n:'Oren_gottlieb', sub:'Challengers EMEA', cc:'IL', ach:[]},
+    jonzki: {n:'Jonzki', sub:'Challengers EMEA', cc:'FI', ach:[]},
+    waterflame: {n:'WaterFlame', sub:'Challengers EMEA', cc:'NO', ach:[]},
+    gogeta: {n:'Gogeta', sub:'Challengers EMEA', cc:'EG', ach:[]},
+    danone: {n:'Danone', sub:'Challengers EMEA', cc:'KZ', ach:[]},
+    habibi: {n:'Habibi', sub:'Challengers EMEA', cc:'LU', ach:[]},
+    edui: {n:'Edui', sub:'Challengers EMEA', cc:'LU', ach:[]},
+    mistert: {n:'MisterT', sub:'Challengers EMEA', cc:'NL', ach:[]},
+    thijs_lollypop: {n:'Thijs_Lollypop', sub:'Challengers EMEA', cc:'NL', ach:[]},
+    ruben: {n:'Ruben', sub:'Challengers EMEA', cc:'NL', ach:[]},
+    mago: {n:'Mago', sub:'Challengers DACH', cc:'AT', ach:[]},
+    thes1: {n:'TheS1', sub:'Challengers DACH', cc:'AT', ach:[]},
+    alex_2: {n:'AleX', sub:'Challengers France', cc:'BE', ach:[]},
+    nono: {n:'NoNo', sub:'Challengers France', cc:'BE', ach:[]},
+    xiaku: {n:'Xiaku', sub:'Challengers EMEA', cc:'CZ', ach:[]},
+    musti: {n:'Musti', sub:'Challengers EMEA', cc:'HR', ach:[]},
+    akki: {n:'Akki', sub:'Challengers EMEA', cc:'FI', ach:[]},
+    goga: {n:'Goga', sub:'Challengers EMEA', cc:'GE', ach:[]},
+    kenaz: {n:'Kenaz', sub:'Challengers EMEA', cc:'KZ', ach:[]},
+    dasty: {n:'Dasty', sub:'Challengers EMEA', cc:'KZ', ach:[]},
+    ganfanya: {n:'Ganfanya', sub:'Challengers EMEA', cc:'KZ', ach:[]},
+    sterling: {n:'Sterling', sub:'Challengers EMEA', cc:'KZ', ach:[]},
+    mrkek: {n:'MrKek', sub:'Challengers EMEA', cc:'LV', ach:[]},
+    calendar: {n:'Calendar', sub:'Challengers EMEA', cc:'MD', ach:[]},
+    muted: {n:'Muted', sub:'Challengers EMEA', cc:'MD', ach:[]},
+    pola1x: {n:'Pola1x', sub:'Challengers Southern Europe', cc:'PT', ach:[]},
+    _477_elite: {n:'477 elite', sub:'Challengers EMEA', cc:'SE', ach:[]},
+    kurai: {n:'Kurai', sub:'Challengers DACH', cc:'CH', ach:[]},
+    armo: {n:'Armo', sub:'Challengers DACH', cc:'CH', ach:[]},
+    marcoh: {n:'Marcoh', sub:'Challengers EMEA', cc:'TR', ach:[]},
+    ardakeskin: {n:'Ardakeskin', sub:'Challengers EMEA', cc:'TR', ach:[]},
 
     prozy: {n:'Prozy', sub:'Championship South America', cc:'PE', ach:[]},
     portox: {n:'Portox', sub:'Championship South America', cc:'AR', ach:[]},
@@ -1356,6 +1507,33 @@ const DB = {
     navi: {n:'Navi', sub:'Challengers South America West', cc:'AR', ach:[]},
     idk: {n:'Idk', sub:'Championship South America', cc:'BR', ach:[]},
     chinoo: {n:'Chinoo', sub:'Championship South America', cc:'AR', ach:[]},
+    neutz: {n:'Neutz', sub:'Challengers South America West', cc:'BO', ach:[]},
+    max: {n:'Max', sub:'Challengers South America West', cc:'CL', ach:[]},
+    nacho: {n:'Nacho', sub:'Challengers South America West', cc:'BO', ach:[]},
+    murilek: {n:'Murilek', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    _8viruss: {n:'8Viruss', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    brenin: {n:'Brenin', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    ninguem_sabe: {n:'Ninguem Sabe', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    denner: {n:'Denner', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    coper: {n:'Coper', sub:'Challengers South America West', cc:'PE', ach:[]},
+    pxnchoo: {n:'Pxnchoo', sub:'Challengers South America West', cc:'PE', ach:[]},
+    leo: {n:'Leo', sub:'Challengers South America West', cc:'AR', ach:[]},
+    pxncho: {n:'Pxncho', sub:'Challengers South America West', cc:'CL', ach:[]},
+    nouthz: {n:'Nouthz', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    luliv: {n:'Luliv', sub:'Challengers South America West', cc:'BO', ach:[]},
+    nexus: {n:'Nexus', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    crocyzin: {n:'Crocyzin', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    flak: {n:'Flak', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    lipegod: {n:'LipeGod', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    neffex: {n:'Neffex', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    yama: {n:'Yama', sub:'Challengers Brazil', cc:'BR', ach:[]},
+    christian: {n:'Christian', sub:'Challengers South America West', cc:'CO', ach:[]},
+    lito: {n:'Lito', sub:'Challengers South America West', cc:'CO', ach:[]},
+    keng: {n:'Keng', sub:'Challengers South America West', cc:'PE', ach:[]},
+    vodka: {n:'Vodka', sub:'Challengers South America West', cc:'UY', ach:[]},
+    shuriken: {n:'Shuriken', sub:'Challengers South America West', cc:'UY', ach:[]},
+    nex_0712: {n:'Nex_0712', sub:'Challengers South America West', cc:'VE', ach:[]},
+    ins: {n:'INS', sub:'Challengers South America West', cc:'VE', ach:[]},
 
     rbm: {n:'RBM', sub:'Championship North America', cc:'MX', ach:[]},
     lxffy: {n:'Lxffy', sub:'Championship North America', cc:'PR', ach:[]},
@@ -1438,6 +1616,89 @@ const DB = {
     cori: {n:'Cori', sub:'Challengers North America', cc:'CA', ach:[]},
     sadtaxi: {n:'SadTaxi', sub:'Championship North America', cc:'US', ach:[]},
     optical: {n:'Optical', sub:'Championship North America', cc:'US', ach:[]},
+    git_gud_lol: {n:'Git gud Lol', sub:'Challengers North America', cc:'US', ach:[]},
+    swarm: {n:'Swarm', sub:'Challengers North America', cc:'MX', ach:[]},
+    saimon: {n:'Saimon', sub:'Challengers North America', cc:'AX', ach:[]},
+    henry: {n:'Henry', sub:'Challengers North America', cc:'CR', ach:[]},
+    mayito: {n:'Mayito', sub:'Challengers North America', cc:'US', ach:[]},
+    quantumphysi: {n:'QuantumPhysi', sub:'Challengers North America', cc:'GT', ach:[]},
+    marcelo: {n:'Marcelo', sub:'Challengers North America', cc:'US', ach:[]},
+    inooby: {n:'INOOBY', sub:'Challengers North America', cc:'US', ach:[]},
+    josh: {n:'Josh', sub:'Challengers North America', cc:'US', ach:[]},
+    mayhem: {n:'Mayhem', sub:'Challengers North America', cc:'TR', ach:[]},
+    pomme_de_terre: {n:'Pomme de terre', sub:'Challengers North America', cc:'FR', ach:[]},
+    ale: {n:'Ale', sub:'Challengers North America', cc:'VE', ach:[]},
+    panke: {n:'Panke', sub:'Challengers North America', cc:'US', ach:[]},
+    ra3he: {n:'Ra3he', sub:'Challengers North America', cc:'US', ach:[]},
+    mr_lapraski: {n:'Mr.Lapraski', sub:'Challengers North America', cc:'US', ach:[]},
+    seajay: {n:'Seajay', sub:'Championship North America', cc:'US', ach:[]},
+    poosh: {n:'Phoosh', sub:'Championship North America', cc:'US', ach:[]},
+    mdemike: {n:'MdeMike', sub:'Challengers North America', cc:'MX', ach:[]},
+    sebi: {n:'Sebi', sub:'Challengers North America', cc:'MX', ach:[]},
+    toonix: {n:'Toonix', sub:'Challengers North America', cc:'MX', ach:[]},
+    codehack: {n:'Codehack', sub:'Challengers North America', cc:'US', ach:[]},
+    resonance: {n:'Resonance', sub:'Challengers North America', cc:'US', ach:[]},
+    tesh: {n:'Tesh', sub:'Challengers North America', cc:'US', ach:[]},
+    retrodoge: {n:'RetroDoge', sub:'Challengers North America', cc:'MX', ach:[]},
+    oseas: {n:'Oseas', sub:'Challengers North America', cc:'SV', ach:[]},
+    artemouche: {n:'Artemouche', sub:'Challengers North America', cc:'US', ach:[]},
+    grogu: {n:'Grogu', sub:'Challengers North America', cc:'US', ach:[]},
+    hayk: {n:'Hayk', sub:'Challengers North America', cc:'AM', ach:[]},
+    pollo: {n:'Pollo', sub:'Challengers North America', cc:'MX', ach:[]},
+    kaoruko_waguri: {n:'Kaoruko Waguri', sub:'Challengers North America', cc:'MX', ach:[]},
+    osva: {n:'Osva', sub:'Challengers North America', cc:'MX', ach:[]},
+    strong: {n:'Strong', sub:'Challengers North America', cc:'VE', ach:[]},
+    rexo: {n:'Rexo', sub:'Championship North America', cc:'VE', ach:[]},
+    gabo: {n:'Gabo', sub:'Championship North America', cc:'MX', ach:[]},
+    darklordbrd: {n:'Darklordbrd', sub:'Challengers North America', cc:'US', ach:[]},
+    dan_yt: {n:'Dan YT', sub:'Challengers North America', cc:'US', ach:[]},
+    fishi_kravits: {n:'Fishi kravits', sub:'Challengers North America', cc:'US', ach:[]},
+    lotus: {n:'Lotus', sub:'Challengers North America', cc:'US', ach:[]},
+    ramen: {n:'Ramen', sub:'Challengers North America', cc:'CA', ach:[]},
+    kyric: {n:'Kyric', sub:'Challengers North America', cc:'US', ach:[]},
+    nayt: {n:'Nayt', sub:'Challengers North America', cc:'CA', ach:[]},
+    panke: {n:'Panke', sub:'Challengers North America', cc:'US', ach:[]},
+    草莓冰淇淋: {n:'草莓冰淇淋', sub:'Challengers North America', cc:'CN', ach:[]},
+    criztopher: {n:'Criztopher', sub:'Challengers North America', cc:'MX', ach:[]},
+    trustmytank: {n:'TrustMyTank', sub:'Challengers North America', cc:'MX', ach:[]},
+    madrid: {n:'Madrid', sub:'Challengers North America', cc:'GY', ach:[]},
+    lotex: {n:'Lotex', sub:'Challengers North America', cc:'US', ach:[]},
+    ryven: {n:'Ryven', sub:'Challengers North America', cc:'US', ach:[]},
+    adan: {n:'Adan', sub:'Challengers North America', cc:'MX', ach:[]},
+    白衣胜雪谪仙人: {n:'白衣胜雪谪仙人', sub:'Championship North America', cc:'CN', ach:[]},
+    小白: {n:'小白', sub:'Championship North America', cc:'CN', ach:[]},
+    carlos: {n:'Carlos', sub:'Challengers North America', cc:'PA', ach:[]},
+    rexz: {n:'Rexz', sub:'Challengers North America', cc:'MX', ach:[]},
+    sergioo: {n:'Sergioo', sub:'Challengers North America', cc:'MX', ach:[]},
+    isaias: {n:'Isaias', sub:'Challengers North America', cc:'MX', ach:[]},
+    banny: {n:'Banny', sub:'Challengers North America', cc:'US', ach:[]},
+    rally_draco: {n:'Rally_draco', sub:'Challengers North America', cc:'GT', ach:[]},
+    yorchigg: {n:'YorchiGG', sub:'Challengers North America', cc:'GT', ach:[]},
+    newlacasito: {n:'NewLacasito', sub:'Challengers North America', cc:'MX', ach:[]},
+    berenjena: {n:'Berenjena', sub:'Challengers North America', cc:'VE', ach:[]},
+    snk: {n:'Snk', sub:'Challengers North America', cc:'MX', ach:[]},
+    resicstine: {n:'Resicstine', sub:'Challengers North America', cc:'MX', ach:[]},
+    jasonbub: {n:'Jasonbub', sub:'Challengers North America', cc:'US', ach:[]},
+    st: {n:'St', sub:'Challengers North America', cc:'US', ach:[]},
+    santi: {n:'Santi', sub:'Challengers North America', cc:'CO', ach:[]},
+    hontoreta: {n:'Hontoreta', sub:'Challengers North America', cc:'US', ach:[]},
+    juancaballo: {n:'JuanCaballo', sub:'Championship North America', cc:'CO', ach:[]},
+    anzety: {n:'Anzety', sub:'Championship North America', cc:'CO', ach:[]},
+    tempestt: {n:'Tempestt', sub:'Challengers North America', cc:'US', ach:[]},
+    jp: {n:'Jp', sub:'Challengers North America', cc:'US', ach:[]},
+    wiza: {n:'Wiza', sub:'Challengers North America', cc:'MX', ach:[]},
+    sushii: {n:'Sushii', sub:'Challengers North America', cc:'US', ach:[]},
+    wacho: {n:'Wacho', sub:'Challengers North America', cc:'CR', ach:[]},
+    chico: {n:'Chico', sub:'Challengers North America', cc:'MX', ach:[]},
+    moomooguy: {n:'Moomooguy', sub:'Challengers North America', cc:'US', ach:[]},
+    alex: {n:'Alex', sub:'Challengers North America', cc:'US', ach:[]},
+    oti: {n:'Oti', sub:'Challengers North America', cc:'IN', ach:[]},
+    jongass: {n:'Jongass', sub:'Challengers North America', cc:'SV', ach:[]},
+    xander_z: {n:'Xander Z', sub:'Challengers North America', cc:'SV', ach:[]},
+    grass: {n:'Grass', sub:'Challengers North America', cc:'PR', ach:[]},
+    pato: {n:'Pato', sub:'Challengers North America', cc:'CR', ach:[]},
+    chippys: {n:'Chippys', sub:'Challengers North America', cc:'DO', ach:[]},
+    gary: {n:'Gary', sub:'Challengers North America', cc:'GT', ach:[]},
 
     diuqiang: {n:'DiuQiang', sub:'Championship China', cc:'CN', ach:[]},
     dynamike: {n:'DynaMike', sub:'Championship China', cc:'CN', ach:[]},
@@ -1593,6 +1854,7 @@ const DB = {
     ahmed: {n:'Ahmed', role:'A', sub:'Challengers EMEA', cc:'MA', ach:[]},
     dash: {n:'Dash', role:'HC', sub:'Challengers APAC', cc:'FR', ach:[]},
     devgaz: {n:'DevGaz', role:'A', sub:'Challengers DACH', cc:'AT', ach:[]},
+    selig: {n:'Selig', role:'M', sub:'Challengers Southern Europe', cc:'IT', ach:[]},
 
     sebas: {n:'Sebas', role:'HC', sub:'Championship APAC', cc:'CO', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as an analyst'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a head coach'}]},
     joaking: {n:'Joaking', role:'HC', sub:'Challengers South America West', cc:'AR', ach:[]},
@@ -1613,6 +1875,7 @@ const DB = {
     martins: {n:'Martins', role:'M', sub:'Challengers Brazil', cc:'BR', ach:[]},
     hipes: {n:'Hipes', role:'HC', sub:'Challengers Brazil', cc:'BR', ach:[]},
     godzera: {n:'Godzera', role:'M', sub:'Championship South America', cc:'BR', ach:[]},
+    tutu: {n:'Tutu', role:'M', sub:'Championship South America', cc:'BR', ach:[]},
 
     killer: {n:'Killer', role:'HC', sub:'Championship South America', cc:'GT', ach:[]},
     og: {n:'OG', role:'HC', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'OG earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}]},
@@ -1678,6 +1941,7 @@ const DB = {
     gen: {n:'Gen.G Esports', sub:'Challengers Korea', homeRegion:'Asia Pacific', cc:'KR', logo:'img/teams/gen.png', ach:[]},
     drx: {n:'DRX', sub:'Challengers Korea', homeRegion:'Asia Pacific', cc:'KR', logo:'img/teams/drx.png', ach:[]},
     vl: {n:'VARREL', sub:'Challengers Japan', homeRegion:'Asia Pacific', cc:'JP', logo:'img/teams/vl.png', ach:[]},
+    fz: {n:'Frenzy Academy', sub:'Challengers Japan', homeRegion:'Asia Pacific', cc:'JP', logo:'img/teams/fz.png', ach:[]},
 
     fut: {n:'FUT Esports', sub:'Championship EMEA', homeRegion:'EMEA', cc:'TR', logo:'img/teams/fut.png', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'FUT Esports earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪'}]},
     hmb: {n:'HMBLE', sub:'Championship EMEA', homeRegion:'EMEA', cc:'IT', logo:'img/teams/hmb.png', ach:[{logo:'img/tournaments/wf2024.png', event:'World Finals 2024', t:'HMBLE won the World Finals 2024 in Helsinki🇫🇮'}, {logo:'img/tournaments/bc2025.png', event:'Brawl Cup 2025', t:'HMBLE won the Brawl Cup 2025 in Dallas🇺🇸'}, {logo:'img/tournaments/bc2026.png', event:'Brawl Cup 2026', t:'HMBLE won the Brawl Cup 2026 in Berlin🇩🇪'}]},
@@ -1847,7 +2111,7 @@ const OFFICIAL = [
   {id:'o35', org:'', sub:'Championship South America',  players:['rhz'], staff:[]},
   {id:'o36', org:'al', sub:'Championship South America',  players:['fire_murilo', 'icecrow', 'lipizin'], staff:['kaiki']},
   {id:'o37', org:'', sub:'Championship South America',  players:['pekka', 'derrp', 'doritos'], staff:['rol', 'murilek']},
-  {id:'o38', org:'ns', sub:'Championship South America',  players:['tufa', 'sennin'], staff:['diego']},
+  {id:'o38', org:'ns', sub:'Championship South America',  players:['tufa', 'sennin', 'idk'], staff:['tutu']},
   {id:'o39', org:'qqq', sub:'Championship South America',  players:['todd', 'b4st', 'deykon'], staff:['lux']},
   {id:'o40', org:'_67', sub:'Championship South America',  players:['bicho', 'gods', 'nubis'], staff:[]},
   {id:'o41', org:'', sub:'Championship South America',  players:['kristian', 'rei_do_fut', 'magic'], staff:['godzera']},
@@ -1884,15 +2148,15 @@ const OFFICIAL = [
 ];
 
 const TRANSFER_INFO = {
-  o1: { transfers:[], rumors:['Batman leaves for a new APAC team', 'Mameshi (HC) leaves', 'TARO (M) leaves', 'Ghost T joins'] },
+  o1: { transfers:[], rumors:['Batman leaves for FL', 'Mameshi (HC) leaves', 'TARO (M) leaves', 'Ghost T joins'] },
   o2: { transfers:['Milkreo remains under contract with CR, but leaves for a new APAC roster'], rumors:['Levi joins'] },
   o3: { transfers:['Naipishu leaves and becomes F/A', 'Sebas (HC) leaves and becomes F/A'], rumors:['SKC EA releases the roster','Ghost T leaves for ZETA', 'Ryohei joins', 'I see joins', 'The roster is acquired by VL'] },
   o4: { transfers:['RVL releases the roster'], rumors:['Totoron leaves for another APAC team', 'Ryohei leaves for SKC EA'] },
-  o5: { transfers:[], rumors:['I see leaves for SKC EA', 'Achapi leaves for another APAC team', 'Ken-G leaves for another APAC team'] },
+  o5: { transfers:[], rumors:['I see leaves for SKC EA', 'Ken-G leaves for another APAC team', 'Batman joins', 'Shu joins'] },
   o6: { transfers:['IGM releases the roster'], rumors:['Shigemyon leaves for another APAC team'] },
   o7: { transfers:[], rumors:['Jene Azure leaves for another APAC team', 'Ferkel joins'] },
   o8: { transfers:['Danshari leaves and becomes F/A'], rumors:['Danshari joins back', 'Ferkel leaves for INS'] },
-  o9: { transfers:['RC releases the roster', 'Melty leaves for a new APAC team'], rumors:['Levi leaves for CR', 'Shu leaves for a new APAC team'] },
+  o9: { transfers:['RC releases the roster', 'Melty leaves for a new APAC team'], rumors:['Levi leaves for CR', 'Shu leaves for FL'] },
   o10: { transfers:['Terry leaves and becomes F/A'], rumors:[] },
   o11: { transfers:['Behappy leaves and becomes F/A', 'Ilpae07 (A) leaves and becomes F/A', 'WWL releases the roster', 'Terry joins'], rumors:['The roster is signed by RVL'] },
   o13: { transfers:[], rumors:['X9Jay leaves and retires', 'Sergeant leaves for an APAC or EMEA team'] },
@@ -1913,31 +2177,32 @@ const TRANSFER_INFO = {
   o28: { transfers:['TLF releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A', 'Zoulan leaves to play for a new NA team'], rumors:[] },
   o29: { transfers:['SXS releases the roster', 'Lucas leaves and becomes F/A','Biso leaves and becomes F/A', 'Bashira (A) leaves and becomes F/A'], rumors:[] },
 
-  o31: { transfers:['Killer (HC) leaves and becomes F/A', 'Prozy leaves and becomes F/A', 'Portox leaves and becomes F/A', 'Paolo (A) leaves and becomes F/A'], rumors:['Jubileu joins', 'KaioDog joins','Role (HC) joins'] },
+  o31: { transfers:['Killer (HC) leaves and becomes F/A', 'Prozy leaves and becomes F/A', 'Portox leaves and becomes F/A', 'Paolo (A) leaves and becomes F/A'], rumors:['Jubileu joins', 'KaioDog joins'] },
   o32: { transfers:['Peri (A) leaves and becomes F/A', 'AlchemicalX (HC) leaves for a new SA team'], rumors:['Jubileu leaves for BH', 'Bielz joins'] },
-  o33: { transfers:['KaioDog leaves and becomes F/A'], rumors:['Role (HC) leaves for BH', 'Lipizin joins', 'Acee (A) joins', 'Trekking (A) switches from analyst to head coach'] },
+  o33: { transfers:['KaioDog leaves and becomes F/A', 'Role (HC) leaves and retires'], rumors:['Lipizin joins', 'Acee (A) joins', 'Trekking (A) switches from analyst to head coach'] },
   o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins', 'Mariano (A) joins', 'The roster is signed by TSS'] },
   o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster', 'Kristian leaves for a new SA team'], rumors:['Prozy joins', 'IceCrow joins', 'Killer (HC) joins', 'Paolo (A) joins', 'The roster is signed by KRÜ'] },
   o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'Kaiki (A) leaves for another SA team', 'IceCrow leaves for another SA team', 'Redzin joins', 'Satisfyer joins'] },
   o37: { transfers:['OCX releases the roster'], rumors:['Rol (HC) leaves for another SA team', 'Murilek (A) leaves for another SA team', '8Viruss (A) joins'] },
-  o38: { transfers:['Rei Do Fut leaves for a new SA team'], rumors:[ 'Idk joins'] },
+  o38: { transfers:['Rei Do Fut leaves for a new SA team', 'Diego (A) leaves and becomes F/A', 'Idk joins', 'Tutu (M) joins'], rumors:[] },
   o39: { transfers:['Lux (A) joins'], rumors:[] },
   o65: { transfers:['Benjaxx leaves for a new SA team', 'Chinoo joins', 'Masof (HC) joins'], rumors:[] },
   o68: { transfers:['Sterixx leaves and becomes F/A'], rumors:[] },
 
   o42: { transfers:['Lxffy leaves and becomes F/A', 'Sugus (A) leaves and becomes F/A', 'Duckie remains under contract with VTC, but joins the TRB roster', 'Zhar (M) joins'], rumors:['TRB releases the roster'] },
   o43: { transfers:['Lexus (M) leaves and becomes F/A', 'Inso (AC) joins'], rumors:['TE releases the roster', 'The roster is acquired by LEV'] },
-  o44: { transfers:['Bobby leaves and retires','KDS releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another team', 'Sans leaves for another NA team'] },
+  o44: { transfers:['Bobby leaves and retires','KDS releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another team', 'Bobby joins back'] },
   o45: { transfers:['Drizz (A) leaves and becomes F/A', 'Belal leaves for a new NA team', 'Duckie remains under contract with VTC, but leaves for the TRB roster'], rumors:['Ezlivi leaves and retires', 'Vegeta joins', 'Lotus (HC) leaves for a new team', 'Zoulan joins'] },
   o46: { transfers:['Rafiki leaves and becomes F/A', 'ToxicAsher joins', 'CosmicDoughnut (HC) joins'], rumors:[] },
-  o49: { transfers:['AMN releases the roster', 'Tacos leaves and becomes F/A', 'Vegeta leaves for a new NA team'], rumors:['Sans joins'] },
+  o49: { transfers:['AMN releases the roster', 'Tacos leaves and becomes F/A', 'Vegeta leaves for a new NA team'], rumors:['Chino leaves and becomes F/A', 'Tacos joins back', 'Lxffy joins', 'Zhar joins'] },
   o50: { transfers:['David leaves and becomes F/A'], rumors:[] },
   o51: { transfers:['Samuelito leaves and becomes F/A'], rumors:[] },
+  o57: { transfers:[], rumors:['Junnie leaves for another NA team'] },
   o71: { transfers:['Lukiebear leaves to coach KDS'], rumors:[] },
   o72: { transfers:['LGCY A releases the roster'], rumors:[] },
 
   o52: { transfers:['Abdzz (A) leaves and becomes F/A', 'XPR leaves and becomes F/A', 'DynaMike leaves and becomes F/A', 'Pirin329 (HC) leaves and becomes F/A', 'Lightstar joins', 'Peach joins', 'Matos (M) joins', 'Sodaa (HC) joins', 'The roster is signed by BGT'], rumors:[] },
-  o53: { transfers:['Galaxy leaves for a new CNML team', 'Coldrink leaves for a new CNML team'], rumors:[] },
+  o53: { transfers:['Galaxy leaves for a new CNML team', 'Coldrink leaves for a new CNML team', 'XPR joins', 'Lingli joins'], rumors:[] },
   o54: { transfers:['OU leaves and retires'], rumors:['Whiteee joins', 'The roster is signed by HMB'] },
   o55: { transfers:[], rumors:['Valentine leaves for another CNML team', 'Expression leaves for another CNML team', '下山 switches from player to head coach', 'Natsuki (HC) switches from head coach to player', 'Mortalmi joins', 'Free1218 joins', 'Box (HC) joins', 'MLng0117 (A) joins'] },
   o56: { transfers:['Sodaa leaves to coach TOC'], rumors:['Clear leaves for another CNML team', 'Dreamside joins', '小伙子 joins'] },
@@ -2464,7 +2729,7 @@ async function copyExportImage(){
 function flag(cc){
   if(!cc || cc.length !== 2) return '';
   const code = cc.toLowerCase();
-  return `<img class="flag" src="https://flagcdn.com/w80/${code}.png" alt="">`;
+  return `<img class="flag${code === 'np' ? ' flag-np' : ''}" src="https://flagcdn.com/w80/${code}.png" alt="">`;
 }
 function flagForExport(cc){
   return flag(cc);
@@ -2646,8 +2911,8 @@ function card(t){
     </div>
     <div class="team-identity${o ? '' : ' new-team-identity'}">
       ${o
-        ? `<div class="team-logo${o.logo ? ' has-img' : ''}" aria-hidden="true">${logo}</div>${strip(o.sub)}<h3 class="team-name">${esc(o.n)}</h3><span class="org-meta">${flag(o.cc)}${achs('org', t.org, true)}</span>`
-        : `<button class="add-slot add-org-slot" data-act="add" data-t="${t.id}" data-k="org"><span>+ add<br>org/team</span></button>`}
+        ? `<div class="team-logo${o.logo ? ' has-img' : ''}" aria-hidden="true">${logo}</div>${strip(o.sub, { team:t.id, kind:'org', id:t.org, name:o.n })}<h3 class="team-name">${esc(o.n)}</h3><span class="org-meta">${flag(o.cc)}${achs('org', t.org, true)}</span>`
+        : `<button class="add-slot add-org-slot" data-act="add" data-t="${t.id}" data-k="org" data-slot-team="${esc(t.id)}" data-slot-kind="org" data-slot-index="0"><span>+ add<br>org/team</span></button>`}
     </div>
     ${o
       ? `<button class="header-action remove-org" data-act="removeorg" data-t="${t.id}" title="Remove Organization" aria-label="Remove Organization">✕</button>`
@@ -3217,6 +3482,21 @@ function completeEntityMove(destinationTeamId, destinationKind, destinationIndex
   const sourceTeam = state.teams.find(item => item.id === movingEntity.t);
   const destinationTeam = state.teams.find(item => item.id === destinationTeamId);
   if(!sourceTeam || !destinationTeam) return false;
+  if(movingEntity.kind === 'org'){
+    if(sourceTeam.org !== movingEntity.id) return false;
+    if(sourceTeam === destinationTeam || destinationTeam.org === movingEntity.id){
+      movingEntity = null;
+      renderGrid();
+      return true;
+    }
+    remember();
+    sourceTeam.org = destinationTeam.org;
+    destinationTeam.org = movingEntity.id;
+    movingEntity = null;
+    save();
+    renderGrid();
+    return true;
+  }
   const sourceIds = sourceTeam[movingEntity.kind];
   const destinationIds = destinationTeam[movingEntity.kind];
   const movingId = movingEntity.id;
@@ -3751,16 +4031,18 @@ document.addEventListener('keydown', e => {
 function clearPointerDrag(){
   if(pointerDrag?.ghost) pointerDrag.ghost.remove();
   pointerDrag?.grip.classList.remove('dragging-source');
+  document.documentElement.classList.remove('entity-pointer-drag');
   pointerDrag = null;
   document.querySelectorAll('.drag-target').forEach(slot => slot.classList.remove('drag-target'));
 }
 function slotAtPoint(x, y, kind){
-  const target = document.elementFromPoint(x, y)?.closest('.row[data-slot-team], .add-slot[data-slot-team]');
+  const target = document.elementFromPoint(x, y)?.closest('.row[data-slot-team], .add-slot[data-slot-team], .team-header .row-grip[data-slot-kind="org"]');
   return target?.dataset.slotKind === kind ? target : null;
 }
 document.addEventListener('pointerdown', e => {
   const grip = e.target.closest('.row-grip[data-slot-team]');
   if(!grip || movingEntity || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  e.preventDefault();
   const rect = grip.getBoundingClientRect();
   pointerDrag = {
     pointerId:e.pointerId,
@@ -3777,6 +4059,7 @@ document.addEventListener('pointerdown', e => {
     kind:grip.dataset.slotKind,
     id:grip.dataset.slotId
   };
+  document.documentElement.classList.add('entity-pointer-drag');
 });
 document.addEventListener('pointermove', e => {
   if(!pointerDrag || e.pointerId !== pointerDrag.pointerId) return;
