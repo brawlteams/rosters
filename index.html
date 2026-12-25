@@ -106,29 +106,9 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .tab-btn.logo[data-id="Championship APAC"]{--logo-scale:.88;--logo-x-offset:-.6px;--logo-art-y-offset:16.4px}
 .tab-btn.logo[data-id="Challengers North America"]{--logo-art-y-offset:4.25px}
 .tab-btn.logo[data-id="Challengers Korea"]{--logo-x-offset:-.8px}
-.tab-btn.logo:hover{filter:brightness(1.2)}
 .tab-btn.logo:active{transform:translate(var(--logo-x-offset, 0px), calc(var(--nudge) * -1)) scale(calc(var(--logo-scale, 1) * 1.05))}
-
 .tab-btn.logo.active{box-shadow:none}
-.tab-btn.logo.active img{
-  filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) drop-shadow(0 0 5px var(--c2));
-}
-.tab-btn.logo.off{filter:grayscale(1) brightness(.65)}
-.tab-btn.logo.off:hover{filter:grayscale(1) brightness(.65)}
-.tab-btn.logo[data-id="Championship North America"]:hover:not(.active):not(.off),
-.tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off),
-.tab-btn.logo[data-id="Challengers China"]:hover:not(.active):not(.off),
-.tab-btn.logo[data-id="Championship APAC"]:hover:not(.active):not(.off){filter:none}
-.tab-btn.logo[data-id="Championship North America"] img,
-.tab-btn.logo[data-id="Challengers North America"] img,
-.tab-btn.logo[data-id="Challengers China"] img,
-.tab-btn.logo[data-id="Championship APAC"] img{transition:filter .15s}
-.tab-btn.logo[data-id="Championship North America"]:hover:not(.active):not(.off) img,
-.tab-btn.logo[data-id="Challengers North America"]:hover:not(.active):not(.off) img,
-.tab-btn.logo[data-id="Challengers China"]:hover:not(.active):not(.off) img,
-.tab-btn.logo[data-id="Championship APAC"]:hover:not(.active):not(.off) img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) brightness(1.2)}
 .logo-ph{display:flex;align-items:center;justify-content:center;min-width:50px;height:50px;padding:0 6px;box-sizing:border-box;border:2px dashed rgba(0,0,0,.45);border-radius:6px;font-size:15px;-webkit-text-stroke:0;text-shadow:none;color:#000}
-
 /* toolbar */
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-bottom:26px;width:100%;max-width:1000px}
 .search-input{font-family:inherit;font-size:16px;padding:12px;border-radius:8px;border:3px solid #000;background:#120e2e;color:#fff;outline:none;flex:1;min-width:220px}
@@ -780,51 +760,35 @@ button.wf-team[data-act]:hover{background:#2b2254}
 .wf-export-sheet .wf-groups{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;align-items:flex-start;gap:24px!important;grid-template-columns:none!important}
 .wf-export-sheet .wf-panel{width:fit-content!important;max-width:none!important}
 .flag-export{display:inline-block;min-width:20px;padding:0 3px;font-size:10px;line-height:15px;text-align:center;background:#2b2254;border:1px solid #777;border-radius:2px;color:#ccc}
+
+/* ===== LEAGUE LOGOS: final rules ===== */
 .subtab-container{
   height:auto;
   min-height:0;
-  padding:23px 20px 25px;
+  overflow:visible;
+  justify-content:center;
+  flex-wrap:nowrap;
+  padding:24px 20px 26px;
   margin:-24px 0 -28px;
-  overflow-x:auto;
-  overflow-y:visible;
-  justify-content:flex-start;
 }
 .subtab-container.all-regions{min-height:var(--logo-h)}
 .subtab-container.desktop-tabs{margin:-36px 0 -22px}
 .subtab-container .all-leagues + .logo{margin-left:10px}
-.subtab-container > :first-child{margin-left:auto}
-.subtab-container > :last-child{margin-right:auto}
 .subtab-container .tab-btn{flex:0 0 auto;min-width:max-content}
-.tab-btn.logo img{flex:none;max-width:none}
-.tab-btn.logo{z-index:1}
-.tab-btn.logo:hover,
-.tab-btn.logo.active{z-index:2}
-.subtab-container{
-  overflow:visible;
-  flex-wrap:wrap;
-  row-gap:8px;
-  padding:24px 20px 26px;
-}
-.tab-btn.logo.off,
-.tab-btn.logo.off:hover{filter:grayscale(1) brightness(1.3) contrast(1.1)}
-.tab-btn.logo.off img{
-  filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9));
-}
-.tab-btn.logo.off,
-.tab-btn.logo.off:hover{filter:none}
-.tab-btn.logo.off img{
-  filter:grayscale(1) brightness(1.25) contrast(1.1) drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9));
-}
-.tab-btn.logo.off:hover img{
-  filter:grayscale(1) brightness(1.05) drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9));
-}
-.subtab-container{
-  justify-content:center;
-  flex-wrap:nowrap;
-  overflow:visible;
-}
 .subtab-container > :first-child{margin-left:0}
 .subtab-container > :last-child{margin-right:-12px}
+.tab-btn.logo,
+.tab-btn.logo:hover,
+.tab-btn.logo.active,
+.tab-btn.logo.off,
+.tab-btn.logo.off:hover{filter:none}
+.tab-btn.logo img{flex:none;max-width:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.tab-btn.logo.active img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) drop-shadow(0 0 5px var(--c2))}
+.tab-btn.logo.active:hover img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) drop-shadow(0 0 5px var(--c2)) brightness(1.2)}
+.tab-btn.logo:not(.off):not(.active):hover img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9)) brightness(1.2)}.tab-btn.logo.off img{filter:grayscale(1) brightness(.85) contrast(1.1) drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.tab-btn.logo.off:hover img{filter:grayscale(1) brightness(1.15) contrast(1.1) drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.tab-btn.logo{transition:transform .08s ease-in-out}
+.tab-btn.logo img{transition:filter .08s ease-in-out}
 </style>
 </head>
 <body>
@@ -3650,6 +3614,14 @@ function completeEntityMove(destinationTeamId, destinationKind, destinationIndex
 
 document.fonts.ready.then(() => { fitOrgNames(); fitPlayerNames(); });
 
+function syncLeagueButtons(){
+  document.querySelectorAll('#sub-tabs .tab-btn.sub').forEach(button => {
+    const on = button.dataset.id === sub;
+    button.classList.toggle('active', on);
+    button.classList.toggle('off', !on && sub !== 'All');
+  });
+}
+
 function render(){ saveViewState(); renderTabs(); renderGrid(); }
 function textOverflows(el){
   const r = document.createRange();
@@ -4234,8 +4206,7 @@ document.addEventListener('click', e => {
       break;
     case 'bracket-export': exportBracketImage(); break;
     case 'main': main = id; sub = 'All'; render(); break;
-    case 'sub':  sub = id; render(); break;
-    case 'tab':  ui[t] = id; renderGrid(); break;
+    case 'sub':  sub = id; syncLeagueButtons(); requestAnimationFrame(() => setTimeout(render, 0)); break;    case 'tab':  ui[t] = id; renderGrid(); break;
     case 'add':  openSearch(t, k); break;
     case 'entity-menu': showEntityMenu(el); break;
     case 'entity-status':
