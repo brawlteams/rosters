@@ -799,6 +799,18 @@ button.wf-team[data-act]:hover{background:#2b2254}
 .tab-btn.logo{z-index:1}
 .tab-btn.logo:hover,
 .tab-btn.logo.active{z-index:2}
+.subtab-container{
+  overflow:visible;
+  flex-wrap:wrap;
+  row-gap:8px;
+  padding:24px 20px 26px;
+}
+/* greyscale stays, but brightness is raised so dark logos don't vanish into the background */
+.tab-btn.logo.off,
+.tab-btn.logo.off:hover{filter:grayscale(1) brightness(1.3) contrast(1.1)}
+.tab-btn.logo.off img{
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 3px rgba(0,0,0,.9));
+}
 </style>
 </head>
 <body>
