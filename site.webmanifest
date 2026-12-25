@@ -1,0 +1,23 @@
+{
+  "name": "Brawlteams",
+  "short_name": "Brawlteams",
+  "icons": [
+    {
+      "src": "./web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#110E2C",
+  "background_color": "#110E2C",
+  "display": "standalone"
+}
