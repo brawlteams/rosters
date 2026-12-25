@@ -42,7 +42,7 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 
 /* ===== REGION BUTTONS (main + league) ===== */
 .tab-container,.subtab-container{display:flex;justify-content:center;width:100%}
-.tab-container{flex-wrap:nowrap;gap:var(--main-gap);max-width:1300px;overflow-x:auto;padding:16px 20px 20px}
+.tab-container{flex-wrap:nowrap;gap:var(--main-gap);max-width:1300px;overflow-x:auto;padding:23px 20px 25px;margin:-7px 0 -5px}
 .tab-container .tab-btn{white-space:nowrap;flex-shrink:0}
 .subtab-container{
   --logo-h:130px;
@@ -780,6 +780,25 @@ button.wf-team[data-act]:hover{background:#2b2254}
 .wf-export-sheet .wf-groups{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center;align-items:flex-start;gap:24px!important;grid-template-columns:none!important}
 .wf-export-sheet .wf-panel{width:fit-content!important;max-width:none!important}
 .flag-export{display:inline-block;min-width:20px;padding:0 3px;font-size:10px;line-height:15px;text-align:center;background:#2b2254;border:1px solid #777;border-radius:2px;color:#ccc}
+.subtab-container{
+  height:auto;
+  min-height:0;
+  padding:23px 20px 25px;
+  margin:-24px 0 -28px;
+  overflow-x:auto;
+  overflow-y:visible;
+  justify-content:flex-start;
+}
+.subtab-container.all-regions{min-height:var(--logo-h)}
+.subtab-container.desktop-tabs{margin:-36px 0 -22px}
+.subtab-container .all-leagues + .logo{margin-left:10px}
+.subtab-container > :first-child{margin-left:auto}
+.subtab-container > :last-child{margin-right:auto}
+.subtab-container .tab-btn{flex:0 0 auto;min-width:max-content}
+.tab-btn.logo img{flex:none;max-width:none}
+.tab-btn.logo{z-index:1}
+.tab-btn.logo:hover,
+.tab-btn.logo.active{z-index:2}
 </style>
 </head>
 <body>
@@ -2901,6 +2920,8 @@ function renderTabs(){
   const subs = ['All', ...(main === 'All Regions' ? [] : REGIONS[main])];
   $('league-label').hidden = !subs.length;
   const subTabs = $('sub-tabs');
+  subTabs.classList.toggle('desktop-tabs', !touch);
+  subTabs.classList.toggle('all-regions', !touch && main === 'All Regions');
   const subTabsKey = JSON.stringify([touch, main, subs]);
   if(touch || subTabs.dataset.renderKey !== subTabsKey){
     subTabs.innerHTML = touch
