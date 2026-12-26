@@ -349,8 +349,7 @@ body.modal-open{overflow:hidden}
 .modal-overlay,.export-overlay,.results,.export-dialog,.export-preview{overscroll-behavior:contain}
 .results{max-height:min(260px,34dvh)}
 button,.res,.side-link,.picker-select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.res{box-sizing:border-box;flex:0 0 auto;width:100%;min-width:0;background:rgba(0,0,0,.3);padding:10px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:16px;border:2px solid transparent}
-.res:hover{background:rgba(255,204,0,.2);border-color:#ffcc00}
+.res{box-sizing:border-box;flex:0 0 auto;width:100%;min-width:0;margin-bottom:6px;background:rgba(0,0,0,.3);padding:10px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:16px;border:2px solid transparent}.res:hover{background:rgba(255,204,0,.2);border-color:#ffcc00}
 .res small{margin-left:auto;color:#aaa;font-size:12px}
 .res-logo{width:28px;height:28px;flex:0 0 28px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#2b2254;border:2px dashed #777;border-radius:6px;font-size:7px;color:#aaa;overflow:hidden}
 .res-logo img{width:100%;height:100%;object-fit:contain}
@@ -577,8 +576,7 @@ body.modal-open .hamburger,body.modal-open .nav-btn{z-index:900}
   scrollbar-color:#ffcc00 #120e2e;
   overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
-  display:flex;flex-direction:column;gap:6px;
-}
+  display:block;}
 .modal-content .results::-webkit-scrollbar{
   width:14px;
   background:transparent;
@@ -2202,7 +2200,7 @@ const DB = {
     dorian: {n:'Dorian', role:'HC', sub:'Championship EMEA', cc:'IT', ach:[]},
     lollo: {n:'Lollo', role:'M', sub:'Championship North America', cc:'IT', ach:[]},
     inso: {n:'Inso', role:'HC/AC', sub:'Championship EMEA', cc:'IT', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'Inso won the World Finals 2023 in Jönköping🇸🇪 as a head coach'}]},
-    abdzz: {n:'Abdzz', role:'A', sub:'Championship China', cc:'MA', ach:[]},
+    abdzz: {n:'Abdzz', role:'A', sub:'Championship China', cc:'ES', ach:[]},
     drizz: {n:'Drizz', role:'A', sub:'Championship North America', cc:'MA', ach:[]},
     lexus: {n:'Lexus', role:'M', sub:'Championship North America', cc:'MA', ach:[]},
     domori: {n:'Domori', role:'A', sub:'Challengers EMEA', cc:'PL', ach:[]},
@@ -2220,7 +2218,7 @@ const DB = {
     pedro_guijarro: {n:'Pedro Guijarro', role:'HC', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Pedro Guijarro earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as a head coach'}]},
     peri: {n:'Peri', role:'A', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Peri earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as an analyst'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'Peri earned a Golden Ticket at the Last Chance Qualifier 2026  in Guangzhou🇨🇳 as an analyst'}]},
     rol: {n:'Rol', role:'HC', sub:'Challengers Brazil', cc:'ES', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Rol earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a head coach'}]},
-    role: {n:'Role', role:'HC', sub:'Championship South America', cc:'EH', ach:[{logo:'img/tournaments/mm2023.png', event:'Mobile Masters 2023', t:'Role won the Mobile Masters 2023 in Chiba🇯🇵 as a head coach'}]},
+    role: {n:'Role', role:'HC', sub:'Championship South America', cc:'ES', ach:[{logo:'img/tournaments/mm2023.png', event:'Mobile Masters 2023', t:'Role won the Mobile Masters 2023 in Chiba🇯🇵 as a head coach'}]},
     sugus: {n:'Sugus', role:'A', sub:'Championship North America', cc:'ES', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sugus earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as an analyst'}]},
     vid: {n:'Vid', role:'A', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/wf2024.png', event:'World Finals 2024', t:'Vid won the World Finals 2024 in Helsinki🇫🇮 as an analyst'}, {logo:'img/tournaments/bc2025.png', event:'Brawl Cup 2025', t:'Vid won the Brawl Cup 2025 in Dallas🇺🇸 as an analyst'}, {logo:'img/tournaments/bc2026.png', event:'Brawl Cup 2026', t:'Vid won the Brawl Cup 2026 in Berlin🇩🇪 as an analyst'}]},
     xcasta: {n:'XCasta', role:'HC', sub:'Championship EMEA', cc:'ES', ach:[{logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'XCasta earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as an analyst'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'XCasta earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as an analyst'}, {logo:'img/tournaments/lcq2026.png', event:'Last Chance Qualifier 2026', t:'XCasta earned a Golden Ticket at the Last Chance Qualifier 2026 in Guangzhou🇨🇳 as a head coach'}]},
