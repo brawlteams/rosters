@@ -157,7 +157,7 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .export-sheet-single .export-subtitle{width:calc(100% - 144px);margin:0 auto 24px 0;font-size:11px;text-align:left}
 .export-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:18px}
 .export-card{background:#2b2254;border:4px solid #000;border-radius:12px;box-shadow:0 6px 0 #000;overflow:hidden;text-align:center;width:340px;flex:0 0 340px}
-.export-card-header{display:flex;flex-direction:column;align-items:center;gap:6px;background:#000;padding:14px 12px;border-bottom:3px solid #000}
+.export-card-header{display:flex;flex-direction:column;align-items:center;gap:6px;background:#000;padding:14px 12px;border-bottom:3px solid #000;margin:-4px -4px 0;border-radius:8px 8px 0 0}
 .export-card-header .region-strip{width:60px;height:4px;flex:0 0 4px}
 .export-org-logo{width:52px;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px dashed #777;border-radius:6px;background:#2b2254;color:#aaa;font-size:10px}
 .export-org-logo img{width:100%;height:100%;object-fit:contain}
@@ -1845,6 +1845,7 @@ const DB = {
     whb: {n:'WHB', sub:'Challengers EMEA', cc:'AE', ach:[]}, 
     kenshi: {n:'KENSHI', sub:'Challengers EMEA', cc:'JO', ach:[]}, 
     loki: {n:'LOKI', sub:'Challengers EMEA', cc:'YE', ach:[]}, 
+    mystic: {n:'Mystic', sub:'Challengers DACH', cc:'DE', ach:[]}, 
     
     prozy: {n:'Prozy', sub:'Championship South America', cc:'PE', ach:[]},
     portox: {n:'Portox', sub:'Championship South America', cc:'AR', ach:[]},
@@ -2351,6 +2352,7 @@ const DB = {
     mmda: {n:'Mmda 2.0', role:'M', sub:'Challengers EMEA', cc:'SO', ach:[]},
     maty: {n:'Maty', role:'HC', sub:'Challengers EMEA', cc:'NO', ach:[]},
     sp1der: {n:'Sp1der', role:'HC', sub:'Challengers EMEA', cc:'ZA', ach:[]},
+    shadowtakage: {n:'ShadowTaKage', role:'M', sub:'Challengers DACH', cc:'DE', ach:[]},
 
     sebas: {n:'Sebas', role:'HC', sub:'Championship APAC', cc:'CO', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as an analyst'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a head coach'}]},
     joaking: {n:'Joaking', role:'HC', sub:'Challengers South America West', cc:'AR', ach:[]},
@@ -2603,7 +2605,7 @@ const OFFICIAL = [
 
   {id:'o31', org:'bh', sub:'Championship South America',  players:['wesley'], staff:[]},
   {id:'o32', org:'red', sub:'Championship South America',  players:['mohtep', 'jubileu', 'cauebr'], staff:[]},
-  {id:'o33', org:'loud', sub:'Championship South America',  players:['firecrow', 'edinho'], staff:['role', 'trekking']},
+  {id:'o33', org:'loud', sub:'Championship South America',  players:['firecrow', 'edinho'], staff:['trekking']},
   {id:'o34', org:'', sub:'Championship South America',  players:['brabao', 'golden'], staff:[]},
   {id:'o35', org:'', sub:'Championship South America',  players:['rhz'], staff:[]},
   {id:'o36', org:'al', sub:'Championship South America',  players:['fire_murilo', 'icecrow', 'lipizin'], staff:['kaiki']},
@@ -2674,9 +2676,9 @@ const TRANSFER_INFO = {
   o28: { transfers:['TLF releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A', 'Zoulan leaves to play for a new NA team', 'Domori (A) leaves and becomes F/A', 'Jus joins', 'Yoko joins', 'Ahmed (A) joins'], rumors:[] },
   o29: { transfers:['SXS releases the roster', 'Lucas leaves and becomes F/A','Biso leaves and becomes F/A', 'Bashira (A) leaves and becomes F/A'], rumors:[] },
 
-  o31: { transfers:['Killer (HC) leaves and becomes F/A', 'Prozy leaves and becomes F/A', 'Portox leaves and becomes F/A', 'Paolo (A) leaves and becomes F/A'], rumors:['Jubileu joins', 'KaioDog joins'] },
+  o31: { transfers:['Killer (HC) leaves and becomes F/A', 'Prozy leaves and becomes F/A', 'Portox leaves and becomes F/A', 'Paolo (A) leaves and becomes F/A'], rumors:['Jubileu joins', 'KaioDog joins', 'Role (HC) joins'] },
   o32: { transfers:['Peri (A) leaves and becomes F/A', 'AlchemicalX (HC) leaves for a new SA team'], rumors:['Jubileu leaves for BH', 'Bielz joins'] },
-  o33: { transfers:['KaioDog leaves and becomes F/A', 'Role (HC) leaves and retires'], rumors:['Lipizin joins', 'Acee (A) joins', 'Trekking (A) switches from analyst to head coach'] },
+  o33: { transfers:['KaioDog leaves and becomes F/A', 'Role (HC) leaves and becomes F/A'], rumors:['Lipizin joins', 'Acee (A) joins', 'Trekking (A) switches from analyst to head coach'] },
   o34: { transfers:['OS releases the roster', 'Satisfyer leaves and becomes F/A'], rumors:['Loko joins', 'Mariano (A) joins', 'The roster is signed by TSS'] },
   o35: { transfers:['Juan Carlos leaves and becomes F/A', 'SKC releases the roster', 'Kristian leaves for a new SA team'], rumors:['Prozy joins', 'IceCrow joins', 'Killer (HC) joins', 'Paolo (A) joins', 'The roster is signed by KRÜ'] },
   o36: { transfers:[], rumors:['Lipizin leaves for LOUD', 'Kaiki (A) leaves for another SA team', 'IceCrow leaves for another SA team', 'Redzin joins', 'Satisfyer joins'] },
@@ -4905,6 +4907,14 @@ renderBracket();
   window.addEventListener('scroll', update, {passive:true});
   update();
 })();
+const SCROLLABLE_IN_POPUP = '.results, .popup-content, .sort-menu, .dd-list, .export-preview, .export-dialog';
+function blockBackgroundScroll(e){
+  if(!document.body.classList.contains('modal-open')) return;
+  if(e.target.closest(SCROLLABLE_IN_POPUP)) return;
+  e.preventDefault();
+}
+document.addEventListener('wheel', blockBackgroundScroll, { passive:false });
+document.addEventListener('touchmove', blockBackgroundScroll, { passive:false });
 </script>
 </body>
 </html>
