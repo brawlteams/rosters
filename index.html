@@ -2561,7 +2561,7 @@ const DB = {
   }
 };
 
-/* Official baseline rosters (current highest: o75; currently empty: nothing) */
+/* Official baseline rosters (current highest: o76; currently empty: nothing) */
 const OFFICIAL = [
   {id:'o1', org:'zeta', sub:'Championship APAC',  players:['sitetampo', 'sizuku', 'batman'], staff:['mameshi', 'leightox', 'taro']},
   {id:'o2', org:'cr', sub:'Championship APAC',  players:['tensai', 'moya'], staff:['relyh']},
@@ -2585,7 +2585,7 @@ const OFFICIAL = [
   {id:'o15', org:'fut', sub:'Championship EMEA',  players:['angelboy', 'guesti', 'nob'], staff:['ricky', 'mighty']},
   {id:'o16', org:'hmb', sub:'Championship EMEA',  players:['symantec', 'lukii', 'boss'], staff:['canaan', 'vid']},
   {id:'o17', org:'ttm', sub:'Championship EMEA',  players:['maru', 'maury', 'joker'], staff:['daantz', 'alez']},
-  {id:'o18', org:'novo', sub:'Championship EMEA',  players:['meow', 'filippo', 'jus'], staff:['dorian', 'kiwii']},
+  {id:'o18', org:'novo', sub:'Championship EMEA',  players:['meow', 'filippo'], staff:['dorian', 'kiwii']},
   {id:'o19', org:'th', sub:'Championship EMEA',  players:['ikaoss', 'marco', 'subeme'], staff:['xcasta', 'adria_gr']},
   {id:'o20', org:'navi', sub:'Championship EMEA',  players:['nowy297', 'gero', 'enraged'], staff:['acee', 'chloun']},
   {id:'o21', org:'cgn', sub:'Championship EMEA',  players:['lenain', 'dompe', 'nes'], staff:[]},
@@ -2594,11 +2594,12 @@ const OFFICIAL = [
   {id:'o24', org:'', sub:'Championship EMEA',  players:['ciro', 'gordon', 'tex'], staff:[]},
   {id:'o25', org:'rev', sub:'Championship EMEA',  players:['fayelo', 'natrix', 'ethan'], staff:['wsmoon']},
   {id:'o26', org:'fut_f', sub:'Championship EMEA',  players:['demaster', 'zeyrox', 'ferissa'], staff:['mighty']},
-  {id:'o27', org:'sk', sub:'Championship EMEA',  players:['yoshi_2', 'ope', 'yoko'], staff:['pedro_guijarro', 'kvalafar']},
-  {id:'o28', org:'', sub:'Challengers Southern Europe',  players:['rup'], staff:['domori', 'vxnkuu']},
+  {id:'o27', org:'sk', sub:'Championship EMEA',  players:['yoshi_2', 'ope'], staff:['pedro_guijarro', 'kvalafar']},
+  {id:'o28', org:'', sub:'Challengers France',  players:['rup', 'jus', 'yoko'], staff:['ahmed', 'vxnkuu']},
   {id:'o64', org:'tgrb', sub:'Challengers France',  players:['gugu', 'tizzou', 'shawnn'], staff:[]},
   {id:'o29', org:'', sub:'Challengers Southern Europe',  players:['saint'], staff:['fedeilrobo']},
   {id:'o30', org:'', sub:'Challengers DACH',  players:['arthur', 'cracky', 'jason_3'], staff:['lotus','devgaz']},
+  {id:'o76', org:'', sub:'Championship EMEA',  players:['mine', 'ciro', 'decaii'], staff:['treymi29']},
 
   {id:'o31', org:'bh', sub:'Championship South America',  players:['wesley'], staff:[]},
   {id:'o32', org:'red', sub:'Championship South America',  players:['mohtep', 'jubileu', 'cauebr'], staff:[]},
@@ -2661,16 +2662,16 @@ const TRANSFER_INFO = {
   o15: { transfers:[], rumors:['Ricky (A) leaves for another team'] },
   o16: { transfers:[], rumors:['Symantec leaves for another EMEA team', 'Canaan (HC) leaves', 'Vid (A) leaves for another EMEA team', 'Joker joins', 'The roster is acquired by SK'] },
   o17: { transfers:[], rumors:['Joker leaves for HMB', 'DaaNTz (HC) leaves for another EMEA team', 'Natrix joins'] },
-  o18: { transfers:['Bashira (A) leaves and becomes F/A'], rumors:['Jus leaves for another EMEA team', 'Dorian (HC) leaves for another EMEA team', 'Kiwii (A) leaves for another EMEA team', 'Nes joins', 'The roster is aquired by FKS/SK'] },
+  o18: { transfers:['Bashira (A) leaves and becomes F/A', 'Jus leaves for another EMEA team'], rumors:['Dorian (HC) leaves for another EMEA team', 'Kiwii (A) leaves for another EMEA team', 'Nes joins', 'The roster is aquired by FKS/SK'] },
   o19: { transfers:['Peri (A) leaves and becomes F/A'], rumors:['Subeme leaves and retires', 'IKaoss is undecided whether to stay or leave for another EMEA team ', 'Marco leaves for another EMEA team', 'XCasta (HC) leaves for another team', 'Sergeant  joins', 'Coverz joins'] },
   o20: { transfers:['NAVI releases the roster', 'The roster is signed again by NAVI'], rumors:['Acee (A) leaves for another team'] },
   o21: { transfers:['Treymi29 (A) leaves and becomes F/A', 'Lollo (M) leaves and becomes F/A'], rumors:['Dompe leaves for BIG', 'Nes leaves for NOVO'] },
   o22: { transfers:[], rumors:['Dede leaves for another EMEA team', 'Inso (HC) leaves for another team', 'Plantyse (A) leaves for another EMEA team', 'Dompe joins'] },
   o23: { transfers:['Ray092 leaves and becomes F/A'], rumors:['Ray092 joins back'] },
-  o24: { transfers:['FNRS releases the roster'], rumors:['Ciro, Gordon and Tex split up'] },
+  o24: { transfers:['FNRS releases the roster', 'Ciro leaves for a new EMEA team'], rumors:['Gordon and Tex split up'] },
   o25: { transfers:[], rumors:['Natrix leaves for TTM'] },
-  o27: { transfers:['OscarDC (A) leaves and retires'], rumors:['Yoko leaves for another EMEA team', 'Symantec joins', 'SK aquires the HMB/NOVO roster'] },
-  o28: { transfers:['TLF releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A', 'Zoulan leaves to play for a new NA team'], rumors:['Vxnkuu (M) leaves for another EMEA team', 'Domori (A) leaves for another EMEA team', 'Jus joins', 'Yoko joins'] },
+  o27: { transfers:['OscarDC (A) leaves and retires', 'Yoko leaves for another EMEA team'], rumors:['Symantec joins', 'SK aquires the HMB/NOVO roster'] },
+  o28: { transfers:['TLF releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A', 'Zoulan leaves to play for a new NA team', 'Domori (A) leaves and becomes F/A', 'Jus joins', 'Yoko joins', 'Ahmed (A) joins'], rumors:[] },
   o29: { transfers:['SXS releases the roster', 'Lucas leaves and becomes F/A','Biso leaves and becomes F/A', 'Bashira (A) leaves and becomes F/A'], rumors:[] },
 
   o31: { transfers:['Killer (HC) leaves and becomes F/A', 'Prozy leaves and becomes F/A', 'Portox leaves and becomes F/A', 'Paolo (A) leaves and becomes F/A'], rumors:['Jubileu joins', 'KaioDog joins'] },
