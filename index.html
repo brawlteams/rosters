@@ -394,14 +394,13 @@ button.ach.has-img:hover{border-color:#ffcc00}
 
 .team-card{--head-h:132px}
 
-  .hamburger{position:fixed;top:14px;left:14px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#1a1438;border:3px solid #000;border-radius:10px;box-shadow:0 3px 0 #000;cursor:pointer;z-index:1300;padding:0}
-  .hamburger span{display:block;width:22px;height:2.5px;background:#fff;border-radius:2px;transition:transform .22s ease, opacity .22s ease, background .22s ease}
+  .hamburger{position:fixed;top:calc(14px + var(--vv-top,0px));left:14px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;background:#1a1438;border:3px solid #000;border-radius:10px;box-shadow:0 3px 0 #000;cursor:pointer;z-index:1300;padding:0}  .hamburger span{display:block;width:22px;height:2.5px;background:#fff;border-radius:2px;transition:transform .22s ease, opacity .22s ease, background .22s ease}
   .hamburger.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
   .hamburger.active span:nth-child(2){opacity:0}
   .hamburger.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
   .hamburger.active{background:#b71c1c;border-color:#000}
   .hamburger.active span{background:#fff}
-  .nav-btn{position:fixed;top:14px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#1a1438;border:3px solid #000;border-radius:10px;box-shadow:0 3px 0 #000;cursor:pointer;z-index:1299;color:#fff;transition:left .24s ease}
+  .nav-btn{position:fixed;top:calc(14px + var(--vv-top,0px));width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#1a1438;border:3px solid #000;border-radius:10px;box-shadow:0 3px 0 #000;cursor:pointer;z-index:1299;color:#fff;transition:left .24s ease}
   .nav-back{left:66px}
   .nav-fwd{left:118px}
   body.sidebar-open .nav-back{left:366px}
@@ -470,7 +469,7 @@ button.ach.has-img:hover{border-color:#ffcc00}
 .export-sheet .export-card{box-sizing:border-box;width:348px;flex:0 0 348px;background-clip:padding-box}
 
 @media (hover:none),(pointer:coarse){
-  .hamburger,.nav-btn{width:34px;height:34px;top:8px;border-width:2.5px;border-radius:8px;box-shadow:0 2px 0 #000}
+  .hamburger,.nav-btn{width:34px;height:34px;top:calc(8px + var(--vv-top,0px));border-width:2.5px;border-radius:8px;box-shadow:0 2px 0 #000}
   .hamburger{left:8px;gap:4px}
   .hamburger span{width:17px;height:2px}
   .hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
@@ -572,6 +571,7 @@ body.modal-open .hamburger,body.modal-open .nav-btn{z-index:900}
   flex:1 1 auto;min-height:0;
   max-height:min(380px,50dvh);
   padding-right:18px;
+  scrollbar-gutter:stable;
   overflow-y:auto;
   scrollbar-width:auto;
   scrollbar-color:#ffcc00 #120e2e;
@@ -4792,6 +4792,18 @@ updateNavButtons();
 setActivePage(savedViewState.page);
 render();
 renderBracket();
+(function(){
+  const update = () => {
+    const top = window.visualViewport ? Math.max(0, window.visualViewport.offsetTop) : 0;
+    document.documentElement.style.setProperty('--vv-top', top + 'px');
+  };
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('scroll', update);
+    window.visualViewport.addEventListener('resize', update);
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+})();
 </script>
 </body>
 </html>
