@@ -4099,6 +4099,7 @@ function openSearch(tid, k){
   closeModalSortMenu();
   syncModalSortControl();
   renderResults();
+  requestAnimationFrame(renderResults);
 if(!isTouchDevice()) $('m-input').focus();}
 function searchRegionOrder(entry){
   for(const [regionIndex, [region, subregions]] of Object.entries(REGIONS).entries()){
