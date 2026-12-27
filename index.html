@@ -272,9 +272,9 @@ html.entity-pointer-drag,html.entity-pointer-drag *{user-select:none!important;-
 html.entity-pointer-drag .add-slot:hover:not(.drag-target){border-color:rgba(255,255,255,.25);color:#bbb;filter:none}
 .team-card .team-header .row-grip.drag-target{outline:2px dashed #ffcc00;outline-offset:4px}
 .team-card.roster-dragging-source{opacity:.25}
-.roster-card-drag-ghost{position:fixed;z-index:2000;pointer-events:none;opacity:.9;transform:scale(.98);transform-origin:top left}
+.roster-card-drag-ghost{position:fixed;z-index:2000;pointer-events:none;opacity:.9;transform:scale(.98);transform-origin:top left;will-change:transform}
 .team-card.roster-move-target{outline:3px dashed #ffcc00;outline-offset:4px}
-html.roster-pointer-drag,html.roster-pointer-drag *{user-select:none!important;-webkit-user-select:none!important}
+html.roster-pointer-drag{user-select:none!important;-webkit-user-select:none!important}
 .row.status-very-unlikely{background:rgba(220,72,78,.30);border-bottom-color:rgba(231,112,117,.56)}
 .row.status-unlikely{background:rgba(224,150,76,.24);border-bottom-color:rgba(224,150,76,.45)}
 .row.status-unknown{background:rgba(163,123,218,.24);border-bottom-color:rgba(163,123,218,.45)}
@@ -3467,7 +3467,7 @@ function card(t){
   const head = `<div class="team-header-actions">
       ${transferInfo ? `<button type="button" class="header-action transfer-info-button" data-act="transfer-info" data-t="${esc(t.id)}" aria-label="View transfers and rumors for ${esc(o?.n || 'this team')}" aria-describedby="transfer-popup" aria-expanded="false">i</button>` : ''}
       <button class="header-action del" data-act="delteam" data-t="${esc(t.id)}" title="Delete Roster" aria-label="Delete Roster"><span aria-hidden="true">🗑</span></button>
-      <button type="button" class="header-action move-roster" data-roster-id="${esc(t.id)}" title="Drag to reorder roster" aria-label="Drag to reorder ${esc(o?.n || 'this roster')}"><span aria-hidden="true">↗</span></button>
+      <button type="button" class="header-action move-roster" data-roster-id="${esc(t.id)}" title="Drag to reorder roster" aria-label="Drag to reorder ${esc(o?.n || 'this roster')}"><span aria-hidden="true">${MOVE_ARROW_SVG}</span></button>
     </div>
     <div class="team-identity${o ? '' : ' new-team-identity'}">
       ${o
@@ -4037,7 +4037,7 @@ function showEntityMenu(trigger){
   menu.innerHTML = `<p class="entity-menu-title">${esc(name)} Status</p>
     ${STATUS_OPTIONS.map(status => `<button type="button" class="entity-menu-option${selectedStatus === status.id ? ' selected' : ''}" role="menuitemradio" aria-checked="${selectedStatus === status.id}" data-act="entity-status" data-status="${status.id}" data-t="${esc(t)}" data-k="${k}" data-id="${esc(id)}"><span class="status-dot" data-status="${status.id}"></span>${status.label}</button>`).join('')}
     <div class="entity-menu-divider"></div>
-    <button type="button" class="entity-menu-option" role="menuitem" data-act="move-entity" data-t="${esc(t)}" data-k="${k}" data-id="${esc(id)}"><span class="entity-menu-icon entity-menu-move-icon" aria-hidden="true">↗</span>Move to another slot</button>
+    <button type="button" class="entity-menu-option" role="menuitem" data-act="move-entity" data-t="${esc(t)}" data-k="${k}" data-id="${esc(id)}"><span class="entity-menu-icon entity-menu-move-icon" aria-hidden="true">${MOVE_ARROW_SVG}</span>Move to another slot</button>
     <button type="button" class="entity-menu-option danger" role="menuitem" data-act="remove-entity" data-t="${esc(t)}" data-k="${k}" data-id="${esc(id)}"><span class="entity-menu-icon" aria-hidden="true">×</span>Remove</button>`;
   menu.classList.add('active');
   positionEntityMenu(trigger);
@@ -4634,6 +4634,15 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- events ---------- */
+const MOVE_ARROW_SVG = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function rosterCardAtPoint(x, y){
+  let hit = null;
+  document.querySelectorAll('.team-card[data-roster-id]:not(.roster-card-drag-ghost)').forEach(card => {
+    const r = card.getBoundingClientRect();
+    if(x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) hit = card;
+  });
+  return hit;
+}
 function clearPointerDrag(){
   if(pointerDrag?.ghost) pointerDrag.ghost.remove();
   pointerDrag?.grip.classList.remove('dragging-source');
@@ -4700,13 +4709,14 @@ document.addEventListener('pointermove', e => {
     rosterPointerDrag.ghost.classList.add('roster-card-drag-ghost');
     rosterPointerDrag.ghost.setAttribute('aria-hidden', 'true');
     rosterPointerDrag.ghost.style.width = `${rosterPointerDrag.cardWidth}px`;
+    rosterPointerDrag.ghost.style.left = '0px';
+    rosterPointerDrag.ghost.style.top = '0px';
     rosterPointerDrag.ghost.style.transform = `scale(${rosterPointerDrag.cardScale})`;
     document.body.appendChild(rosterPointerDrag.ghost);
     rosterPointerDrag.card.classList.add('roster-dragging-source');
   }
-  rosterPointerDrag.ghost.style.left = `${rosterPointerDrag.cardLeft + e.clientX - rosterPointerDrag.startX}px`;
-  rosterPointerDrag.ghost.style.top = `${rosterPointerDrag.cardTop + e.clientY - rosterPointerDrag.startY}px`;
-  const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.team-card[data-roster-id]');
+    rosterPointerDrag.ghost.style.transform = `translate(${rosterPointerDrag.cardLeft + e.clientX - rosterPointerDrag.startX}px, ${rosterPointerDrag.cardTop + e.clientY - rosterPointerDrag.startY}px) scale(${rosterPointerDrag.cardScale})`;
+  const target = rosterCardAtPoint(e.clientX, e.clientY);
   const validTarget = target && target.dataset.rosterId !== rosterPointerDrag.sourceId ? target : null;
   document.querySelectorAll('.roster-move-target').forEach(card => { if(card !== validTarget) card.classList.remove('roster-move-target'); });
   validTarget?.classList.add('roster-move-target');
@@ -4714,7 +4724,7 @@ document.addEventListener('pointermove', e => {
 document.addEventListener('pointerup', e => {
   if(!rosterPointerDrag || e.pointerId !== rosterPointerDrag.pointerId) return;
   const drag = rosterPointerDrag;
-  const target = drag.started ? document.elementFromPoint(e.clientX, e.clientY)?.closest('.team-card[data-roster-id]') : null;
+  const target = drag.started ? rosterCardAtPoint(e.clientX, e.clientY) : null;
   clearRosterPointerDrag();
   if(target && target.dataset.rosterId !== drag.sourceId) swapRosterPositions(drag.sourceId, target.dataset.rosterId);
 });
