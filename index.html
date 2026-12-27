@@ -221,6 +221,10 @@ button{font-family:'Lilita One',sans-serif;cursor:pointer}
 .header-action:hover{background:#b71c1c;color:#fff;filter:brightness(1.25)}
 .team-header .del{position:absolute;top:50%;left:8px;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid #555;color:#fff;padding:0}
 .team-header .del:hover{background:#b71c1c;border-color:#b71c1c;color:#fff;filter:brightness(1.25)}
+.team-header .move-roster{position:absolute;left:8px;bottom:5px;width:28px;height:28px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#fff;font-size:20px;line-height:1;opacity:0;pointer-events:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.team-header:hover .move-roster,.team-header:focus-within .move-roster{opacity:1;pointer-events:auto}
+.team-header .move-roster:hover,.team-header .move-roster:active{background:transparent;border:0;color:#ffcc00;filter:none}
+.team-header .move-roster:active{cursor:grabbing}
 .team-header .add-org{font-size:13px;padding:4px 10px;margin-top:2px}
 .card-tabs{display:flex;background:#1a1438;border-bottom:2px solid rgba(0,0,0,.5)}
 .card-tab{flex:1;padding:8px;font-size:15px;background:transparent;color:#aaa;border:none;text-transform:uppercase;transition:.2s}
@@ -267,6 +271,10 @@ body.no-fx .team-card .row .ach-list{transition:none!important}
 html.entity-pointer-drag,html.entity-pointer-drag *{user-select:none!important;-webkit-user-select:none!important}
 html.entity-pointer-drag .add-slot:hover:not(.drag-target){border-color:rgba(255,255,255,.25);color:#bbb;filter:none}
 .team-card .team-header .row-grip.drag-target{outline:2px dashed #ffcc00;outline-offset:4px}
+.team-card.roster-dragging-source{opacity:.25}
+.roster-card-drag-ghost{position:fixed;z-index:2000;pointer-events:none;opacity:.9;transform:scale(.98);transform-origin:top left}
+.team-card.roster-move-target{outline:3px dashed #ffcc00;outline-offset:4px}
+html.roster-pointer-drag,html.roster-pointer-drag *{user-select:none!important;-webkit-user-select:none!important}
 .row.status-very-unlikely{background:rgba(220,72,78,.30);border-bottom-color:rgba(231,112,117,.56)}
 .row.status-unlikely{background:rgba(224,150,76,.24);border-bottom-color:rgba(224,150,76,.45)}
 .row.status-unknown{background:rgba(163,123,218,.24);border-bottom-color:rgba(163,123,218,.45)}
@@ -460,6 +468,7 @@ button.ach.has-img:hover{border-color:#ffcc00}
 }
 @media (hover:none){
   .header-action{opacity:1;pointer-events:auto}
+  .team-header .move-roster{opacity:1;pointer-events:auto}
   .team-card .row .x{opacity:1;visibility:visible;pointer-events:auto;transition:none}
   .team-card .row .ach-list{margin-right:30px;transition:none}
   button.ach.selected,button.ach.selected:hover{border-color:#ffcc00;box-shadow:0 0 8px 2px #ffcc00;filter:brightness(1.25)}
@@ -2884,6 +2893,7 @@ function sanitize(s){
       });
     }
   });
+  if(Array.isArray(s.rosterOrder)) s.rosterOrder = normalizeRosterOrder(s.teams, s.rosterOrder);
   return s;
 }
 const saved = load();
@@ -2902,6 +2912,7 @@ let m = null;
 let openEntityMenu = null;
 let movingEntity = null;
 let pointerDrag = null;
+let rosterPointerDrag = null;
 let activeAchievementButton = null;
 let activeTransferButton = null;
 const popupLayouts = new WeakMap();
@@ -3414,7 +3425,7 @@ function creationOrderKey(team, index){
   }
   return [2, index, 0, 0];
 }
-function oldestFirst(teams){
+function defaultOldestFirst(teams){
   return teams.map((team, index) => ({ team, key:creationOrderKey(team, index) }))
     .sort((left, right) => {
       for(let index = 0; index < left.key.length; index++){
@@ -3424,6 +3435,26 @@ function oldestFirst(teams){
       return 0;
     })
     .map(entry => entry.team);
+}
+function normalizeRosterOrder(teams, order){
+  const validIds = new Set(teams.map(team => team.id));
+  const result = [...new Set(order.filter(id => validIds.has(id)))];
+  const included = new Set(result);
+  const defaultOrder = defaultOldestFirst(teams);
+  for(let index = 0; index < defaultOrder.length; index++){
+    const id = defaultOrder[index].id;
+    if(included.has(id)) continue;
+    const nextId = defaultOrder.slice(index + 1).map(team => team.id).find(next => included.has(next));
+    result.splice(nextId ? result.indexOf(nextId) : result.length, 0, id);
+    included.add(id);
+  }
+  return result;
+}
+function oldestFirst(teams){
+  const ordered = defaultOldestFirst(teams);
+  if(!Array.isArray(state.rosterOrder)) return ordered;
+  const positions = new Map(state.rosterOrder.map((id, index) => [id, index]));
+  return ordered.sort((left, right) => positions.get(left.id) - positions.get(right.id));
 }
 function newestFirst(teams){
   return oldestFirst(teams).reverse();
@@ -3435,7 +3466,8 @@ function card(t){
   const logo = o && o.logo ? `<img src="${esc(o.logo)}" alt="">` : '<span>LOGO</span>';
   const head = `<div class="team-header-actions">
       ${transferInfo ? `<button type="button" class="header-action transfer-info-button" data-act="transfer-info" data-t="${esc(t.id)}" aria-label="View transfers and rumors for ${esc(o?.n || 'this team')}" aria-describedby="transfer-popup" aria-expanded="false">i</button>` : ''}
-      <button class="header-action del" data-act="delteam" data-t="${t.id}" title="Delete Roster" aria-label="Delete Roster"><span aria-hidden="true">🗑</span></button>
+      <button class="header-action del" data-act="delteam" data-t="${esc(t.id)}" title="Delete Roster" aria-label="Delete Roster"><span aria-hidden="true">🗑</span></button>
+      <button type="button" class="header-action move-roster" data-roster-id="${esc(t.id)}" title="Drag to reorder roster" aria-label="Drag to reorder ${esc(o?.n || 'this roster')}"><span aria-hidden="true">↗</span></button>
     </div>
     <div class="team-identity${o ? '' : ' new-team-identity'}">
       ${o
@@ -3457,7 +3489,7 @@ function card(t){
   }).join('');
   for(let i = ids.length; i < SLOTS[tab]; i++)
     body += `<button type="button" class="add-slot${movingEntity && canMoveEntityTo(movingEntity, t.id, tab, ids.length) ? ' move-target' : ''}" data-act="add" data-t="${esc(t.id)}" data-k="${kind}" data-slot-team="${esc(t.id)}" data-slot-kind="${tab}" data-slot-index="${ids.length}">+ add ${kind}</button>`;
-  return `<div class="team-card">
+  return `<div class="team-card" data-roster-id="${esc(t.id)}">
     <div class="team-header">${head}</div>
     <div class="card-tabs">
       <button class="card-tab${tab === 'players' ? ' active' : ''}" data-act="tab" data-t="${t.id}" data-id="players">Players</button>
@@ -4530,7 +4562,7 @@ window.visualViewport?.addEventListener('resize', () => schedulePopupUpdate(true
 /* ---------- undo / redo ---------- */
 const HISTORY_LIMIT = 100;
 let undoStack = [], redoStack = [];
-const snapshot = () => JSON.stringify({ teams: state.teams, n: state.n });
+const snapshot = () => JSON.stringify({ teams: state.teams, n: state.n, rosterOrder: state.rosterOrder });
 function remember(){
   undoStack.push(snapshot());
   if(undoStack.length > HISTORY_LIMIT) undoStack.shift();
@@ -4539,7 +4571,7 @@ function remember(){
 }
 function restoreSnapshot(json){
   const s = JSON.parse(json);
-  state = sanitize({ teams: s.teams, n: s.n });
+  state = sanitize({ teams: s.teams, n: s.n, rosterOrder: s.rosterOrder });
   save(); render();
 }
 const bkUndoStack = [], bkRedoStack = [];
@@ -4609,10 +4641,86 @@ function clearPointerDrag(){
   pointerDrag = null;
   document.querySelectorAll('.drag-target').forEach(slot => slot.classList.remove('drag-target'));
 }
+function clearRosterPointerDrag(){
+  if(rosterPointerDrag?.ghost) rosterPointerDrag.ghost.remove();
+  rosterPointerDrag?.card.classList.remove('roster-dragging-source');
+  document.documentElement.classList.remove('roster-pointer-drag');
+  rosterPointerDrag = null;
+  document.querySelectorAll('.roster-move-target').forEach(card => card.classList.remove('roster-move-target'));
+}
+function swapRosterPositions(sourceId, targetId){
+  if(!sourceId || !targetId || sourceId === targetId) return;
+  const order = Array.isArray(state.rosterOrder)
+    ? normalizeRosterOrder(state.teams, state.rosterOrder)
+    : defaultOldestFirst(state.teams).map(team => team.id);
+  const sourceIndex = order.indexOf(sourceId), targetIndex = order.indexOf(targetId);
+  if(sourceIndex < 0 || targetIndex < 0) return;
+  remember();
+  [order[sourceIndex], order[targetIndex]] = [order[targetIndex], order[sourceIndex]];
+  state.rosterOrder = order;
+  save();
+  renderGrid();
+}
 function slotAtPoint(x, y, entity){
   const target = document.elementFromPoint(x, y)?.closest('.row[data-slot-team], .add-slot[data-slot-team], .team-header .row-grip[data-slot-kind="org"]');
   return target && canMoveEntityTo(entity, target.dataset.slotTeam, target.dataset.slotKind, Number(target.dataset.slotIndex)) ? target : null;
 }
+document.addEventListener('pointerdown', e => {
+  const trigger = e.target.closest('.move-roster[data-roster-id]');
+  if(!trigger || movingEntity || pointerDrag || rosterPointerDrag || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const card = trigger.closest('.team-card[data-roster-id]');
+  if(!card) return;
+  e.preventDefault();
+  const cardRect = card.getBoundingClientRect();
+  const style = getComputedStyle(card);
+  rosterPointerDrag = {
+    pointerId:e.pointerId,
+    startX:e.clientX,
+    startY:e.clientY,
+    started:false,
+    trigger,
+    card,
+    cardLeft:cardRect.left,
+    cardTop:cardRect.top,
+    cardWidth:cardRect.width / (Number.parseFloat(style.zoom) || 1),
+    cardScale:Number.parseFloat(style.zoom) || 1,
+    ghost:null,
+    sourceId:trigger.dataset.rosterId
+  };
+  trigger.setPointerCapture?.(e.pointerId);
+  document.documentElement.classList.add('roster-pointer-drag');
+});
+document.addEventListener('pointermove', e => {
+  if(!rosterPointerDrag || e.pointerId !== rosterPointerDrag.pointerId) return;
+  if(!rosterPointerDrag.started && Math.hypot(e.clientX - rosterPointerDrag.startX, e.clientY - rosterPointerDrag.startY) < 6) return;
+  rosterPointerDrag.started = true;
+  if(!rosterPointerDrag.ghost){
+    rosterPointerDrag.ghost = rosterPointerDrag.card.cloneNode(true);
+    rosterPointerDrag.ghost.classList.remove('roster-dragging-source');
+    rosterPointerDrag.ghost.classList.add('roster-card-drag-ghost');
+    rosterPointerDrag.ghost.setAttribute('aria-hidden', 'true');
+    rosterPointerDrag.ghost.style.width = `${rosterPointerDrag.cardWidth}px`;
+    rosterPointerDrag.ghost.style.transform = `scale(${rosterPointerDrag.cardScale})`;
+    document.body.appendChild(rosterPointerDrag.ghost);
+    rosterPointerDrag.card.classList.add('roster-dragging-source');
+  }
+  rosterPointerDrag.ghost.style.left = `${rosterPointerDrag.cardLeft + e.clientX - rosterPointerDrag.startX}px`;
+  rosterPointerDrag.ghost.style.top = `${rosterPointerDrag.cardTop + e.clientY - rosterPointerDrag.startY}px`;
+  const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.team-card[data-roster-id]');
+  const validTarget = target && target.dataset.rosterId !== rosterPointerDrag.sourceId ? target : null;
+  document.querySelectorAll('.roster-move-target').forEach(card => { if(card !== validTarget) card.classList.remove('roster-move-target'); });
+  validTarget?.classList.add('roster-move-target');
+});
+document.addEventListener('pointerup', e => {
+  if(!rosterPointerDrag || e.pointerId !== rosterPointerDrag.pointerId) return;
+  const drag = rosterPointerDrag;
+  const target = drag.started ? document.elementFromPoint(e.clientX, e.clientY)?.closest('.team-card[data-roster-id]') : null;
+  clearRosterPointerDrag();
+  if(target && target.dataset.rosterId !== drag.sourceId) swapRosterPositions(drag.sourceId, target.dataset.rosterId);
+});
+document.addEventListener('pointercancel', e => {
+  if(rosterPointerDrag && e.pointerId === rosterPointerDrag.pointerId) clearRosterPointerDrag();
+});
 document.addEventListener('pointerdown', e => {
   const grip = e.target.closest('.row-grip[data-slot-team]');
   if(!grip || movingEntity || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -4721,13 +4829,19 @@ document.addEventListener('click', e => {
       team[k] = team[k].filter(x => x !== id);
       if(team.statuses?.[k]) delete team.statuses[k][id];
       save(); renderGrid(); break;
-    case 'delteam':   remember(); state.teams = state.teams.filter(x => x.id !== t); save(); renderGrid(); break;
+    case 'delteam':
+      remember();
+      state.teams = state.teams.filter(x => x.id !== t);
+      if(Array.isArray(state.rosterOrder)) state.rosterOrder = state.rosterOrder.filter(id => id !== t);
+      save(); renderGrid(); break;
     case 'removeorg': remember(); team.org = null; save(); renderGrid(); break;
     case 'newteam': {
       remember();
       const homeRegion = main === 'All Regions' ? null : main;
       const teamSub = sub !== 'All' ? sub : homeRegion ? CHAMPIONSHIP_BY_REGION[homeRegion] : null;
-      state.teams.unshift({ id:'u' + state.n, createdAt:Date.now(), creationSequence:state.n++, org:null, sub:teamSub, homeRegion, players:[], staff:[] });
+      const id = 'u' + state.n;
+      state.teams.unshift({ id, createdAt:Date.now(), creationSequence:state.n++, org:null, sub:teamSub, homeRegion, players:[], staff:[] });
+      if(Array.isArray(state.rosterOrder)) state.rosterOrder.unshift(id);
       save(); render(); break;
     }
     case 'export': exportVisibleRosters(); break;
@@ -4755,7 +4869,10 @@ document.addEventListener('click', e => {
         if(!ok) return;
         remember();
         if(resetAll) state = { teams:clone(OFFICIAL), n:1 };
-        else state.teams = resetTeamsForScope(state.teams, resetRegion, resetLeague);
+        else{
+          state.teams = resetTeamsForScope(state.teams, resetRegion, resetLeague);
+          if(Array.isArray(state.rosterOrder)) state.rosterOrder = normalizeRosterOrder(state.teams, state.rosterOrder);
+        }
         save();
         render();
       });
