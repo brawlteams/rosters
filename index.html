@@ -794,6 +794,7 @@ button.wf-team[data-act]:hover{background:#2b2254}
   flex-wrap:nowrap;
   padding:24px 20px 26px;
   margin:-24px 0 -28px;
+  position:relative;z-index:1;
 }
 .subtab-container.all-regions{min-height:var(--logo-h)}
 .subtab-container.desktop-tabs{margin:-36px 0 -22px}
@@ -2462,7 +2463,7 @@ const DB = {
     dorian: {n:'Dorian', role:'HC', sub:'Championship EMEA', cc:'IT', ach:[]},
     lollo: {n:'Lollo', role:'M', sub:'Championship North America', cc:'IT', ach:[]},
     inso: {n:'Inso', role:'HC/AC', sub:'Championship EMEA', cc:'IT', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'Inso won the World Finals 2023 in Jönköping🇸🇪 as a head coach'}]},
-    abdzz: {n:'Abdzz', role:'A', sub:'Championship China', cc:'ES', ach:[]},
+    abdzz: {n:'Abdzz', role:'A', sub:'Challengers DACH', cc:'ES', ach:[]},
     drizz: {n:'Drizz', role:'A', sub:'Championship North America', cc:'MA', ach:[]},
     lexus: {n:'Lexus', role:'M', sub:'Championship North America', cc:'MA', ach:[]},
     domori: {n:'Domori', role:'A', sub:'Challengers EMEA', cc:'PL', ach:[]},
@@ -4366,7 +4367,8 @@ function nameOverflows(el){
 function fitPlayerNames(){
   const b = document.body;
   b.classList.add('fitting', 'no-fx');
-  document.querySelectorAll('.team-card .row .nm, .res .nm').forEach(el => {
+    const searchNames = window.matchMedia('(max-width:600px)').matches ? ', .res .nm' : '';
+  document.querySelectorAll('.team-card .row .nm' + searchNames).forEach(el => {
     el.style.fontSize = '';
     let fs = parseFloat(getComputedStyle(el).fontSize);
     while(nameOverflows(el) && fs > 7){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
@@ -4752,7 +4754,7 @@ function schedulePopupUpdate(remeasure = false){
     }
   });
 }
-document.addEventListener('scroll', () => schedulePopupUpdate(), { passive:true, capture:true });
+document.addEventListener('scroll', () => { if(activeAchievementButton || activeTransferButton || openEntityMenu) schedulePopupUpdate(); }, { passive:true, capture:true });
 window.visualViewport?.addEventListener('scroll', () => schedulePopupUpdate(), { passive:true });
 window.addEventListener('resize', () => schedulePopupUpdate(true), { passive:true });
 window.visualViewport?.addEventListener('resize', () => schedulePopupUpdate(true), { passive:true });
