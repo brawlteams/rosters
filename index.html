@@ -2451,6 +2451,7 @@ const DB = {
     aokiji: {n:'Aokiji', role:'HC', sub:'Challengers APAC', cc:'SA', ach:[]},
     topkilz247: {n:'Topkilz247', role:'HC', sub:'Challengers APAC', cc:'IN', ach:[]},
     mooheemom: {n:'Mooheemom', role:'HC', sub:'Challengers Korea', cc:'KR', ach:[]},
+    bearguba: {n:'Bearguba', role:'M', sub:'Challengers Korea', cc:'HK', ach:[]},
 
     leightox: {n:'Leightox', role:'A', sub:'Championship APAC', cc:'PL', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'Leightox won the World Finals 2023 in Jönköping🇸🇪 as an analyst'}]},
     lukluk23: {n:'Lukluk23', role:'A', sub:'Championship APAC', cc:'DE', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Lukluk23 earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as an analyst'}]},
@@ -2561,6 +2562,7 @@ const DB = {
     sandia: {n:'Sandia', role:'M', sub:'Challengers South America West', cc:'CL', ach:[]},
     rookie: {n:'Rookie', role:'M', sub:'Championship South America', cc:'PE', ach:[]},
     suxxtaf: {n:'Suxxtaf', role:'HC', sub:'Championship South America', cc:'UY', ach:[]},
+    luigi: {n:'Luigi', role:'A', sub:'Challengers Korea', cc:'VE', ach:[]},
 
     killer: {n:'Killer', role:'HC', sub:'Championship South America', cc:'GT', ach:[]},
     og: {n:'OG', role:'HC', sub:'Championship North America', cc:'CA', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'OG earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}]},
@@ -2792,7 +2794,7 @@ const OFFICIAL = [
   {id:'o13', org:'rntx', sub:'Challengers APAC',  players:['sergeant', 'x9jay', 'walkthrough'], staff:['stardragon']},
   {id:'o14', org:'slg', sub:'Challengers APAC',  players:['trashant', 'raw', 'ash_king'], staff:['spark']},
   {id:'o74', org:'', sub:'Championship APAC',  players:['milkreo', 'melty', 'naipishu'], staff:['sebas']},
-  {id:'o81', org:'ovc', sub:'Challengers Korea',  players:['banchan', 'habin', 'ga0r2'], staff:['mooheemom']},
+  {id:'o81', org:'ovc', sub:'Challengers Korea',  players:['banchan', 'habin', 'ga0r2'], staff:['mooheemom', 'luigi', 'bearguba']},
 
   {id:'o15', org:'fut', sub:'Championship EMEA',  players:['angelboy', 'guesti', 'nob'], staff:['ricky', 'mighty']},
   {id:'o16', org:'hmb', sub:'Championship EMEA',  players:['symantec', 'lukii', 'boss'], staff:['canaan', 'vid']},
@@ -4348,9 +4350,8 @@ function orgNameOverflows(el){
   const r = document.createRange();
   r.selectNodeContents(el);
   const textW = r.getBoundingClientRect().width;
-  const ls = parseFloat(getComputedStyle(el).letterSpacing) || 0;
-  const avail = el.parentElement.clientWidth;
-  return textW + ls + 3 > avail || el.scrollWidth > el.clientWidth;
+  const avail = el.parentElement.getBoundingClientRect().width;
+  return textW > avail - 1;
 }
 function fitOrgNames(){
   document.querySelectorAll('.team-name').forEach(el => {
