@@ -274,6 +274,9 @@ html.entity-pointer-drag .add-slot:hover:not(.drag-target){border-color:rgba(255
 .team-card.roster-dragging-source{opacity:.25}
 .roster-card-drag-ghost{position:fixed;z-index:2000;pointer-events:none;opacity:.9;transform:scale(.98);transform-origin:top left;will-change:transform}
 .team-card.roster-move-target{outline:3px dashed #ffcc00;outline-offset:4px}
+.roster-insert-indicator{position:fixed;z-index:2001;display:none;pointer-events:none}
+.roster-insert-indicator.vertical{width:0;border-left:3px dashed #ffcc00}
+.roster-insert-indicator.horizontal{height:0;border-top:3px dashed #ffcc00}
 html.roster-pointer-drag{user-select:none!important;-webkit-user-select:none!important}
 .row.status-very-unlikely{background:rgba(220,72,78,.30);border-bottom-color:rgba(231,112,117,.56)}
 .row.status-unlikely{background:rgba(224,150,76,.24);border-bottom-color:rgba(224,150,76,.45)}
@@ -831,7 +834,7 @@ html,body,#bracket-page{overflow-x:clip}
 .tp-btn:hover{filter:none}
 .tp-btn:active{transform:scale(.95)}
 .tp-btn:focus-visible{outline:2px solid #ffcc00;outline-offset:4px}
-.tp-art{position:relative;display:flex;flex:0 0 100px;align-items:center;justify-content:center;width:100px;height:100px}
+.tp-art{position:relative;display:flex;flex:0 0 100px;align-items:center;justify-content:center;width:100px;height:100px;pointer-events:none}
 .tp-art img{position:absolute;inset:0;display:block;width:100px;height:100px;object-fit:contain;transition:opacity .15s}
 .tp-logo-base{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
 .tp-logo-hover{opacity:0}
@@ -2492,7 +2495,7 @@ const DB = {
 
     leightox: {n:'Leightox', role:'A', sub:'Championship APAC', cc:'PL', ach:[{logo:'img/tournaments/wf2023.png', event:'World Finals 2023', t:'Leightox won the World Finals 2023 in Jönköping🇸🇪 as an analyst'}]},
     lukluk23: {n:'Lukluk23', role:'A', sub:'Championship APAC', cc:'DE', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Lukluk23 earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as an analyst'}]},
-    nikounaki: {n:'Nikounaki', role:'HC', sub:'Challengers France', cc:'BE', ach:[]},
+    nikounaki: {n:'Nikounaki', role:'HC/M', sub:'Challengers France', cc:'BE', ach:[]},
     plantyse: {n:'Plantyse', role:'A', sub:'Championship EMEA', cc:'BG', ach:[]},
     vxnkuu: {n:'Vxnkuu', role:'M', sub:'Challengers EMEA', cc:'BG', ach:[]},
     xiaku: {n:'Xiaku', role:'A', sub:'Challengers EMEA', cc:'CZ', ach:[]},
@@ -2508,7 +2511,7 @@ const DB = {
     abdzz: {n:'Abdzz', role:'A', sub:'Challengers DACH', cc:'ES', ach:[]},
     drizz: {n:'Drizz', role:'A', sub:'Championship North America', cc:'MA', ach:[]},
     lexus: {n:'Lexus', role:'M', sub:'Championship North America', cc:'MA', ach:[]},
-    domori: {n:'Domori', role:'A', sub:'Challengers EMEA', cc:'PL', ach:[]},
+    domori: {n:'Domori', role:'A/M', sub:'Challengers EMEA', cc:'PL', ach:[]},
     kapi: {n:'Kapi', role:'HC', sub:'Championship North America', cc:'PL', ach:[]},
     kvalafar: {n:'KValafar', role:'M', sub:'Championship EMEA', cc:'PT', ach:[]},
     kiko: {n:'Kiko', role:'M', sub:'Challengers APAC', cc:'PT', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Kiko earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷 as a manager'}]},
@@ -2574,6 +2577,7 @@ const DB = {
     river: {n:'River', role:'M', sub:'Challengers Southern Europe', cc:'ES', ach:[]},
     gaetan: {n:'Gaetan', role:'M', sub:'Challengers France', cc:'FR', ach:[]},
     tomzy: {n:'Tomzy', role:'M', sub:'Championship North America', cc:'GB', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Tomzy earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]},
+    ciro: {n:'Ciro', role:'HC', sub:'Championship North America', cc:'RS', ach:[]},
 
     sebas: {n:'Sebas', role:'HC', sub:'Championship APAC', cc:'CO', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱 as an analyst'}, {logo:'img/tournaments/lcq2024.png', event:'Last Chance Qualifier 2024', t:'Sebas earned a Golden Ticket at the Last Chance Qualifier 2024 in Cologne🇩🇪 as a head coach'}]},
     joaking: {n:'Joaking', role:'HC', sub:'Challengers South America West', cc:'AR', ach:[]},
@@ -2892,7 +2896,7 @@ const OFFICIAL = [
   {id:'o48', org:'twl', sub:'Championship North America',  players:['sunnyy', 'optical', 'sadtaxi'], staff:['kathy']},
   {id:'o50', org:'da', sub:'Championship North America',  players:['razuen', 'godnoob'], staff:[]},
   {id:'o51', org:'mtry', sub:'Championship North America',  players:['jared', 'grezze', 'resic'], staff:['abdzz']},
-  {id:'o57', org:'utp', sub:'Championship North America',  players:['junnie', 'winq', 'david_2'], staff:['lux']},
+  {id:'o57', org:'', sub:'Championship North America',  players:['kayjayoh', 'david_2', 'nerf'], staff:['nikounaki']},
   {id:'o70', org:'', sub:'Championship North America',  players:['math', 'kirito', 'zee'], staff:['madmax']},
   {id:'o71', org:'lime', sub:'Championship North America',  players:['pierre', 'pika'], staff:[]},
   {id:'o72', org:'', sub:'Championship North America',  players:['darkwolf', 'polone', 'akeno'], staff:[]},
@@ -2956,12 +2960,11 @@ const TRANSFER_INFO = {
   o42: { transfers:['Lxffy leaves and becomes F/A', 'Sugus (A) leaves and becomes F/A', 'Duckie remains under contract with Vatic Esports, but joins the Tribe Gaming roster', 'Zhar (M) joins'], rumors:['Tribe Gaming releases the roster'] },
   o43: { transfers:['Lexus (M) leaves and becomes F/A', 'Inso (AC) joins', 'Quinaia (A) leaves and becomes F/A', 'Team Elektros releases the roster'], rumors:['The roster is acquired by Leviatan'] },
   o44: { transfers:['Bobby leaves and retires','KDS Esports releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another EMEA team', 'Bobby joins back', 'Junnie joins'] },
-  o45: { transfers:['Drizz (A) leaves and becomes F/A', 'Belal leaves for Judgement Day', 'Duckie remains under contract with Vatic Esports, but leaves for the Tribe Gaming roster', 'Lotus (HC) leaves for a new EMEA team'], rumors:['Chino joins', 'Winq joins'] },
+  o45: { transfers:['Drizz (A) leaves and becomes F/A', 'Belal leaves for Judgement Day', 'Duckie remains under contract with Vatic Esports, but leaves for the Tribe Gaming roster', 'Lotus (HC) leaves for a new EMEA team'], rumors:['Chino joins', 'Winq joins', 'Lux (A) joins'] },
   o46: { transfers:['Rafiki leaves and becomes F/A', 'ToxicAsher joins', 'CosmicDoughnut (HC) joins'], rumors:[] },
-  o47: { transfers:[], rumors:['The roster is signed by Wildcard'] },
+  o47: { transfers:[], rumors:['Ciro (HC) joins', 'Peri (A) joins', 'Domori (M) joins', 'The roster is signed by Wildcard'] },
   o50: { transfers:['David leaves and becomes F/A'], rumors:[] },
   o51: { transfers:['Samuelito leaves and becomes F/A', 'Resic joins', 'Abdzz (A) joins'], rumors:[] },
-  o57: { transfers:[], rumors:['Junnie leaves for another NA team', 'Winq leaves for Vatic Esports', 'David leaves for a new NA team', 'Lux (A) leaves'] },
   o71: { transfers:['Lukiebear leaves to coach KDS Esports'], rumors:[] },
   o72: { transfers:['Legacy Academy releases the roster'], rumors:[] },
 
@@ -5139,13 +5142,55 @@ document.addEventListener('keydown', e => {
 
 /* ---------- events ---------- */
 const MOVE_ARROW_SVG = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function rosterCardAtPoint(x, y){
-  let hit = null;
-  document.querySelectorAll('.team-card[data-roster-id]:not(.roster-card-drag-ghost)').forEach(card => {
+function rosterDropTargetAtPoint(x, y, sourceId){
+  const allCards = [...document.querySelectorAll('.team-card[data-roster-id]:not(.roster-card-drag-ghost)')];
+  const sourceCard = allCards.find(card => card.dataset.rosterId === sourceId);
+  const containsPoint = card => {
     const r = card.getBoundingClientRect();
-    if(x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) hit = card;
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  };
+  if(sourceCard && containsPoint(sourceCard)) return { type:'source', indicatorCard:null };
+  const targetCard = allCards.find(card => card !== sourceCard && containsPoint(card));
+  if(targetCard) return { type:'swap', targetCard, indicatorCard:targetCard };
+  const cards = allCards.filter(card => card !== sourceCard);
+  const beforeCard = cards.find(card => {
+    const r = card.getBoundingClientRect();
+    const centerX = (r.left + r.right) / 2;
+    return y < r.top || (y <= r.bottom && x < centerX);
   });
-  return hit;
+  const beforeIndex = beforeCard ? cards.indexOf(beforeCard) : cards.length;
+  const previousCard = cards[beforeIndex - 1];
+  let indicator = null;
+  if(previousCard && beforeCard){
+    const previousRect = previousCard.getBoundingClientRect();
+    const beforeRect = beforeCard.getBoundingClientRect();
+    if(Math.abs(previousRect.top - beforeRect.top) <= 1){
+      indicator = {
+        direction:'vertical',
+        left:(previousRect.right + beforeRect.left) / 2,
+        top:Math.min(previousRect.top, beforeRect.top),
+        height:Math.max(previousRect.bottom, beforeRect.bottom) - Math.min(previousRect.top, beforeRect.top)
+      };
+    }else{
+      indicator = {
+        direction:'horizontal',
+        left:Math.min(previousRect.left, beforeRect.left),
+        top:(previousRect.bottom + beforeRect.top) / 2,
+        width:Math.max(previousRect.right, beforeRect.right) - Math.min(previousRect.left, beforeRect.left)
+      };
+    }
+  }else if(beforeCard){
+    const r = beforeCard.getBoundingClientRect();
+    indicator = { direction:'vertical', left:r.left, top:r.top, height:r.height };
+  }else if(previousCard){
+    const r = previousCard.getBoundingClientRect();
+    indicator = { direction:'vertical', left:r.right, top:r.top, height:r.height };
+  }
+  return {
+    type:'insert',
+    beforeId:beforeCard?.dataset.rosterId || null,
+    indicator
+  };
 }
 function clearPointerDrag(){
   if(pointerDrag?.ghost) pointerDrag.ghost.remove();
@@ -5156,20 +5201,38 @@ function clearPointerDrag(){
 }
 function clearRosterPointerDrag(){
   if(rosterPointerDrag?.ghost) rosterPointerDrag.ghost.remove();
+  if(rosterPointerDrag?.indicator) rosterPointerDrag.indicator.remove();
   rosterPointerDrag?.card.classList.remove('roster-dragging-source');
   document.documentElement.classList.remove('roster-pointer-drag');
   rosterPointerDrag = null;
   document.querySelectorAll('.roster-move-target').forEach(card => card.classList.remove('roster-move-target'));
+}
+function insertRosterAtPosition(sourceId, beforeId){
+  if(!sourceId) return;
+  const order = Array.isArray(state.rosterOrder)
+    ? normalizeRosterOrder(state.teams, state.rosterOrder)
+    : defaultOldestFirst(state.teams).map(team => team.id);
+  if(!order.includes(sourceId)) return;
+  const nextOrder = order.filter(id => id !== sourceId);
+  const insertAt = beforeId ? nextOrder.indexOf(beforeId) : nextOrder.length;
+  if(insertAt < 0) return;
+  nextOrder.splice(insertAt, 0, sourceId);
+  if(nextOrder.every((id, index) => id === order[index])) return;
+  remember();
+  state.rosterOrder = nextOrder;
+  save();
+  renderGrid();
 }
 function swapRosterPositions(sourceId, targetId){
   if(!sourceId || !targetId || sourceId === targetId) return;
   const order = Array.isArray(state.rosterOrder)
     ? normalizeRosterOrder(state.teams, state.rosterOrder)
     : defaultOldestFirst(state.teams).map(team => team.id);
-  const sourceIndex = order.indexOf(sourceId), targetIndex = order.indexOf(targetId);
+  const sourceIndex = order.indexOf(sourceId);
+  const targetIndex = order.indexOf(targetId);
   if(sourceIndex < 0 || targetIndex < 0) return;
-  remember();
   [order[sourceIndex], order[targetIndex]] = [order[targetIndex], order[sourceIndex]];
+  remember();
   state.rosterOrder = order;
   save();
   renderGrid();
@@ -5198,6 +5261,7 @@ document.addEventListener('pointerdown', e => {
     cardWidth:cardRect.width / (Number.parseFloat(style.zoom) || 1),
     cardScale:Number.parseFloat(style.zoom) || 1,
     ghost:null,
+    indicator:null,
     sourceId:trigger.dataset.rosterId
   };
   trigger.setPointerCapture?.(e.pointerId);
@@ -5217,20 +5281,42 @@ document.addEventListener('pointermove', e => {
     rosterPointerDrag.ghost.style.top = '0px';
     rosterPointerDrag.ghost.style.transform = `scale(${rosterPointerDrag.cardScale})`;
     document.body.appendChild(rosterPointerDrag.ghost);
+    rosterPointerDrag.indicator = document.createElement('div');
+    rosterPointerDrag.indicator.className = 'roster-insert-indicator';
+    rosterPointerDrag.indicator.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(rosterPointerDrag.indicator);
     rosterPointerDrag.card.classList.add('roster-dragging-source');
   }
     rosterPointerDrag.ghost.style.transform = `translate(${rosterPointerDrag.cardLeft + e.clientX - rosterPointerDrag.startX}px, ${rosterPointerDrag.cardTop + e.clientY - rosterPointerDrag.startY}px) scale(${rosterPointerDrag.cardScale})`;
-  const target = rosterCardAtPoint(e.clientX, e.clientY);
-  const validTarget = target && target.dataset.rosterId !== rosterPointerDrag.sourceId ? target : null;
-  document.querySelectorAll('.roster-move-target').forEach(card => { if(card !== validTarget) card.classList.remove('roster-move-target'); });
-  validTarget?.classList.add('roster-move-target');
+  const dropTarget = rosterDropTargetAtPoint(e.clientX, e.clientY, rosterPointerDrag.sourceId);
+    document.querySelectorAll('.roster-move-target').forEach(card => card.classList.remove('roster-move-target'));
+    if(dropTarget.type === 'swap'){
+      dropTarget.targetCard.classList.add('roster-move-target');
+      rosterPointerDrag.indicator.style.display = 'none';
+    }else if(dropTarget.type === 'insert' && dropTarget.indicator){
+      const indicator = rosterPointerDrag.indicator;
+      indicator.className = `roster-insert-indicator ${dropTarget.indicator.direction}`;
+      indicator.style.left = `${dropTarget.indicator.left}px`;
+      indicator.style.top = `${dropTarget.indicator.top}px`;
+      if(dropTarget.indicator.direction === 'vertical'){
+        indicator.style.height = `${dropTarget.indicator.height}px`;
+        indicator.style.width = '';
+      }else{
+        indicator.style.width = `${dropTarget.indicator.width}px`;
+        indicator.style.height = '';
+      }
+      indicator.style.display = 'block';
+    }else{
+      rosterPointerDrag.indicator.style.display = 'none';
+  }
 });
 document.addEventListener('pointerup', e => {
   if(!rosterPointerDrag || e.pointerId !== rosterPointerDrag.pointerId) return;
   const drag = rosterPointerDrag;
-  const target = drag.started ? rosterCardAtPoint(e.clientX, e.clientY) : null;
+  const dropTarget = drag.started ? rosterDropTargetAtPoint(e.clientX, e.clientY, drag.sourceId) : null;
   clearRosterPointerDrag();
-  if(target && target.dataset.rosterId !== drag.sourceId) swapRosterPositions(drag.sourceId, target.dataset.rosterId);
+  if(dropTarget?.type === 'swap') swapRosterPositions(drag.sourceId, dropTarget.targetCard.dataset.rosterId);
+  else if(dropTarget?.type === 'insert') insertRosterAtPosition(drag.sourceId, dropTarget.beforeId);
 });
 document.addEventListener('pointercancel', e => {
   if(rosterPointerDrag && e.pointerId === rosterPointerDrag.pointerId) clearRosterPointerDrag();
