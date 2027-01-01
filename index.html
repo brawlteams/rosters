@@ -826,8 +826,8 @@ button.wf-team[data-act]:hover{background:#2b2254}
 html,body,#bracket-page{overflow-x:clip}
 
 /* ===== TOURNAMENT PICKER + BSC INVITATIONALS ===== */
-.tournament-picker{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 20px;margin:0 auto 16px;max-width:900px}
-.tp-btn{display:flex;align-items:center;justify-content:center;padding:0;background:none;border:0;cursor:pointer;filter:grayscale(1) brightness(.7);transition:filter .15s,transform .08s ease-in-out}
+.tournament-picker{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 20px;margin:0 auto 16px;max-width:900px;position:relative;z-index:1;isolation:isolate}
+.tp-btn{display:flex;align-items:center;justify-content:center;padding:0;background:none;border:0;cursor:pointer;filter:grayscale(1) brightness(.7);transition:filter .15s,transform .08s ease-in-out;backface-visibility:hidden}
 .tp-btn:not(.active):hover{filter:grayscale(1) brightness(1.15) contrast(1.1)}
 .tp-btn:active{transform:scale(.95)}
 .tp-btn.active{filter:none}
