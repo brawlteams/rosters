@@ -831,19 +831,16 @@ html,body,#bracket-page{overflow-x:clip}
 .tp-btn:hover{filter:none}
 .tp-btn:active{transform:scale(.95)}
 .tp-btn:focus-visible{outline:2px solid #ffcc00;outline-offset:4px}
-.tp-btn img,.tp-btn .tp-placeholder{transition:filter .15s}
-.tp-btn img{display:block;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
-.tp-btn:not(.active) img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) grayscale(1) brightness(.7)}
-.tp-btn:not(.active) .tp-placeholder{filter:grayscale(1) brightness(.7)}
-.tp-btn:not(.active):hover img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) grayscale(1) brightness(1.15) contrast(1.1)}
-.tp-btn:not(.active):hover .tp-placeholder{filter:grayscale(1) brightness(1.15) contrast(1.1)}
+.tp-art{display:flex;flex:0 0 100px;align-items:center;justify-content:center;width:100px;height:100px;transition:filter .15s}
+.tp-art img{display:block;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
+.tp-btn:not(.active) .tp-art{filter:grayscale(1) brightness(.7)}
+.tp-btn:not(.active):hover .tp-art{filter:grayscale(1) brightness(1.15) contrast(1.1)}
 .tp-wf img{width:200px;height:auto}
 .tp-inv img{width:120px;height:auto;max-height:90px}
 .tp-btn.active img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
 .tp-placeholder{display:flex;align-items:center;justify-content:center;width:120px;height:72px;box-sizing:border-box;border:3px dashed #777;border-radius:10px;background:rgba(0,0,0,.3);color:#ddd;font-size:15px;text-transform:uppercase;text-align:center;line-height:1.1;padding:4px}
 .tp-btn.active .tp-placeholder{border-color:#ffcc00;color:#ffcc00;box-shadow:0 0 12px 2px rgba(255,204,0,.6)}
-.tp-btn.active:hover img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) brightness(1.2)}
-.tp-btn.active:hover .tp-placeholder{filter:brightness(1.2)}
+.tp-btn.active:hover .tp-art{filter:brightness(1.2)}
 .inv-qualified{box-sizing:border-box;position:absolute;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;background:#183c2b;border:2px solid #ffcc00;border-radius:8px;color:#fff;font-size:13px;text-transform:uppercase;text-align:center;box-shadow:0 0 14px 4px rgba(255,204,0,.55),0 0 30px 10px rgba(255,204,0,.22)}
 .inv-qualified img{width:36px;height:36px;object-fit:contain}
 .inv-qualified b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
@@ -1169,7 +1166,7 @@ const DB = {
     behappy: {n:'Behappy', sub:'Challengers Korea', cc:'KR', ach:[]}, 
     gon: {n:'Gon', sub:'Championship APAC', cc:'KR', ach:[]}, 
     jake: {n:'Jake', sub:'Championship APAC', cc:'KR', ach:[]}, 
-    sergeant: {n:'Sergeant', sub:'Challengers APAC', cc:'IN', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sergeant earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Sergeant earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]}, 
+    sergeant: {n:'Sergeant', sub:'Championship EMEA', cc:'IN', ach:[{logo:'img/tournaments/lcq2023.png', event:'Last Chance Qualifier 2023', t:'Sergeant earned a Golden Ticket at the Last Chance Qualifier 2023 in Katowice🇵🇱'}, {logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'Sergeant earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]}, 
     x9jay: {n:'X9Jay', sub:'Challengers APAC', cc:'SG', ach:[{logo:'img/tournaments/lcq2025.png', event:'Last Chance Qualifier 2025', t:'X9Jay earned a Golden Ticket at the Last Chance Qualifier 2025 in Sao Paulo🇧🇷'}]}, 
     walkthrough: {n:'Walkthrough', sub:'Challengers APAC', cc:'SG', ach:[]}, 
     hiroshii: {n:'Hiroshii', sub:'Challengers APAC', cc:'MY', ach:[]}, 
@@ -2835,7 +2832,7 @@ const OFFICIAL = [
   {id:'o61', org:'flc', sub:'Championship APAC',  players:['sun','sourin', 'yukimii'], staff:[]},
   {id:'o62', org:'モーティス', sub:'Championship APAC',  players:['ponkey', 'ater', 'midoronashi'], staff:[]},
   {id:'o63', org:'モングラー', sub:'Championship APAC',  players:['もちのすけ', 'モコモコ羊ちゃん', 'ドブ枠じゅげむ'], staff:[]},
-  {id:'o13', org:'rntx', sub:'Challengers APAC',  players:['sergeant', 'x9jay', 'walkthrough'], staff:['stardragon']},
+  {id:'o13', org:'rntx', sub:'Challengers APAC',  players:['x9jay', 'walkthrough'], staff:['stardragon']},
   {id:'o14', org:'slg', sub:'Challengers APAC',  players:['trashant', 'raw', 'ash_king'], staff:['spark']},
   {id:'o74', org:'mko', sub:'Championship APAC',  players:['milkreo', 'melty', 'naipishu'], staff:['sebas']},
   {id:'o81', org:'ovc', sub:'Challengers Korea',  players:['banchan', 'habin', 'ga0r2'], staff:['mooheemom', 'luigi', 'bearguba']},
@@ -2844,7 +2841,7 @@ const OFFICIAL = [
   {id:'o16', org:'hmb', sub:'Championship EMEA',  players:['symantec', 'lukii', 'boss'], staff:['vid']},
   {id:'o17', org:'ttm', sub:'Championship EMEA',  players:['maru', 'maury'], staff:['daantz', 'alez']},
   {id:'o18', org:'novo', sub:'Championship EMEA',  players:['meow', 'filippo'], staff:['dorian', 'kiwii', 'brio']},
-  {id:'o19', org:'th', sub:'Championship EMEA',  players:['ikaoss'], staff:['xcasta', 'adria_gr']},
+  {id:'o19', org:'th', sub:'Championship EMEA',  players:['sergeant', 'coverz', 'ikaoss'], staff:['xcasta', 'adria_gr']},
   {id:'o20', org:'navi', sub:'Championship EMEA',  players:['nowy297', 'gero', 'enraged'], staff:['chloun']},
   {id:'o22', org:'mzp', sub:'Championship EMEA',  players:['salty', 'melih', 'dompe'], staff:[]},
   {id:'o24', org:'', sub:'Championship EMEA',  players:['gordon', 'tex'], staff:[]},
@@ -2854,7 +2851,7 @@ const OFFICIAL = [
   {id:'o28', org:'mad', sub:'Challengers France',  players:['rup', 'jus', 'yoko'], staff:['ahmed', 'vxnkuu']},
   {id:'o64', org:'tgrb', sub:'Challengers France',  players:['gugu', 'tizzou', 'shawnn'], staff:[]},
   {id:'o29', org:'ulg', sub:'Challengers DACH',  players:['amos', 'unlucky', 'sanfire'], staff:['fedeilrobo']},
-  {id:'o30', org:'sigma', sub:'Challengers DACH',  players:['arthur', 'cracky', 'jason_3'], staff:['lotus','devgaz']},
+  {id:'o30', org:'', sub:'Challengers DACH',  players:['arthur', 'cracky', 'jason_3'], staff:['lotus','devgaz']},
   {id:'o76', org:'cmm', sub:'Championship EMEA',  players:['mine', 'ciro', 'decaii'], staff:['treymi29']},
   {id:'o77', org:'bc', sub:'Challengers Southern Europe',  players:['juungle', 'alexone', 'dani'], staff:['martinez', 'ruby']},
   {id:'o78', org:'aug', sub:'Challengers EMEA',  players:['agachi', 'yei_yei'], staff:['anubis', 'svandep']},
@@ -2916,20 +2913,21 @@ const TRANSFER_INFO = {
   o8: { transfers:['Danshari leaves and becomes F/A'], rumors:['Danshari joins back', 'Ferkel leaves for INSOMNIA'] },
   o9: { transfers:['REJECT releases the roster', 'Melty leaves for Milkreo'], rumors:['Levi leaves for Crazy Raccoon', 'Shu leaves for FENNEL'] },
   o10: { transfers:['Terry leaves and becomes F/A', 'AXIS e-Sports releases the roster'], rumors:['Yume leaves for a new APAC team'] },
-  o13: { transfers:[], rumors:['X9Jay leaves and retires', 'Sergeant leaves for an APAC or EMEA team'] },
+  o13: { transfers:['Sergeant leaves for Team Heretics'], rumors:['X9Jay leaves and retires'] },
   o14: { transfers:[], rumors:['Ash King leaves', 'Spark (HC) leaves for another team', 'Seventh Letter Gaming releases the roster'] },
   
   o15: { transfers:[], rumors:['Drage (HC) joins'] },
   o16: { transfers:['Canaan (HC) leaves and retires'], rumors:['Symantec leaves for another EMEA team', 'Vid (A) leaves for another EMEA team', 'Joker joins', 'Marco (HC) joins'] },
   o17: { transfers:['Joker leaves and becomes F/A'], rumors:['DaaNTz (HC) leaves for another EMEA team', 'Natrix joins'] },
   o18: { transfers:['Bashira (A) leaves and becomes F/A', 'Jus leaves for Madrid'], rumors:['Dorian (HC) leaves for another EMEA team', 'Kiwii (A) leaves for another EMEA team', 'Nes joins', 'Lollo (M) joins'] },
-  o19: { transfers:['Peri (A) leaves and becomes F/A', 'Subeme leaves and becomes F/A', 'Marco leaves and becomes F/A'], rumors:['XCasta (HC) leaves for another team', 'Sergeant  joins', 'Coverz joins'] },
+  o19: { transfers:['Peri (A) leaves and becomes F/A', 'Subeme leaves and becomes F/A', 'Marco leaves and becomes F/A', 'Sergeant  joins', 'Coverz joins'], rumors:['Venm (A) joins'] },
   o20: { transfers:['Natus Vincere releases the roster', 'The roster is signed again by Natus Vincere', 'Acee (A) leaves and becomes F/A'], rumors:[] },
   o22: { transfers:['Dede leaves and becomes F/A', 'BIG releases the roster', 'Auge (M) leaves', 'Inso (HC) leaves for Team Elekros', 'Plantyse (A) leaves and becomes F/A', 'Dompe joins', 'The roster is signed by Metizport'], rumors:[] },
   o24: { transfers:['FNRS releases the roster', 'Ciro leaves for CMM'], rumors:['Gordon leaves for BC* Gaming'] },
   o25: { transfers:[], rumors:['Revreso Hive releases the roster', 'Natrix leaves for Reply Totem', 'Aery joins'] },
   o27: { transfers:['OscarDC (A) leaves and retires', 'Yoko leaves for Madrid'], rumors:['Symantec joins'] },
   o28: { transfers:['The Lethal Force releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A', 'Zoulan leaves to play for a new NA team', 'Domori (A) leaves and becomes F/A', 'Jus joins', 'Yoko joins', 'Ahmed (A) joins'], rumors:[] },
+  o30: { transfers:[], rumors:['The roster is signed by CGN Esports'] },
   o77: { transfers:[], rumors:['DaNi leaves for another EMEA team', 'Gordon joins'] },
   o78: { transfers:['Amos leaves for Unlucky gene'], rumors:['Yuffy joins'] },
   o79: { transfers:[], rumors:['The roster is signed by Shad Legion'] },
@@ -3135,12 +3133,12 @@ let activeTournament = 'wf';
 function renderTournamentPicker(){
   const picker = $('tournament-picker');
   if(!picker.dataset.built){
-    const wf = `<button type="button" class="tp-btn tp-wf" data-act="pick-tournament" data-id="wf" aria-label="World Finals 2026 bracket" title="World Finals 2026"><img src="img/tournaments/wf2026.png" alt="World Finals 2026"></button>`;
+    const wf = `<button type="button" class="tp-btn tp-wf" data-act="pick-tournament" data-id="wf" aria-label="World Finals 2026 bracket" title="World Finals 2026"><span class="tp-art"><img src="img/tournaments/wf2026.png" alt="World Finals 2026"></span></button>`;
     const inv = INVITATIONALS.map(item => {
       const inner = item.logo
         ? `<img src="${esc(item.logo)}" alt="${esc(item.name)}">`
         : `<span class="tp-placeholder">${esc(item.short)}</span>`;
-      return `<button type="button" class="tp-btn tp-inv" data-act="pick-tournament" data-id="${item.id}" aria-label="${esc(item.name)} bracket" title="${esc(item.name)}">${inner}</button>`;
+      return `<button type="button" class="tp-btn tp-inv" data-act="pick-tournament" data-id="${item.id}" aria-label="${esc(item.name)} bracket" title="${esc(item.name)}"><span class="tp-art">${inner}</span></button>`;
     }).join('');
     picker.innerHTML = wf + inv;
     picker.dataset.built = '1';
