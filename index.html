@@ -831,16 +831,24 @@ html,body,#bracket-page{overflow-x:clip}
 .tp-btn:hover{filter:none}
 .tp-btn:active{transform:scale(.95)}
 .tp-btn:focus-visible{outline:2px solid #ffcc00;outline-offset:4px}
-.tp-art{display:flex;flex:0 0 100px;align-items:center;justify-content:center;width:100px;height:100px;transition:filter .15s}
-.tp-art img{display:block;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
-.tp-btn:not(.active) .tp-art{filter:grayscale(1) brightness(.7)}
-.tp-btn:not(.active):hover .tp-art{filter:grayscale(1) brightness(1.15) contrast(1.1)}
+.tp-art{position:relative;display:flex;flex:0 0 100px;align-items:center;justify-content:center;width:100px;height:100px}
+.tp-art img{position:absolute;inset:0;display:block;width:100px;height:100px;object-fit:contain;transition:opacity .15s}
+.tp-logo-base{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
+.tp-logo-hover{opacity:0}
+.tp-btn:not(.active) .tp-logo-base{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) grayscale(1) brightness(.7)}
+.tp-btn:not(.active) .tp-logo-hover{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) grayscale(1) brightness(1.15) contrast(1.1)}
+.tp-btn:not(.active):hover .tp-logo-base{opacity:0}
+.tp-btn:not(.active):hover .tp-logo-hover{opacity:1}
 .tp-wf img{width:200px;height:auto}
 .tp-inv img{width:120px;height:auto;max-height:90px}
-.tp-btn.active img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
+.tp-btn.active .tp-logo-hover{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) brightness(1.2)}
+.tp-btn.active:hover .tp-logo-base{opacity:0}
+.tp-btn.active:hover .tp-logo-hover{opacity:1}
 .tp-placeholder{display:flex;align-items:center;justify-content:center;width:120px;height:72px;box-sizing:border-box;border:3px dashed #777;border-radius:10px;background:rgba(0,0,0,.3);color:#ddd;font-size:15px;text-transform:uppercase;text-align:center;line-height:1.1;padding:4px}
 .tp-btn.active .tp-placeholder{border-color:#ffcc00;color:#ffcc00;box-shadow:0 0 12px 2px rgba(255,204,0,.6)}
-.tp-btn.active:hover .tp-art{filter:brightness(1.2)}
+.tp-btn:not(.active) .tp-placeholder{filter:grayscale(1) brightness(.7);transition:filter .15s}
+.tp-btn:not(.active):hover .tp-placeholder{filter:grayscale(1) brightness(1.15) contrast(1.1)}
+.tp-btn.active:hover .tp-placeholder{filter:brightness(1.2)}
 .inv-qualified{box-sizing:border-box;position:absolute;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;background:#183c2b;border:2px solid #ffcc00;border-radius:8px;color:#fff;font-size:13px;text-transform:uppercase;text-align:center;box-shadow:0 0 14px 4px rgba(255,204,0,.55),0 0 30px 10px rgba(255,204,0,.22)}
 .inv-qualified img{width:36px;height:36px;object-fit:contain}
 .inv-qualified b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
@@ -3133,10 +3141,10 @@ let activeTournament = 'wf';
 function renderTournamentPicker(){
   const picker = $('tournament-picker');
   if(!picker.dataset.built){
-    const wf = `<button type="button" class="tp-btn tp-wf" data-act="pick-tournament" data-id="wf" aria-label="World Finals 2026 bracket" title="World Finals 2026"><span class="tp-art"><img src="img/tournaments/wf2026.png" alt="World Finals 2026"></span></button>`;
+    const wf = `<button type="button" class="tp-btn tp-wf" data-act="pick-tournament" data-id="wf" aria-label="World Finals 2026 bracket" title="World Finals 2026"><span class="tp-art"><img class="tp-logo-base" src="img/tournaments/wf2026.png" alt="World Finals 2026"><img class="tp-logo-hover" src="img/tournaments/wf2026.png" alt="" aria-hidden="true"></span></button>`;
     const inv = INVITATIONALS.map(item => {
       const inner = item.logo
-        ? `<img src="${esc(item.logo)}" alt="${esc(item.name)}">`
+        ? `<img class="tp-logo-base" src="${esc(item.logo)}" alt="${esc(item.name)}"><img class="tp-logo-hover" src="${esc(item.logo)}" alt="" aria-hidden="true">`
         : `<span class="tp-placeholder">${esc(item.short)}</span>`;
       return `<button type="button" class="tp-btn tp-inv" data-act="pick-tournament" data-id="${item.id}" aria-label="${esc(item.name)} bracket" title="${esc(item.name)}"><span class="tp-art">${inner}</span></button>`;
     }).join('');
