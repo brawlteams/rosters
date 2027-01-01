@@ -824,6 +824,32 @@ button.wf-team[data-act]:hover{background:#2b2254}
   .subtab-container > *{margin:0 !important}
 }
 html,body,#bracket-page{overflow-x:clip}
+
+/* ===== TOURNAMENT PICKER + BSC INVITATIONALS ===== */
+.tournament-picker{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 20px;margin:0 auto 16px;max-width:900px}
+.tp-btn{display:flex;align-items:center;justify-content:center;padding:0;background:none;border:0;cursor:pointer;filter:grayscale(1) brightness(.7);transition:filter .15s,transform .08s ease-in-out}
+.tp-btn:not(.active):hover{filter:grayscale(1) brightness(1.15) contrast(1.1)}
+.tp-btn:active{transform:scale(.95)}
+.tp-btn.active{filter:none}
+.tp-btn.active:hover{filter:brightness(1.2)}
+.tp-btn:focus-visible{outline:2px solid #ffcc00;outline-offset:4px}
+.tp-btn img{display:block;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
+.tp-wf img{width:200px;height:auto}
+.tp-inv img{width:120px;height:auto;max-height:90px}
+.tp-btn.active img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
+.tp-placeholder{display:flex;align-items:center;justify-content:center;width:120px;height:72px;box-sizing:border-box;border:3px dashed #777;border-radius:10px;background:rgba(0,0,0,.3);color:#ddd;font-size:15px;text-transform:uppercase;text-align:center;line-height:1.1;padding:4px}
+.tp-btn.active .tp-placeholder{border-color:#ffcc00;color:#ffcc00;box-shadow:0 0 12px 2px rgba(255,204,0,.6)}
+.inv-qualified{box-sizing:border-box;position:absolute;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;background:#183c2b;border:2px solid #ffcc00;border-radius:8px;color:#fff;font-size:13px;text-transform:uppercase;text-align:center;box-shadow:0 0 14px 4px rgba(255,204,0,.55),0 0 30px 10px rgba(255,204,0,.22)}
+.inv-qualified img{width:36px;height:36px;object-fit:contain}
+.inv-qualified b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.inv-qualified-empty{background:#0d0a22;border:2px dashed #5a5590;box-shadow:none;color:#7e79a8;font-size:12px}
+.tp-wf img{width:150px;height:auto}
+.tp-inv img{width:120px;height:auto;max-height:90px}
+.inv-qualified{height:68px;box-shadow:none}
+.tp-btn img,
+.tp-placeholder{width:100px;height:100px;max-height:none;box-sizing:border-box}
+.tp-btn img{object-fit:contain}
+.tp-placeholder{padding:6px}
 </style>
 </head>
 <body>
@@ -917,8 +943,7 @@ html,body,#bracket-page{overflow-x:clip}
 
 <main id="bracket-page" role="tabpanel" aria-labelledby="bracket-tab" hidden>
   <p class="intro">Pick match scores for upcoming Brawl Esports tornaments, follow each team through groups and playoffs, and crown your own Champion.</p>
-  <img class="bracket-logo" src="img/tournaments/wf2026.png" alt="World Finals 2026">
-  <p class="bracket-interaction-hint">Click either team to enter a score. Regular matches are Bo5, while the Bo7 Grand Final starts 1-0 for the Upper Bracket finalist.</p>
+  <div id="tournament-picker" class="tournament-picker"></div>
   <div class="bracket-toolbar">
     <input id="bracket-search" class="search-input" type="search" placeholder="Search participating orgs, teams, players or staff..." autocomplete="off" aria-label="Search World Finals teams and players">
     <div class="bracket-actions">
@@ -2768,6 +2793,7 @@ const DB = {
     twl: {n:'F/A Twilight', sub:'Challengers North America', homeRegion:'NA', cc:'', logo:'img/teams/misc.png', ach:[]},
     zoos: {n:'ZOOS Esports', sub:'Challengers North America', homeRegion:'NA', cc:'KW', logo:'img/teams/zoos.png', ach:[]},
     pmi: {n:'F/A Put me In...', sub:'Championship North America', homeRegion:'NA', cc:'', logo:'img/teams/misc.png', ach:[]},
+    curk: {n:'F/A Curk', sub:'Championship North America', homeRegion:'NA', cc:'', logo:'img/teams/misc.png', ach:[]},
 
     toc: {n:'F/A Trick of China', sub:'Championship China', homeRegion:'CNML', cc:'', logo:'img/teams/toc.png', ach:[]},
     axr: {n:'F/A Ace Xero', sub:'Championship China', homeRegion:'CNML', cc:'', logo:'img/teams/axr.png', ach:[]},
@@ -2786,7 +2812,7 @@ const DB = {
   }
 };
 
-/* Official baseline rosters (currently highest: o82; currently empty: o11) */
+/* Official baseline rosters (currently highest: o82; currently empty: nothing) */
 const OFFICIAL = [
   {id:'o1', org:'zeta', sub:'Championship APAC',  players:['sitetampo', 'sizuku', 'batman'], staff:['mameshi', 'leightox', 'taro']},
   {id:'o2', org:'cr', sub:'Championship APAC',  players:['tensai', 'moya'], staff:['relyh']},
@@ -2798,6 +2824,7 @@ const OFFICIAL = [
   {id:'o8', org:'fz', sub:'Championship APAC',  players:['toridesu','ferkel'], staff:[]},
   {id:'o9', org:'', sub:'Championship APAC',  players:['shu', 'levi'], staff:[]},
   {id:'o10', org:'', sub:'Championship APAC',  players:['menmi', 'yume'], staff:['nem']},
+  {id:'o11', org:'rvl', sub:'Championship APAC',  players:['terry', 'kaza', 'rati'], staff:[]},
   {id:'o60', org:'nes', sub:'Championship APAC',  players:['geki', 'sunrise', 'nelu215'], staff:[]},
   {id:'o61', org:'flc', sub:'Championship APAC',  players:['sun','sourin', 'yukimii'], staff:[]},
   {id:'o62', org:'モーティス', sub:'Championship APAC',  players:['ponkey', 'ater', 'midoronashi'], staff:[]},
@@ -2808,12 +2835,12 @@ const OFFICIAL = [
   {id:'o81', org:'ovc', sub:'Challengers Korea',  players:['banchan', 'habin', 'ga0r2'], staff:['mooheemom', 'luigi', 'bearguba']},
 
   {id:'o15', org:'fut', sub:'Championship EMEA',  players:['angelboy', 'guesti', 'nob'], staff:['ricky', 'mighty']},
-  {id:'o16', org:'hmb', sub:'Championship EMEA',  players:['symantec', 'lukii', 'boss'], staff:['canaan', 'vid']},
+  {id:'o16', org:'hmb', sub:'Championship EMEA',  players:['symantec', 'lukii', 'boss'], staff:['vid']},
   {id:'o17', org:'ttm', sub:'Championship EMEA',  players:['maru', 'maury'], staff:['daantz', 'alez']},
   {id:'o18', org:'novo', sub:'Championship EMEA',  players:['meow', 'filippo'], staff:['dorian', 'kiwii', 'brio']},
   {id:'o19', org:'th', sub:'Championship EMEA',  players:['ikaoss'], staff:['xcasta', 'adria_gr']},
   {id:'o20', org:'navi', sub:'Championship EMEA',  players:['nowy297', 'gero', 'enraged'], staff:['chloun']},
-  {id:'o21', org:'cgn', sub:'Championship EMEA',  players:['lenain', 'dompe', 'nes'], staff:[]},
+  {id:'o21', org:'', sub:'Championship EMEA',  players:['lenain', 'dompe', 'nes'], staff:[]},
   {id:'o22', org:'', sub:'Championship EMEA',  players:['salty', 'melih'], staff:['inso', 'plantyse']},
   {id:'o23', org:'kbp', sub:'Championship EMEA',  players:['tomzy', 'yuffy'], staff:[]},
   {id:'o24', org:'', sub:'Championship EMEA',  players:['gordon', 'tex'], staff:[]},
@@ -2850,7 +2877,7 @@ const OFFICIAL = [
 
   {id:'o42', org:'trb', sub:'Championship North America',  players:['rbm', 'diegogamer', 'duckie'], staff:['roledu', 'zhar']},
   {id:'o43', org:'te', sub:'Championship North America',  players:['snoiy', 'memxn', 'doin'], staff:['kapi', 'inso', 'quinaia']},
-  {id:'o44', org:'', sub:'Championship North America',  players:['sans'], staff:['lukiebear', 'realcanadian', 'lollo']},
+  {id:'o44', org:'curk', sub:'Championship North America',  players:['sans'], staff:['lukiebear', 'realcanadian', 'lollo']},
   {id:'o45', org:'vtc', sub:'Championship North America',  players:['ezlivi'], staff:[]},
    {id:'o46', org:'hml', sub:'Championship North America',  players:['tyrant', 'ducky', 'toxicasher'], staff:['cosmicdoughnut']},
   {id:'o48', org:'twl', sub:'Championship North America',  players:['sunnyy', 'optical', 'sadtaxi'], staff:['kathy']},
@@ -2889,20 +2916,20 @@ const TRANSFER_INFO = {
   o14: { transfers:[], rumors:['Ash King leaves', 'Spark (HC) leaves for another team', 'Seventh Letter Gaming releases the roster'] },
   
   o15: { transfers:[], rumors:['Drage (HC) joins'] },
-  o16: { transfers:[], rumors:['Symantec leaves for another EMEA team', 'Canaan (HC) leaves', 'Vid (A) leaves for another EMEA team', 'Joker joins', 'Marco (HC) joins'] },
+  o16: { transfers:['Canaan (HC) leaves and retires'], rumors:['Symantec leaves for another EMEA team', 'Vid (A) leaves for another EMEA team', 'Joker joins', 'Marco (HC) joins'] },
   o17: { transfers:['Joker leaves and becomes F/A'], rumors:['DaaNTz (HC) leaves for another EMEA team', 'Natrix joins'] },
   o18: { transfers:['Bashira (A) leaves and becomes F/A', 'Jus leaves for Madrid'], rumors:['Dorian (HC) leaves for another EMEA team', 'Kiwii (A) leaves for another EMEA team', 'Nes joins', 'Lollo (M) joins'] },
   o19: { transfers:['Peri (A) leaves and becomes F/A', 'Subeme leaves and becomes F/A', 'Marco leaves and becomes F/A'], rumors:['XCasta (HC) leaves for another team', 'Sergeant  joins', 'Coverz joins'] },
   o20: { transfers:['Natus Vincere releases the roster', 'The roster is signed again by Natus Vincere', 'Acee (A) leaves and becomes F/A'], rumors:[] },
-  o21: { transfers:['Treymi29 (A) leaves and becomes F/A', 'Lollo (M) leaves and becomes F/A'], rumors:['Dompe leaves for BIG', 'Nes leaves for NOVO Esports'] },
+  o21: { transfers:['Treymi29 (A) leaves and becomes F/A', 'Lollo (M) leaves and becomes F/A', 'CGN Esports releases the roster'], rumors:['Dompe leaves for BIG', 'Nes leaves for NOVO Esports'] },
   o22: { transfers:['Dede leaves and becomes F/A', 'BIG releases the roster', 'Auge (M) leaves'], rumors:['Inso (HC) leaves for another team', 'Plantyse (A) leaves for another EMEA team', 'Dompe joins'] },
-  o23: { transfers:['Ray092 leaves and becomes F/A'], rumors:['Tomzy leaves for AM UN GRATAR'] },
+  o23: { transfers:['Ray092 leaves and becomes F/A'], rumors:['Yuffy leaves for AM UN GRATAR'] },
   o24: { transfers:['FNRS releases the roster', 'Ciro leaves for CMM'], rumors:['Gordon leaves for BC* Gaming'] },
   o25: { transfers:[], rumors:['Revreso Hive releases the roster', 'Natrix leaves for Reply Totem', 'Aery joins'] },
   o27: { transfers:['OscarDC (A) leaves and retires', 'Yoko leaves for Madrid'], rumors:['Symantec joins'] },
   o28: { transfers:['The Lethal Force releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A', 'Zoulan leaves to play for a new NA team', 'Domori (A) leaves and becomes F/A', 'Jus joins', 'Yoko joins', 'Ahmed (A) joins'], rumors:[] },
   o77: { transfers:[], rumors:['DaNi leaves for another EMEA team', 'Gordon joins'] },
-  o78: { transfers:['Amos leaves for a new EMEA team'], rumors:['Tomzy joins'] },
+  o78: { transfers:['Amos leaves for a new EMEA team'], rumors:['Yuffy joins'] },
   o79: { transfers:[], rumors:['The roster is signed by Shad Legion'] },
 
   o31: { transfers:['Killer (HC) leaves and becomes F/A', 'Prozy leaves and becomes F/A', 'Portox leaves and becomes F/A', 'Paolo (A) leaves and becomes F/A'], rumors:['Jubileu joins', 'KaioDog joins'] },
@@ -2920,7 +2947,7 @@ const TRANSFER_INFO = {
 
   o42: { transfers:['Lxffy leaves and becomes F/A', 'Sugus (A) leaves and becomes F/A', 'Duckie remains under contract with Vatic Esports, but joins the Tribe Gaming roster', 'Zhar (M) joins'], rumors:['Tribe Gaming releases the roster'] },
   o43: { transfers:['Lexus (M) leaves and becomes F/A', 'Inso (AC) joins'], rumors:['Team Elektros releases the roster', 'The roster is acquired by Leviatan'] },
-  o44: { transfers:['Bobby leaves and retires','KDS Esports releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another team', 'Bobby joins back'] },
+  o44: { transfers:['Bobby leaves and retires','KDS Esports releases the roster', 'Patchy leaves and retires'], rumors:['Lollo (M) leaves for another EMEA team', 'Bobby joins back', 'Junnie joins'] },
   o45: { transfers:['Drizz (A) leaves and becomes F/A', 'Belal leaves for Judgement Day', 'Duckie remains under contract with Vatic Esports, but leaves for the Tribe Gaming roster', 'Lotus (HC) leaves for a new EMEA team'], rumors:['Chino joins', 'Winq joins'] },
   o46: { transfers:['Rafiki leaves and becomes F/A', 'ToxicAsher joins', 'CosmicDoughnut (HC) joins'], rumors:[] },
   o47: { transfers:[], rumors:['The roster is signed by Wildcard'] },
@@ -3024,6 +3051,225 @@ const WF26_DOWNSTREAM = {
       };
     });
 })();
+
+/* =====================================================================
+   3b) BSC INVITATIONALS  –  regional double-elimination brackets
+   ===================================================================== */
+const INVITATIONALS = [
+  { id:'apac', short:'APAC', name:'BSC APAC Invitational', logo:'img/tournaments/invapac2027.png' },
+  { id:'emea', short:'EMEA', name:'BSC EMEA Invitational', logo:'img/tournaments/invemea2027.png' },
+  { id:'sa',   short:'South America', name:'BSC South America Invitational', logo:'img/tournaments/invsa2027.png' },
+  { id:'na',   short:'North America', name:'BSC North America Invitational', logo:'img/tournaments/invna2027.png' }
+];
+/* Set to true once the invitational formats are public. false = buttons show a "coming soon" popup. */
+const INVITATIONALS_ENABLED = false;
+/* Team placeholders. Once the teams and logos are confirmed, replace the entries here,
+   e.g. t1:{name:'Rival Esports', logo:'img/teams/rvl.png'}
+   apac: {
+    t1:{name:'Rival Esports', logo:'img/teams/rvl.png'},
+    t2:{name:'INSOMNIA',      logo:'img/teams/ins.png'},
+    t3:{name:'Team 3',        logo:null},
+    t4:{name:'Team 4',        logo:null},
+    t5:{name:'Team 5',        logo:null},
+    t6:{name:'Team 6',        logo:null},
+    t7:{name:'Team 7',        logo:null},
+    t8:{name:'Team 8',        logo:null}
+  },*/
+const placeholderTeams = () => Object.fromEntries(Array.from({ length:8 }, (_, i) => [`t${i + 1}`, { name:`Team ${i + 1}`, logo:null }]));
+const INV_TEAMS = { apac:placeholderTeams(), emea:placeholderTeams(), sa:placeholderTeams(), na:placeholderTeams() };
+const INV_TEAM_SLOTS = Object.keys(INV_TEAMS.apac);
+const INV_NUM = { ubsf1:1, ubsf2:2, ubsf3:3, ubsf4:4, ubf1:5, ubf2:6, lbr1a:7, lbr1b:8, lbr2a:9, lbr2b:10 };
+const INV_SOURCES = {
+  ubsf1:  { a:{kind:'team',id:'t1'}, b:{kind:'team',id:'t2'} },
+  ubsf2:  { a:{kind:'team',id:'t3'}, b:{kind:'team',id:'t4'} },
+  ubsf3:  { a:{kind:'team',id:'t5'}, b:{kind:'team',id:'t6'} },
+  ubsf4:  { a:{kind:'team',id:'t7'}, b:{kind:'team',id:'t8'} },
+  ubf1:{ a:{kind:'winner',id:'ubsf1'}, b:{kind:'winner',id:'ubsf2'} },
+  ubf2:{ a:{kind:'winner',id:'ubsf3'}, b:{kind:'winner',id:'ubsf4'} },
+  lbr1a: { a:{kind:'loser',id:'ubsf1'}, b:{kind:'loser',id:'ubsf2'} },
+  lbr1b: { a:{kind:'loser',id:'ubsf3'}, b:{kind:'loser',id:'ubsf4'} },
+  lbr2a:{ a:{kind:'loser',id:'ubf2'}, b:{kind:'winner',id:'lbr1a'} },
+  lbr2b:{ a:{kind:'loser',id:'ubf1'}, b:{kind:'winner',id:'lbr1b'} }
+};
+const INV_QUALIFIERS = [
+  { key:'q1', from:'ubf1' }, { key:'q2', from:'ubf2' },
+  { key:'q3', from:'lbr2a' }, { key:'q4', from:'lbr2b' }
+];
+const INV_CODE = {
+  ubsf1:'UB SF1', ubsf2:'UB SF2', ubsf3:'UB SF3', ubsf4:'UB SF4',
+  ubf1:'UB F1', ubf2:'UB F2', lbr1a:'LB R1a', lbr1b:'LB R1b',
+  lbr2a:'LB R2a', lbr2b:'LB R2b'
+};
+const INV_LAYOUT = {
+  ubsf1:[0,38], ubsf2:[0,122], ubsf3:[0,206], ubsf4:[0,290],
+  ubf1:[1,80], ubf2:[1,248],
+  q1:[2,80], q2:[2,248],
+  lbr1a:[0,420], lbr1b:[0,504],
+  lbr2a:[1,420], lbr2b:[1,504],
+  q3:[2,420], q4:[2,504]
+};
+const INV_LOWER = ['lbr1a','lbr1b','lbr2a','lbr2b'];
+const INV_STORAGE_KEY = 'brawlteams_invitationals_v1';
+function emptyInvState(){ return Object.fromEntries(INVITATIONALS.map(item => [item.id, {}])); }
+function loadInvState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(INV_STORAGE_KEY) || 'null') || {};
+    const result = emptyInvState();
+    INVITATIONALS.forEach(item => {
+      Object.keys(INV_SOURCES).forEach(key => {
+        const r = saved[item.id]?.[key];
+        if(r && Number.isInteger(r.scoreA) && Number.isInteger(r.scoreB) && r.scoreA >= 0 && r.scoreB >= 0
+          && ((r.scoreA === 3 && r.scoreB <= 2) || (r.scoreB === 3 && r.scoreA <= 2))
+          && typeof r.winner === 'string') result[item.id][key] = r;
+      });
+    });
+    return result;
+  }catch(error){ return emptyInvState(); }
+}
+function saveInvState(){ try{ localStorage.setItem(INV_STORAGE_KEY, JSON.stringify(invState)); }catch(error){} }
+let invState = loadInvState();
+let activeTournament = 'wf';
+
+function renderTournamentPicker(){
+  const wfOn = activeTournament === 'wf';
+  const wf = `<button type="button" class="tp-btn tp-wf${wfOn ? ' active' : ''}" data-act="pick-tournament" data-id="wf" aria-pressed="${wfOn}" aria-label="World Finals 2026 bracket" title="World Finals 2026"><img src="img/tournaments/wf2026.png" alt="World Finals 2026"></button>`;
+  const inv = INVITATIONALS.map(item => {
+    const on = activeTournament === item.id;
+    const inner = item.logo
+      ? `<img src="${esc(item.logo)}" alt="${esc(item.name)}">`
+      : `<span class="tp-placeholder">${esc(item.short)}</span>`;
+    return `<button type="button" class="tp-btn tp-inv${on ? ' active' : ''}" data-act="pick-tournament" data-id="${item.id}" aria-pressed="${on}" aria-label="${esc(item.name)} bracket" title="${esc(item.name)}">${inner}</button>`;
+  }).join('');
+  $('tournament-picker').innerHTML = wf + inv;
+}
+function invMatchTeams(region, key){
+  const src = INV_SOURCES[key];
+  return [src.a, src.b].map(slot => {
+    if(slot.kind === 'team') return slot.id;
+    const [pa, pb] = invMatchTeams(region, slot.id);
+    const r = invState[region][slot.id];
+    if(!r) return null;
+    if(slot.kind === 'winner') return r.winner;
+    return r.winner === pa ? pb : pa;
+  });
+}
+function pruneInvResults(region){
+  let changed = true;
+  while(changed){
+    changed = false;
+    Object.keys(INV_SOURCES).forEach(key => {
+      const r = invState[region][key];
+      if(!r) return;
+      const [a, b] = invMatchTeams(region, key);
+      if(!a || !b || (r.winner !== a && r.winner !== b)){
+        delete invState[region][key];
+        changed = true;
+      }
+    });
+  }
+}
+function invElbow(x1, y1, x2, y2, xm, done){
+  const d = y1 === y2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}H${xm}V${y2}H${x2}`;
+  return `<path d="${d}" fill="none" stroke="${done ? '#35b951' : '#5a5590'}" stroke-width="2"/>`;
+}
+function invSlotLabel(region, slot){
+  if(slot.kind === 'team') return INV_TEAMS[region][slot.id].name;
+  const code = INV_CODE[slot.id] || slot.id;
+  return `${slot.kind === 'winner' ? 'Winner' : 'Loser'} ${code}`;
+}
+function invRow(region, teamId, placeholder, key, score, status, clickable){
+  if(!teamId) return `<div class="wf-team wf-empty"><span class="wf-team-name">${esc(placeholder)}</span></div>`;
+  const team = INV_TEAMS[region][teamId];
+  const cls = ['wf-team', status].filter(Boolean).join(' ');
+  const action = clickable ? ` data-act="bracket-score" data-match-id="${esc(region + '|' + key)}" data-org="${esc(teamId)}"` : '';
+  return `<button type="button" class="${cls}"${action} aria-label="${esc(team.name)}${clickable ? ', enter match score' : ''}">
+    ${team.logo ? `<img src="${esc(team.logo)}" alt="">` : '<span class="wf-ico"></span>'}
+    <span class="wf-team-name">${esc(team.name)}</span><span class="wf-team-score">${score ?? ''}</span></button>`;
+}
+function invMatch(region, key){
+  const [col, top] = INV_LAYOUT[key];
+  const src = INV_SOURCES[key];
+  const [a, b] = invMatchTeams(region, key);
+  const r = invState[region][key];
+  const winner = r ? r.winner : null;
+  const lower = INV_LOWER.includes(key);
+  const status = team => !winner ? '' : team === winner ? 'winner' : lower ? 'eliminated' : 'dropped';
+  const clickable = !!(a && b);
+  return `<div class="wf-match" style="left:${col * WFL.step}px;top:${top}px;width:${WFL.colW}px">
+    ${invRow(region, a, invSlotLabel(region, src.a), key, r ? r.scoreA : null, status(a), clickable)}
+    ${invRow(region, b, invSlotLabel(region, src.b), key, r ? r.scoreB : null, status(b), clickable)}
+  </div>`;
+}
+function invQualifierHtml(region, q){
+  const [col, top] = INV_LAYOUT[q.key];
+  const style = `left:${col * WFL.step}px;top:${top}px;width:${WFL.colW}px`;
+  const r = invState[region][q.from];
+  if(!r) return `<div class="inv-qualified inv-qualified-empty" style="${style}"><span>Championship spot</span></div>`;
+  const team = INV_TEAMS[region][r.winner];
+  return `<div class="inv-qualified" style="${style}">${team.logo ? `<img src="${esc(team.logo)}" alt="">` : ''}<b>${esc(team.name)}</b></div>`;
+}
+function renderInvitational(region){
+  const inv = INVITATIONALS.find(item => item.id === region);
+  const { colW:W, step, matchH:M } = WFL;
+  const X = c => c * step;
+  const y = key => INV_LAYOUT[key][1];
+  const done = key => !!invState[region][key];
+  const L = (x1, y1, x2, y2, xm, key) => invElbow(x1, y1, x2, y2, xm, done(key));
+  const C1 = X(1) + W;
+  const lines = [
+    L(W, y('ubsf1')+34, X(1), y('ubf1')+18, W+18, 'ubsf1'),
+    L(W, y('ubsf2')+34, X(1), y('ubf1')+50, W+18, 'ubsf2'),
+    L(W, y('ubsf3')+34, X(1), y('ubf2')+18, W+18, 'ubsf3'),
+    L(W, y('ubsf4')+34, X(1), y('ubf2')+50, W+18, 'ubsf4'),
+    L(C1, y('ubf1')+34, X(2), y('q1')+34, C1+18, 'ubf1'),
+    L(C1, y('ubf2')+34, X(2), y('q2')+34, C1+18, 'ubf2'),
+    wfStub(X(0), y('lbr1a')+18), wfStub(X(0), y('lbr1a')+50),
+    wfStub(X(0), y('lbr1b')+18), wfStub(X(0), y('lbr1b')+50),
+    L(W, y('lbr1a')+34, X(1), y('lbr2a')+50, W+18, 'lbr1a'),
+    L(W, y('lbr1b')+34, X(1), y('lbr2b')+50, W+18, 'lbr1b  '),
+    wfStub(X(1), y('lbr2a')+18), wfStub(X(1), y('lbr2b')+18),
+    L(C1, y('lbr2a')+34, X(2), y('q3')+34, C1+18, 'lbr2a'),
+    L(C1, y('lbr2b')+34, X(2), y('q4')+34, C1+18, 'lbr2b')
+  ];
+  const LH = 382;
+  const items = [
+    wfHead('Upper Bracket Semifinals', 0, 0), wfHead('Upper Bracket Finals', 1, 0), wfHead('Qualified', 2, 0),
+    wfHead('Lower Bracket Round 1', 0, LH), wfHead('Lower Bracket Round 2', 1, LH), wfHead('Qualified', 2, LH),
+    ...['ubsf1','ubsf2','ubsf3','ubsf4','ubf1','ubf2','lbr1a','lbr1b','lbr2a','lbr2b'].map(key => invMatch(region, key)),
+    ...INV_QUALIFIERS.map(q => invQualifierHtml(region, q))
+  ];
+      const width = X(2) + W, height = y('lbr1b') + M + 4;
+  return `<div class="wf-center"><section class="wf-panel"><h3>${esc(inv.name)}</h3>${wfTree(width, height, lines, items)}</section></div>`;
+}
+function openInvScore(matchId, selectedSlot){
+  const [region, key] = matchId.split('|');
+  const teams = invMatchTeams(region, key);
+  if(!teams[0] || !teams[1]) return;
+  const saved = invState[region][key];
+  let scoreA = saved ? saved.scoreA : 0, scoreB = saved ? saved.scoreB : 0;
+  if(!saved){
+    if(selectedSlot === teams[0]) scoreA = 3;
+    else if(selectedSlot === teams[1]) scoreB = 3;
+  }
+  activeBracketMatch = { id:key, type:'inv', region, a:teams[0], b:teams[1] };
+  $('bracket-corestats').href = 'https://corestats.pro';
+  $('bracket-score-title').textContent = `Match ${INV_NUM[key]} · Best of 5`;
+  $('bracket-score-note').textContent = 'Enter the final set score. A Bo5 match ends when a team reaches 3 wins.';
+  const nameHtml = slot => {
+    const team = INV_TEAMS[region][slot];
+    return `${team.logo ? `<img class="bk-team-logo" src="${esc(team.logo)}" alt="">` : ''}<span class="bk-team-text">${esc(team.name)}</span>`;
+  };
+  $('bracket-score-name-a').innerHTML = nameHtml(teams[0]);
+  $('bracket-score-name-b').innerHTML = nameHtml(teams[1]);
+  stepMax = 3;
+  stepScores = { a:scoreA, b:scoreB };
+  renderSteppers();
+  $('bracket-score-error').textContent = '';
+  $('bracket-score-modal').classList.add('active');
+  $('bracket-score-modal').setAttribute('aria-hidden', 'false');
+  syncScrollLock();
+  fitScoreOverlay();
+}
 /* =====================================================================
    3) APP LOGIC
    ===================================================================== */
@@ -3381,6 +3627,7 @@ if(!window.htmlToImage){ askConfirm({ title:'Export unavailable', text:'PNG expo
   }
 }
 function bracketComplete(){
+  if(activeTournament !== 'wf') return Object.keys(INV_SOURCES).every(key => invState[activeTournament][key]);
   return WF26_GROUP_MATCHES.every(match => bracketState.groupResults[match.id])
       && Object.keys(WF26_PLAYOFF_SOURCES).every(id => bracketState.playoffResults[id]);
 }
@@ -3394,11 +3641,16 @@ function updateExportButton(){
 async function exportBracketImage(){
   if(!bracketComplete()) return;
   if(!window.htmlToImage){ askConfirm({ title:'Export unavailable', text:'PNG export could not load. Check your internet connection and try again.', cancel:null }); return; }
+  const inv = INVITATIONALS.find(item => item.id === activeTournament);
   const stage = $('export-stage'), button = document.querySelector('[data-act="bracket-export"]');
+  const title = inv ? inv.name : 'World Finals 2026 Bracket';
+  const headImg = inv
+    ? (inv.logo ? `<img src="${esc(inv.logo)}" alt="${esc(inv.name)}">` : '')
+    : '<img src="img/tournaments/wf2026.png" alt="World Finals 2026">';
   stage.innerHTML = `<div class="wf-export-sheet" id="wf-export-sheet" style="width:1480px">
-    <img src="img/tournaments/wf2026.png" alt="World Finals 2026">
-    <h1 class="export-title">World Finals 2026 Bracket</h1>
-    <p class="export-subtitle">My group results, playoff bracket and World Champion</p>
+    ${headImg}
+    <h1 class="export-title">${esc(title)}</h1>
+    <p class="export-subtitle">${inv ? 'My invitational bracket and qualified teams' : 'My group results, playoff bracket and World Champion'}</p>
   </div>`;
   const content = $('bracket-content').cloneNode(true);
   content.querySelectorAll('button[data-act="bracket-score"]').forEach(team => {
@@ -3422,7 +3674,8 @@ async function exportBracketImage(){
     if(fontCss) options.fontEmbedCSS = fontCss; else options.skipFonts = true;
     const blob = await renderStable(sheet, options);
     if(!blob) throw new Error('PNG rendering returned an empty image.');
-    openExportPreview(blob, `brawlteams-world-finals-2026-${new Date().toISOString().replace(/[:.]/g, '-')}.png`, 'bracket');
+    const slug = inv ? inv.id : 'world-finals-2026';
+    openExportPreview(blob, `brawlteams-${slug}-${new Date().toISOString().replace(/[:.]/g, '-')}.png`, 'bracket');
   }catch(error){
     console.error('PNG bracket export failed:', error);
     askConfirm({ title:'Export failed', text:'The PNG bracket export failed. Please try again.' + (error && error.message ? '\n\n' + error.message : ''), cancel:null });
@@ -3945,13 +4198,19 @@ function renderPlayoffs(){
 }
 function renderBracket(){
   if(!$('bracket-content')) return;
+  renderTournamentPicker();
+  if(activeTournament !== 'wf'){
+    $('bracket-content').innerHTML = renderInvitational(activeTournament);
+    updateExportButton();
+    return;
+  }
   const orgs = [...new Set([...Object.values(WF26_GROUPS).flat(), ...WF26_SEEDS])];
   const anySearchMatch = orgs.some(bracketSearchMatches);
   $('bracket-content').innerHTML = `${bracketQuery && !anySearchMatch ? '<p class="wf-search-empty">No World Finals team or roster member matches that search.</p>' : ''}
     <section class="bracket-section"><h2>Group Stage</h2><div class="wf-groups">${Object.keys(WF26_GROUPS).map(renderGroup).join('')}</div></section>
     <section class="bracket-section"><h2>Playoffs</h2>${renderPlayoffs()}
     </section>`;
-    updateExportButton();
+  updateExportButton();
 }
 function clearPlayoffDescendants(matchId, cleared = new Set()){
   (WF26_DOWNSTREAM[matchId] || []).forEach(next => {
@@ -3999,6 +4258,7 @@ document.querySelector('.bracket-score-fields').addEventListener('click', e => {
   stepScore(side, Number(dir));
 });
 function openBracketScore(matchId, selectedOrg){
+    if(String(matchId).includes('|')) return openInvScore(matchId, selectedOrg);
   const groupMatch = WF26_GROUP_MATCHES.find(match => match.id === matchId);
   const teams = groupMatch ? getGroupMatchTeams(matchId) : getPlayoffTeams(matchId);
   if(!teams[0] || !teams[1]) return;
@@ -4089,10 +4349,16 @@ function submitBracketScore(event){
   }
   bkRemember();
   const result = { scoreA, scoreB, winner:scoreA > scoreB ? match.a : match.b };
-  if(match.type === 'group') bracketState.groupResults[match.id] = result;
-  else bracketState.playoffResults[match.id] = result;
-  pruneInvalidResults();
-  saveBracketState();
+  if(match.type === 'inv'){
+    invState[match.region][match.id] = result;
+    pruneInvResults(match.region);
+    saveInvState();
+  }else{
+    if(match.type === 'group') bracketState.groupResults[match.id] = result;
+    else bracketState.playoffResults[match.id] = result;
+    pruneInvalidResults();
+    saveBracketState();
+  }
   closeBracketScore();
   renderBracket();
 }
@@ -4795,16 +5061,19 @@ function restoreSnapshot(json){
   save(); render();
 }
 const bkUndoStack = [], bkRedoStack = [];
-const bkSnapshot = () => JSON.stringify(bracketState);
 function bkRemember(){
   bkUndoStack.push(bkSnapshot());
   if(bkUndoStack.length > HISTORY_LIMIT) bkUndoStack.shift();
   bkRedoStack.length = 0;
   updateNavButtons();
 }
+const bkSnapshot = () => JSON.stringify({ wf: bracketState, inv: invState });
 function bkRestore(json){
-  bracketState = JSON.parse(json);
+  const s = JSON.parse(json);
+  bracketState = s.wf;
+  invState = s.inv;
   saveBracketState();
+  saveInvState();
   renderBracket();
 }
 function undo(){
@@ -5032,9 +5301,34 @@ document.addEventListener('click', e => {
     case 'page-tab': setActivePage(el.dataset.page); break;
     case 'bracket-score': openBracketScore(matchId, org); break;
     case 'close-bracket-score': closeBracketScore(); break;
+        case 'pick-tournament':
+      if(id === activeTournament) break;
+      if(!INVITATIONALS_ENABLED && id !== 'wf'){
+        const inv = INVITATIONALS.find(item => item.id === id);
+        askConfirm({ title:`BSC ${inv.short} Invitational Bracket is coming soon...`, text:'', ok:'OK', cancel:'' });
+        break;
+      }
+      activeTournament = id;
+      closeBracketScore(); hideBracketRosterPreview();
+      renderBracket();
+      break;
     case 'bracket-reset':
-      askConfirm({ title:'Reset tournament bracket?', text:'Every prediction gets cleared and matches are reseted. You can undo this with the back arrow.', ok:'RESET', danger:true })
-        .then(ok => { if(!ok) return; bkRemember(); bracketState = { groupResults:{}, playoffResults:{} }; saveBracketState(); renderBracket(); });
+      askConfirm({
+        title: activeTournament === 'wf' ? 'Reset tournament bracket?' : 'Reset this invitational bracket?',
+        text: 'Every prediction in this bracket gets cleared. You can undo this with the back arrow.',
+        ok:'RESET', danger:true
+      }).then(ok => {
+        if(!ok) return;
+        bkRemember();
+        if(activeTournament === 'wf'){
+          bracketState = { groupResults:{}, playoffResults:{} };
+          saveBracketState();
+        }else{
+          invState[activeTournament] = {};
+          saveInvState();
+        }
+        renderBracket();
+      });
       break;
     case 'bracket-export': exportBracketImage(); break;
     case 'main': main = id; sub = 'All'; render(); break;
