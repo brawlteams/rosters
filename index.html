@@ -827,18 +827,23 @@ html,body,#bracket-page{overflow-x:clip}
 
 /* ===== TOURNAMENT PICKER + BSC INVITATIONALS ===== */
 .tournament-picker{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 20px;margin:0 auto 16px;width:100%;max-width:900px;box-sizing:border-box;position:relative;z-index:1;isolation:isolate}
-.tp-btn{display:flex;flex:0 0 100px;align-items:center;justify-content:center;padding:0;background:none;border:0;cursor:pointer;filter:grayscale(1) brightness(.7);transition:filter .15s,transform .08s ease-in-out}
-.tp-btn:not(.active):hover{filter:grayscale(1) brightness(1.15) contrast(1.1)}
+.tp-btn{display:flex;flex:0 0 100px;align-items:center;justify-content:center;padding:0;background:none;border:0;cursor:pointer;filter:none;transition:transform .08s ease-in-out}
+.tp-btn:hover{filter:none}
 .tp-btn:active{transform:scale(.95)}
-.tp-btn.active{filter:none}
-.tp-btn.active:hover{filter:brightness(1.2)}
 .tp-btn:focus-visible{outline:2px solid #ffcc00;outline-offset:4px}
+.tp-btn img,.tp-btn .tp-placeholder{transition:filter .15s}
 .tp-btn img{display:block;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
+.tp-btn:not(.active) img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) grayscale(1) brightness(.7)}
+.tp-btn:not(.active) .tp-placeholder{filter:grayscale(1) brightness(.7)}
+.tp-btn:not(.active):hover img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) grayscale(1) brightness(1.15) contrast(1.1)}
+.tp-btn:not(.active):hover .tp-placeholder{filter:grayscale(1) brightness(1.15) contrast(1.1)}
 .tp-wf img{width:200px;height:auto}
 .tp-inv img{width:120px;height:auto;max-height:90px}
 .tp-btn.active img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85))}
 .tp-placeholder{display:flex;align-items:center;justify-content:center;width:120px;height:72px;box-sizing:border-box;border:3px dashed #777;border-radius:10px;background:rgba(0,0,0,.3);color:#ddd;font-size:15px;text-transform:uppercase;text-align:center;line-height:1.1;padding:4px}
 .tp-btn.active .tp-placeholder{border-color:#ffcc00;color:#ffcc00;box-shadow:0 0 12px 2px rgba(255,204,0,.6)}
+.tp-btn.active:hover img{filter:drop-shadow(0 2px 0 rgba(0,0,0,.85)) brightness(1.2)}
+.tp-btn.active:hover .tp-placeholder{filter:brightness(1.2)}
 .inv-qualified{box-sizing:border-box;position:absolute;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;background:#183c2b;border:2px solid #ffcc00;border-radius:8px;color:#fff;font-size:13px;text-transform:uppercase;text-align:center;box-shadow:0 0 14px 4px rgba(255,204,0,.55),0 0 30px 10px rgba(255,204,0,.22)}
 .inv-qualified img{width:36px;height:36px;object-fit:contain}
 .inv-qualified b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
@@ -2926,7 +2931,7 @@ const TRANSFER_INFO = {
   o27: { transfers:['OscarDC (A) leaves and retires', 'Yoko leaves for Madrid'], rumors:['Symantec joins'] },
   o28: { transfers:['The Lethal Force releases the roster', 'Mine leaves and becomes F/A', 'Amos leaves and becomes F/A', 'Zoulan leaves to play for a new NA team', 'Domori (A) leaves and becomes F/A', 'Jus joins', 'Yoko joins', 'Ahmed (A) joins'], rumors:[] },
   o77: { transfers:[], rumors:['DaNi leaves for another EMEA team', 'Gordon joins'] },
-  o78: { transfers:['Amos leaves for a new EMEA team'], rumors:['Yuffy joins'] },
+  o78: { transfers:['Amos leaves for Unlucky gene'], rumors:['Yuffy joins'] },
   o79: { transfers:[], rumors:['The roster is signed by Shad Legion'] },
 
   o31: { transfers:['Killer (HC) leaves and becomes F/A', 'Prozy leaves and becomes F/A', 'Portox leaves and becomes F/A', 'Paolo (A) leaves and becomes F/A'], rumors:['Jubileu joins', 'KaioDog joins'] },
