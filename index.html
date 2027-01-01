@@ -3131,16 +3131,23 @@ let invState = loadInvState();
 let activeTournament = 'wf';
 
 function renderTournamentPicker(){
-  const wfOn = activeTournament === 'wf';
-  const wf = `<button type="button" class="tp-btn tp-wf${wfOn ? ' active' : ''}" data-act="pick-tournament" data-id="wf" aria-pressed="${wfOn}" aria-label="World Finals 2026 bracket" title="World Finals 2026"><img src="img/tournaments/wf2026.png" alt="World Finals 2026"></button>`;
-  const inv = INVITATIONALS.map(item => {
-    const on = activeTournament === item.id;
-    const inner = item.logo
-      ? `<img src="${esc(item.logo)}" alt="${esc(item.name)}">`
-      : `<span class="tp-placeholder">${esc(item.short)}</span>`;
-    return `<button type="button" class="tp-btn tp-inv${on ? ' active' : ''}" data-act="pick-tournament" data-id="${item.id}" aria-pressed="${on}" aria-label="${esc(item.name)} bracket" title="${esc(item.name)}">${inner}</button>`;
-  }).join('');
-  $('tournament-picker').innerHTML = wf + inv;
+  const picker = $('tournament-picker');
+  if(!picker.dataset.built){
+    const wf = `<button type="button" class="tp-btn tp-wf" data-act="pick-tournament" data-id="wf" aria-label="World Finals 2026 bracket" title="World Finals 2026"><img src="img/tournaments/wf2026.png" alt="World Finals 2026"></button>`;
+    const inv = INVITATIONALS.map(item => {
+      const inner = item.logo
+        ? `<img src="${esc(item.logo)}" alt="${esc(item.name)}">`
+        : `<span class="tp-placeholder">${esc(item.short)}</span>`;
+      return `<button type="button" class="tp-btn tp-inv" data-act="pick-tournament" data-id="${item.id}" aria-label="${esc(item.name)} bracket" title="${esc(item.name)}">${inner}</button>`;
+    }).join('');
+    picker.innerHTML = wf + inv;
+    picker.dataset.built = '1';
+  }
+  picker.querySelectorAll('.tp-btn').forEach(btn => {
+    const on = btn.dataset.id === activeTournament;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
 }
 function invMatchTeams(region, key){
   const src = INV_SOURCES[key];
